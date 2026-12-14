@@ -1,0 +1,510 @@
+schema_version: 1
+task_id: 046_MSARowAttentionWithBias__rfdiffusion_base_official
+domain: proteomics
+model:
+  module: task.py
+  class_name: Model
+  initialization:
+    provider: task_function
+    function: get_init_inputs
+generator:
+  module: input_generator.py
+  plan_function: plan_case
+  generate_function: generate_case
+  validate_function: validate_case
+  version: level2-contract-v2
+  settings:
+    generator_kind: declarative
+    arguments:
+    - kind: tensor
+      shape:
+      - 1
+      - msa_depth
+      - residue_count
+      - 256
+      dtype: float32
+      distribution: activation
+      family_control: input_distribution
+      scale_control: input_scale
+    - kind: tensor
+      shape:
+      - 1
+      - residue_count
+      - residue_count
+      - 128
+      dtype: float32
+      distribution: activation
+      family_control: input_distribution
+      scale_control: input_scale
+    performance_roles:
+    - small
+    - nominal
+    - stress
+    control_role_values:
+      batch_size:
+      - 1
+      msa_depth:
+      - 2
+      - 4
+      - 6
+      residue_count:
+      - 12
+      - 16
+      - 24
+      msa_width:
+      - 256
+      pair_width:
+      - 128
+      head_count:
+      - 8
+      input_distribution:
+      - normal
+      - uniform
+      - laplace
+      input_scale:
+      - 0.5
+      - 1.0
+      - 2.0
+    validation_rules: []
+evidence:
+- id: task_source
+  kind: task_source
+  reference: tasks/level2/046_MSARowAttentionWithBias__rfdiffusion_base_official/reference.py
+  location: Model.forward, get_init_inputs, and retained nominal get_inputs
+  claim: Defines the immutable Level-2 neural workload, constructor configuration, and captured source call signature.
+- id: selected_source
+  kind: official_repository
+  reference: https://github.com/RosettaCommons/RFdiffusion
+  location: Selected parent model source target and upstream architecture
+  claim: Exact module/source closure from the official RFdiffusion base PyTorch implementation; SE(3) primitives retain its
+    NVIDIA SE(3)-Transformer dependency semantics.
+- id: derived_contract
+  kind: benchmark_policy
+  reference: tasks/level2/046_MSARowAttentionWithBias__rfdiffusion_base_official/input_contract.yaml
+  location: generator.settings and input specifications
+  claim: Records shape equalities, index bounds, aliasing, and cross-field conditions strictly derived from the retained forward.
+- id: sampling_policy
+  kind: benchmark_policy
+  reference: tasks/level2/046_MSARowAttentionWithBias__rfdiffusion_base_official/input_contract.yaml
+  location: dimension_policies and generator.settings
+  claim: Records bounded small, nominal, and stress choices separately from direct source limits.
+- id: public_initialization
+  kind: task_source
+  reference: tasks/level2/046_MSARowAttentionWithBias__rfdiffusion_base_official/reference.py
+  location: Model.__init__; level2_benchmark/public_initialization_corrections.json
+  claim: Standalone initialization; source SHA-256 da57589ff08d7967b89fecf989d09bda760369b712606f80d80fd98a8f0523d5.
+    The prior output projection repair left a zero input-conditioned gate weight. Gate bias remains one. Uses the constructor
+    RNG seed, preserves the forward implementation, and introduces no hidden evaluator parameter overrides.
+dimension_policies:
+- dimension: input_value_domain_distribution
+  status: variable
+  rationale: The input value domain distribution policy is variable; only source-supported controls are exercised. Variable
+    controls for this task are ['msa_depth', 'residue_count', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: shape
+  status: variable
+  rationale: The shape policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['msa_depth', 'residue_count', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: batch
+  status: fixed
+  rationale: The batch policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['msa_depth', 'residue_count', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: parameter_values
+  status: variable
+  rationale: The parameter values policy is variable; only source-supported controls are exercised. Variable controls for
+    this task are ['msa_depth', 'residue_count', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: initialization
+  status: variable
+  rationale: The initialization policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['msa_depth', 'residue_count', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dtype
+  status: fixed
+  rationale: The dtype policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['msa_depth', 'residue_count', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: layout
+  status: fixed
+  rationale: The layout policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['msa_depth', 'residue_count', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: mask
+  status: not_applicable
+  rationale: The selected forward has no mask input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: sparsity
+  status: not_applicable
+  rationale: The selected forward has no sparsity input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: raggedness
+  status: not_applicable
+  rationale: The selected forward has no raggedness input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: token_content
+  status: not_applicable
+  rationale: The selected forward has no token content input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_topology
+  status: not_applicable
+  rationale: The selected forward has no graph topology input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_size
+  status: not_applicable
+  rationale: The selected forward has no graph size input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: geometry
+  status: not_applicable
+  rationale: The selected forward has no geometry input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: transformations
+  status: not_applicable
+  rationale: The selected forward has no transformations input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: noise_corruption
+  status: not_applicable
+  rationale: The selected forward has no noise corruption input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: missingness
+  status: not_applicable
+  rationale: The selected forward has no missingness input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: zero_pattern
+  status: not_applicable
+  rationale: The selected forward has no zero pattern input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dynamic_range
+  status: variable
+  rationale: The dynamic range policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['msa_depth', 'residue_count', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: cross_field_dependencies
+  status: mixed
+  rationale: The cross field dependencies policy is mixed; only source-supported controls are exercised. Variable controls
+    for this task are ['msa_depth', 'residue_count', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+controls:
+- name: batch_size
+  category: batch
+  status: fixed
+  applies_to:
+  - args[0]:0
+  - args[1]:0
+  - output:$:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 1
+  description: 'batch_size. Direct source constraint: Captured RFdiffusion workload uses batch one. Derived constraint: MSA
+    and pair bias share it. Benchmark sampling policy: Held fixed.'
+- name: msa_depth
+  category: shape
+  status: variable
+  applies_to:
+  - args[0]:1
+  - output:$:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 2
+    - 4
+    - 6
+    exclusions: []
+  nominal: 4
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'msa_depth. Direct source constraint: N is runtime MSA depth in forward. Derived constraint: SequenceWeight
+    and output preserve N. Benchmark sampling policy: 2/4/6 bracket captured N=4.'
+- name: residue_count
+  category: shape
+  status: variable
+  applies_to:
+  - args[0]:2
+  - args[1]:1
+  - args[1]:2
+  - output:$:2
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 12
+    - 16
+    - 24
+    exclusions: []
+  nominal: 16
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'residue_count. Direct source constraint: MSA row attention accepts runtime L and square pair bias. Derived
+    constraint: Attention query/key and output share L. Benchmark sampling policy: 12/16/24 bracket captured L=16.'
+- name: msa_width
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0]:3
+  - output:$:3
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 256
+  description: 'msa_width. Direct source constraint: d_msa=256. Derived constraint: Eight 32-wide heads project to 256. Benchmark
+    sampling policy: Architecture identity is fixed.'
+- name: pair_width
+  category: shape
+  status: fixed
+  applies_to:
+  - args[1]:3
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 128
+  description: 'pair_width. Direct source constraint: d_pair=128. Derived constraint: to_b consumes 128 and emits eight biases.
+    Benchmark sampling policy: Architecture identity is fixed.'
+- name: head_count
+  category: shape
+  status: fixed
+  applies_to:
+  - Model.__init__
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 8
+  description: 'head_count. Direct source constraint: n_head=8 and d_hidden=32. Derived constraint: Head product equals msa
+    width 256. Benchmark sampling policy: Architecture identity is fixed.'
+- name: input_distribution
+  category: distribution
+  status: variable
+  applies_to:
+  - args[0]
+  - args[1]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - normal
+    - uniform
+    - laplace
+    exclusions: []
+  nominal: uniform
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'input_distribution. Direct source constraint: Both inputs are learned RFdiffusion representations. Derived
+    constraint: Normalization and projection paths support finite signed values. Benchmark sampling policy: Use three centered
+    families.'
+- name: input_scale
+  category: dynamic_range
+  status: variable
+  applies_to:
+  - args[0]
+  - args[1]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: float
+    choices:
+    - 0.5
+    - 1.0
+    - 2.0
+    exclusions: []
+  nominal: 1.0
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'input_scale. Direct source constraint: The source imposes no tighter activation bound. Derived constraint:
+    Moderate scales remain stable through attention softmax and normalization. Benchmark sampling policy: Use 0.5, 1.0, and
+    2.0.'
+distributions:
+- name: input_distribution
+  family: input_distribution
+  applies_to:
+  - args[0]
+  - args[1]
+  parameters:
+    legal_values:
+    - normal
+    - uniform
+    - laplace
+  constraints:
+  - Both inputs are learned RFdiffusion representations.
+  - Use three centered families.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: input_scale
+  family: input_scale
+  applies_to:
+  - args[0]
+  - args[1]
+  parameters:
+    legal_values:
+    - 0.5
+    - 1.0
+    - 2.0
+  constraints:
+  - The source imposes no tighter activation bound.
+  - Use 0.5, 1.0, and 2.0.
+  evidence:
+  - task_source
+  - sampling_policy
+input_fields:
+- path: args[0]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - 1
+  - msa_depth
+  - residue_count
+  - 256
+  semantics: RFdiffusion MSA features.
+  controls:
+  - batch_size
+  - input_distribution
+  - input_scale
+  - msa_depth
+  - msa_width
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[1]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - 1
+  - residue_count
+  - residue_count
+  - 128
+  semantics: Residue-pair features projected to attention bias.
+  controls:
+  - batch_size
+  - input_distribution
+  - input_scale
+  - pair_width
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+structural_invariants:
+- id: rf_msa_row_axes
+  description: 'Both pair axes equal the MSA residue axis and all outputs preserve B,N,L. Evidence: einsum equations and pair
+    bias addition in forward.'
+  validator: linked_msa_pair_axes
+  evidence:
+  - task_source
+evaluation_state:
+  initialization_method: source_implementation
+  vary_initialization_seed: true
+  checkpoint_required: false
+  model_mode: eval
+  forward_randomness: forbidden
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  - public_initialization
+  parameter_overrides: []
+output:
+  structure: tensor
+  leaves:
+  - path: $
+    kind: tensor
+    dtype: float32
+    atol: 3.0e-06
+    rtol: 1.0e-07
+    shape:
+    - 1
+    - msa_depth
+    - residue_count
+    - 256
+    semantics: Gated MSA row-attention projection.
+    allow_nonfinite: false
+performance_profile: heavy
+unresolved_items: []

@@ -1,0 +1,11 @@
+include LICENSE THIRD_PARTY.md
+include LICENSES/*.txt LICENSES/manifest.json
+include requirements/*.txt
+include scripts/*.py
+include tasks/catalog.json
+recursive-include tasks reference.py inputs.py input_contract.yaml
+recursive-include protocols evaluation_protocol.yaml development.yaml source_targets.json
+recursive-include third_party *.py NOTICE LICENSE PROVENANCE.md
+recursive-include docs *.md
+prune src/vitakernels/community/upstream
+global-exclude *.pyc

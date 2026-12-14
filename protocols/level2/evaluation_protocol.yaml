@@ -1,0 +1,97 @@
+schema_version: 3
+protocol_id: vitakernels-level2-diverse-data-v7
+
+evaluation_sets:
+  development:
+    correctness_case_count: 5
+    performance_case_count: 0
+    feedback: detailed
+    agent_access: visible_during_candidate_development
+  final_evaluation:
+    correctness_case_count: 40
+    performance_case_count: 3
+    feedback: aggregate_after_completion
+    agent_access: host_only_after_candidate_freeze
+
+correctness:
+  cases_per_initialization: 5
+  require_all_cases: true
+  compare_integer_and_boolean_exactly: true
+  reject_unexpected_nonfinite: true
+  floating_point_formula: abs(candidate-reference)<=atol+rtol*abs(reference)
+
+tolerances:
+  float64:
+    atol: 1.0e-10
+    rtol: 1.0e-10
+  float32:
+    atol: 1.0e-07
+    rtol: 1.0e-07
+  bfloat16:
+    atol: 1.0e-04
+    rtol: 1.0e-04
+
+generation:
+  require_explicit_generator: true
+  require_explicit_seed: true
+  require_case_validation: true
+  reject_invalid_case_without_resampling: true
+  record_generator_version: true
+  record_case_id: true
+  record_seed_in_audit_log: true
+
+parameter_synchronization:
+  method: strict_state_dict
+  require_exact_keys: true
+  require_exact_shapes: true
+  require_exact_dtypes: true
+  verify_exact_values_after_load: true
+
+module_loading:
+  seed_source: first_case_initialization_seed
+  reset_rng_before_reference_import: true
+  reset_rng_before_candidate_import: true
+  model_instance_scope: per_case
+
+performance:
+  case_roles:
+    - small
+    - nominal
+    - stress
+  aggregate: geometric_mean_speedup
+  guard_runs_per_case: 3
+  invocation_inputs: fresh_per_forward
+  schedule: warmups_then_seeded_scored_guard_interleaving
+  schedule_seed_source: host_runtime_recorded
+  scored_output_validation: structure_shape_dtype_device
+  guard_output_validation: native_frozen_full_numerical_parity
+  synchronization: native_device_synchronize
+  measurement_window:
+    mode: adaptive_fresh_input_batch
+    calibration_warmup_runs: 3
+    calibration_measurement_runs: 5
+    calibration_forwards_per_probe: 4
+    target_duration_ms: 10.0
+    max_forwards_per_window: 32
+  paired_execution_order: seeded_balanced_per_mode
+  reacquisition:
+    coefficient_of_variation_threshold: 0.25
+    maximum_acquisitions: 3
+    release: first_stable_else_latest
+  profiles:
+    standard:
+      warmup_runs: 10
+      measurement_runs: 100
+    heavy:
+      warmup_runs: 5
+      measurement_runs: 30
+    very_heavy:
+      warmup_runs: 2
+      measurement_runs: 10
+
+candidate_lifecycle:
+  development_workspace: task_and_development_set_only
+  candidate_artifact: source_directory_with_declared_entry_module
+  finalization: sha256_directory_tree_snapshot
+  final_evaluation_runner: host_side
+  verify_snapshot_before_and_after_evaluation: true

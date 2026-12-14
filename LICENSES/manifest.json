@@ -1,0 +1,250 @@
+{
+  "alphafold3_pytorch_reference": {
+    "path": "LICENSES/alphafold3_pytorch_reference.txt",
+    "sha256": "13b4464bb9292484ad939cdaffee0356158401a99feb9114d0234c2f6e66ab87",
+    "source": "https://github.com/lucidrains/alphafold3-pytorch/blob/1fd83f319b58a0bd78507f16e9cb75943655770f/LICENSE"
+  },
+  "alphagenome_port": {
+    "path": "LICENSES/alphagenome_port.txt",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "source": "https://github.com/genomicsxai/alphagenome-pytorch/blob/70ed1e28f25775eb4808fb3c1389695bd3bd3ad3/LICENSE"
+  },
+  "alphagenome_pytorch_community": {
+    "path": "LICENSES/alphagenome_pytorch_community.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "source": "https://github.com/google-deepmind/alphagenome_research/blob/232fc695d1eab27bac9e94bcd4b50499139ba4e1/LICENSE"
+  },
+  "biot5_plus_base": {
+    "path": "LICENSES/biot5_plus_base.txt",
+    "sha256": "43ec52ac73545567b6ff133774382bf692c147bc2ded86f264863eb9a32c5706",
+    "source": "https://github.com/QizhiPei/BioT5/blob/cf65ae6dff63fdea8883dd17d46728a61bba386c/LICENSE"
+  },
+  "boltz1_full_official": {
+    "path": "LICENSES/boltz1_full_official.txt",
+    "sha256": "f0667fd5e66c51e1ba8ddaa0249c6d7225b30037e02c45782d8f2c2943ac2617",
+    "source": "https://github.com/jwohlwend/boltz/blob/b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc/LICENSE"
+  },
+  "caduceus_lm_d128_n2": {
+    "path": "LICENSES/caduceus_lm_d128_n2.txt",
+    "sha256": "53c3bce42b068bd4c9a7831e18d4d7e7eab1b9cd00b8a3faac0aa96793c99bc5",
+    "source": "https://github.com/kuleshov-group/caduceus/blob/0060a6d8079b6a040fc55d505e15972a327b70a6/LICENSE"
+  },
+  "causal_conv1d": {
+    "path": "LICENSES/causal_conv1d.txt",
+    "sha256": "8c9ccb96c065e706135b6cbad279b721da6156e51f3a5f27c6b3329af9416d73",
+    "source": "https://github.com/Dao-AILab/causal-conv1d/blob/96456720c00393a5c32872d8352d7a7ec31fb3db/LICENSE"
+  },
+  "causal_conv1d_authors": {
+    "path": "LICENSES/causal_conv1d.AUTHORS.txt",
+    "sha256": "0dd3fdb00754168d9789b946e325655491bc209faf8cb68c7f9dded33f82a775",
+    "source": "https://github.com/Dao-AILab/causal-conv1d/blob/96456720c00393a5c32872d8352d7a7ec31fb3db/AUTHORS"
+  },
+  "diffdock_v1_1_score_official": {
+    "path": "LICENSES/diffdock_v1_1_score_official.txt",
+    "sha256": "8efe3b8dac5c278ba290a66887e46261056f71dec75c2815c7da75451856cf1f",
+    "source": "https://github.com/gcorso/DiffDock/blob/85c49b60d3e0b0182a59ee43a34a6d7036981284/LICENSE"
+  },
+  "dnabert2_117m": {
+    "path": "LICENSES/dnabert2_117m.txt",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "source": "https://github.com/MAGICS-LAB/DNABERT_2/blob/f25bed9ee20db966dff39e5c1571249d04e36404/LICENSE"
+  },
+  "drugban_vanilla": {
+    "path": "LICENSES/drugban_vanilla.txt",
+    "sha256": "133cb41d95fbabde423744ad8e460736733c5697a22365113f7f2ab44704a086",
+    "source": "https://github.com/peizhenbai/DrugBAN/blob/9923f8c99959e00263103ff9ac61ba0eaccc8e02/LICENSE.md"
+  },
+  "enformer_official": {
+    "path": "LICENSES/enformer_official.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "source": "https://github.com/google-deepmind/deepmind-research/blob/f5de0ede8430809180254ee957abf36ed62579ef/LICENSE"
+  },
+  "enformer_pytorch": {
+    "path": "LICENSES/enformer_pytorch.txt",
+    "sha256": "fe74654058fe2ba069808dbf36defd6e207baf8859f36366a6a3ceae5aa6ecc5",
+    "source": "https://pypi.org/project/enformer-pytorch/0.8.12/",
+    "wheel_sha256": "6d939dc58ca301b546c2036f053e8f047edd4a75fb4053ea9645c92cc445aea1"
+  },
+  "esm2_t6_8m": {
+    "path": "LICENSES/esm2_t6_8m.txt",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "source": "https://github.com/facebookresearch/esm/blob/2b369911bb5b4b0dda914521b9475cad1656b2ac/LICENSE"
+  },
+  "evo1_8k_base_official": {
+    "path": "LICENSES/evo1_8k_base_official.txt",
+    "sha256": "f860fed35fa34e7209179ac167afafa99b161d77752ce31781b02f0d6a712c58",
+    "source": "https://github.com/evo-design/evo/blob/6856bba48bd0b212fb10919bdafc34795338e154/LICENSE"
+  },
+  "flash_attention": {
+    "path": "LICENSES/flash_attention.txt",
+    "sha256": "8c9ccb96c065e706135b6cbad279b721da6156e51f3a5f27c6b3329af9416d73",
+    "source": "https://github.com/Dao-AILab/flash-attention/blob/e2e4333c955b829d0e6087d27ee435f55c80d3a5/LICENSE"
+  },
+  "flash_attention_authors": {
+    "path": "LICENSES/flash_attention.AUTHORS.txt",
+    "sha256": "f3bf4144826a62841b7f9aebc5057f75da2d32a652a573edc67250ec94a377a7",
+    "source": "https://github.com/Dao-AILab/flash-attention/blob/e2e4333c955b829d0e6087d27ee435f55c80d3a5/AUTHORS"
+  },
+  "glue_scglue_default": {
+    "path": "LICENSES/glue_scglue_default.txt",
+    "sha256": "f66904d80415738a11a60a542ebe29688993481f415cbc82f39a1cb7ed6c82fe",
+    "source": "https://github.com/gao-lab/GLUE/blob/5a30146c6148a52210f547c9e9c330ecfbdf1090/LICENSE"
+  },
+  "graph_design": {
+    "path": "LICENSES/graph_design.txt",
+    "sha256": "131ea36feb4a43713cd0c192589e745705bff0c1cb65ab6513b28cc41300dc30",
+    "source": "https://github.com/jingraham/neurips19-graph-protein-design/blob/22e497a2b565fe82f17e12ea37e89dcf4e50e92f/LICENSE"
+  },
+  "gvp": {
+    "path": "LICENSES/gvp.txt",
+    "sha256": "0485e8d2ba7ba70fa56de9242307d50e947f0f5e5e70c0058473da9c659da295",
+    "source": "https://github.com/drorlab/gvp-pytorch/blob/316eea7cd6446dd928e5975634152ec3b28e65f5/LICENSE"
+  },
+  "hyenadna_tiny_1k_d256": {
+    "path": "LICENSES/hyenadna_tiny_1k_d256.txt",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "source": "https://github.com/HazyResearch/hyena-dna/blob/d553021b483b82980aa4b868b37ec2d4332e198a/LICENSE"
+  },
+  "kpgt_base": {
+    "path": "LICENSES/kpgt_base.txt",
+    "sha256": "54421280cc7e4c575e7363314628f9aa65bfe39522385dc92ddf615a6154f778",
+    "source": "https://github.com/lihan97/KPGT/blob/47dc1646c70b2138a157de481d24a1ac35d174cd/LICENSE"
+  },
+  "mace_multireference_official": {
+    "path": "LICENSES/mace_multireference_official.txt",
+    "sha256": "42137790f854ae2b9d29a0a72a4da3f6fb9a21d820b3f276f23b0575af72e86e",
+    "source": "https://github.com/ACEsuit/mace/blob/4d2da09413ac1407f37cdbb6b81fa28e4c15655e/LICENSE.md"
+  },
+  "mamba": {
+    "path": "LICENSES/mamba.txt",
+    "sha256": "760939b000194d04548ede6a857bbe735d1695d8422ec85955c8e2bd7f4b95c5",
+    "source": "https://github.com/state-spaces/mamba/blob/34076d664838588a3c97727b263478ab9f621a07/LICENSE"
+  },
+  "molt5_small": {
+    "path": "LICENSES/molt5_small.txt",
+    "sha256": "f89e1911350e5539d62e683a2a4065d963ac04d93631113172a15c5fdeced3ea",
+    "source": "https://github.com/blender-nlp/MolT5/blob/754f9bffa4a638e2f1386d0ca19b5c3ed0a5b4aa/LICENSE"
+  },
+  "openfold_model_1": {
+    "path": "LICENSES/openfold_model_1.txt",
+    "sha256": "7a77a0f9b49715d3b124b39607c53c5df8795d26f7aae08b12e6dbb9b1ec1a40",
+    "source": "https://github.com/aqlaboratory/openfold/blob/be2ec1841f16c966c65ae0e7599ebbadc725757d/LICENSE"
+  },
+  "pocket2mol_vn_official": {
+    "path": "LICENSES/pocket2mol_vn_official.txt",
+    "sha256": "daa3849202d5dbc1d65a638f61a013e492356b5633c2ace02f6d47890e1d3573",
+    "source": "https://github.com/pengxingang/Pocket2Mol/blob/836a0c4ce487297ad24bc54ac2ebd163de13242c/LICENSE"
+  },
+  "pretrain_gnns": {
+    "path": "LICENSES/pretrain_gnns.txt",
+    "sha256": "857174d742cf54cd32ca258cc98cacd165eec0d1424a71888efb16f1e52477d4",
+    "source": "https://github.com/snap-stanford/pretrain-gnns/blob/8b20528a83b8869ce16451305b32c827258d19a3/LICENSE"
+  },
+  "progen2_small": {
+    "path": "LICENSES/progen2_small.txt",
+    "sha256": "2ed524c49a982a5d7fba75311f149798f2765c310c934991de86cc80f99576f1",
+    "source": "https://github.com/salesforce/progen/blob/9b4d4fb5ec19c9e55c4bb06305c0e613e46c1cf5/LICENSE.txt"
+  },
+  "proteinmpnn_v_48_020": {
+    "path": "LICENSES/proteinmpnn_v_48_020.txt",
+    "sha256": "82009d25ce585631f452b2b24589bdb29c559ccfefa2f200ef312ed5b501a586",
+    "source": "https://github.com/dauparas/ProteinMPNN/blob/8907e6671bfbfc92303b5f79c4b5e6ce47cdef57/LICENSE"
+  },
+  "pyhgt": {
+    "path": "LICENSES/pyhgt.txt",
+    "sha256": "54572f6f2d0175ca56f42a023739f6560dd0ad79ae4ee578553bddd87862c015",
+    "source": "https://github.com/acbull/pyHGT/blob/85eaccd482bc1d1af56c2de297b6e3a88b96d5cd/LICENSE"
+  },
+  "pytorch_geometric": {
+    "path": "LICENSES/pytorch_geometric.txt",
+    "sha256": "89cfb6edc309735916a0c1189dccf761add4af6062ddb34b5a26f60d3efadfea",
+    "source": "https://github.com/pyg-team/pytorch_geometric/blob/f1656e38543f16641ec463a0abe23c43f35d3c93/LICENSE"
+  },
+  "rfdiffusion_base_official": {
+    "path": "LICENSES/rfdiffusion_base_official.txt",
+    "sha256": "eefc2ae77cb92b1414a6ac76b246642fae2189747b1b07747e92e5ddc696ec24",
+    "source": "https://github.com/RosettaCommons/RFdiffusion/blob/2d0c003df46b9db41d119321f15403dec3716cd9/LICENSE"
+  },
+  "rhodesign_ss_official": {
+    "path": "LICENSES/rhodesign_ss_official.txt",
+    "sha256": "4e49a5277d8db964d632f76f13eba54060d07361a84a8af73348ccc0f5062c95",
+    "source": "https://github.com/ml4bio/RhoDesign/blob/70b34f28ae8bb28afd46fc311988ea81dd509af1/LICENSE"
+  },
+  "rhofold_plus_official": {
+    "path": "LICENSES/rhofold_plus_official.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "source": "https://github.com/ml4bio/RhoFold/blob/6bdfbda720184409eb682ce08c05d258162ddc48/LICENSE"
+  },
+  "scbutterfly_b_rna_atac": {
+    "path": "LICENSES/scbutterfly_b_rna_atac.txt",
+    "sha256": "cfc70d362e20124c400f82cec22b71270a5bc6e493ea842c1f2e562b4906246c",
+    "source": "https://github.com/BioX-NKU/scButterfly/blob/eb31e04bb8c4abdf85c4cbecd044fcd359105caa/LICENSE"
+  },
+  "scfoundation_mae_autobin": {
+    "path": "LICENSES/scfoundation_mae_autobin.txt",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "source": "https://github.com/biomap-research/scFoundation/blob/397631c495eddf9ad6644fc00c6ea8139e651245/LICENSE"
+  },
+  "scgpt_finetune_integration": {
+    "path": "LICENSES/scgpt_finetune_integration.txt",
+    "sha256": "1ceeacbed51e2890187425547bc2efd16c1b7ad45189b7dfb21e83a45a2e9d9e",
+    "source": "https://github.com/bowang-lab/scGPT/blob/cebd6fae655b9c585a4807daa3ac31bb764f06b4/LICENSE"
+  },
+  "scmvp_multiview_attention": {
+    "path": "LICENSES/scmvp_multiview_attention.txt",
+    "sha256": "2f176ccf33aabd15dfcc482554d290f12827f376e617543e4d24b5dfa227639c",
+    "source": "https://github.com/bm2-lab/scMVP/blob/9db000194d6f4adff3f94cc9f4640473f09e1298/LICENSE"
+  },
+  "scprotein_stage2_gcn": {
+    "path": "LICENSES/scprotein_stage2_gcn.txt",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "source": "https://github.com/TencentAILabHealthcare/scPROTEIN/blob/571cb88c2ee6e859f6df008ae24044010f7d34cd/LICENSE"
+  },
+  "se3_public": {
+    "path": "LICENSES/se3_public.txt",
+    "sha256": "1c5205b415d37b7fc1d6d215aaca5da883b84771186d9c7c3df747daa2f5ed90",
+    "source": "https://github.com/FabianFuchsML/se3-transformer-public/blob/a9010df47cc6bb90d885af16fd53e299c0586573/README.md",
+    "section": "License"
+  },
+  "se3_pytorch": {
+    "path": "LICENSES/se3_pytorch.txt",
+    "sha256": "fe74654058fe2ba069808dbf36defd6e207baf8859f36366a6a3ceae5aa6ecc5",
+    "source": "https://github.com/lucidrains/se3-transformer-pytorch/blob/dcf32d8aaa26fdf199f5739c6b56afbd8232dbc0/LICENSE"
+  },
+  "sigra_transimg": {
+    "path": "LICENSES/sigra_transimg.txt",
+    "sha256": "8ff66665133f3821ed514a7f514e891491770877c7330e7334aeebb84e8bdeed",
+    "source": "https://github.com/QSong-github/SiGra/blob/4786b2e4e33cb2b2436145e0ca23c9255ad2611e/LICENCE"
+  },
+  "stripedhyena": {
+    "path": "LICENSES/stripedhyena.txt",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "source": "https://pypi.org/project/stripedhyena/0.2.2/",
+    "wheel_sha256": "27286a9bcac5db72ad1412c3d4a91b0cf1b84f5334be30b250d6b545e1e63164"
+  },
+  "torchmd_net_et_qm9": {
+    "path": "LICENSES/torchmd_net_et_qm9.txt",
+    "sha256": "eed533e6f54f0f761caa5cfd6f964a39dc5633af8a41f95b47d97e3080085a40",
+    "source": "https://github.com/torchmd/torchmd-net/blob/2a2c913352a8b5fd297a33dd0ec35c4d69fb1eea/LICENSE"
+  },
+  "transformers": {
+    "path": "LICENSES/transformers.txt",
+    "sha256": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049",
+    "source": "https://github.com/huggingface/transformers/blob/4fdf58afb72b0754da30037fc800b6044e7d9c99/LICENSE"
+  },
+  "KernelBench": {
+    "path": "LICENSES/KernelBench.txt",
+    "sha256": "4a4e6734144d38f84f8d71a0c4fab7f6333507aa54a2e5ae973e606b2a7c36a1",
+    "source": "https://github.com/ScalingIntelligence/KernelBench"
+  },
+  "se3_vendor": {
+    "path": "third_party/rfdiffusion_se3_transformer/LICENSE",
+    "sha256": "1195ca3cd4b6035cc2fb6cc58e89836a5b6e7951a008994a6a578438db66f5e2",
+    "source": "https://github.com/RosettaCommons/RFdiffusion/tree/2d0c003df46b9db41d119321f15403dec3716cd9/env/SE3Transformer"
+  },
+  "se3_notice": {
+    "path": "third_party/rfdiffusion_se3_transformer/NOTICE",
+    "sha256": "ef150044596c547c528ae85591c90ad26d95c506eecdf39a0e11cadbf4c297d9",
+    "source": "https://github.com/RosettaCommons/RFdiffusion/tree/2d0c003df46b9db41d119321f15403dec3716cd9/env/SE3Transformer"
+  }
+}

@@ -1,0 +1,4 @@
+# CPython 3.10, Linux x86-64, torch 2.3, CUDA 12.1. Install with --no-deps.
+https://data.dgl.ai/wheels/torch-2.3/cu121/dgl-2.3.0%2Bcu121-cp310-cp310-manylinux1_x86_64.whl#sha256=0423c4e819482077aee0c8c70dec2bfc160ada86ea473313d03bf61045d6ae17
+https://data.pyg.org/whl/torch-2.3.0%2Bcu121/torch_scatter-2.1.2%2Bpt23cu121-cp310-cp310-linux_x86_64.whl#sha256=5d3ef94798157e509a693def8a3363fe52c700ceff72d9693d120fa40b0f69f3
+https://data.pyg.org/whl/torch-2.3.0%2Bcu121/torch_cluster-1.6.3%2Bpt23cu121-cp310-cp310-linux_x86_64.whl#sha256=c3e20bd00600280133cd75e115378279c3c4415a1748e40493274c80c66cd733

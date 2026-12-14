@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+.env
+.DS_Store
+build/
+dist/
+.vitakernels/
+runs/
+results/
+candidates/
+logs/
+protocols/level?/case_packs/final_evaluation.yaml
+protocols/level?/case_packs/manifest.yaml
+src/vitakernels/community/upstream/

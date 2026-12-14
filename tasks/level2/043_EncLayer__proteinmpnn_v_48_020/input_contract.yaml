@@ -1,0 +1,605 @@
+schema_version: 1
+task_id: 043_EncLayer__proteinmpnn_v_48_020
+domain: proteomics
+model:
+  module: task.py
+  class_name: Model
+  initialization:
+    provider: task_function
+    function: get_init_inputs
+generator:
+  module: input_generator.py
+  plan_function: plan_case
+  generate_function: generate_case
+  validate_function: validate_case
+  version: level2-contract-v2
+  settings:
+    generator_kind: proteinmpnn_enc_layer
+    arguments:
+    - kind: generated
+      name: node_hidden
+    - kind: generated
+      name: edge_hidden
+    - kind: generated
+      name: neighbor_index
+    - kind: generated
+      name: node_mask
+    - kind: generated
+      name: neighbor_attention_mask
+    performance_roles:
+    - small
+    - nominal
+    - stress
+    control_role_values:
+      batch_size:
+      - 1
+      - 1
+      - 2
+      residue_count:
+      - 32
+      - 96
+      - 192
+      neighbor_count:
+      - 32
+      - 48
+      - 48
+      hidden_width:
+      - 128
+      feature_distribution:
+      - normal
+      - uniform
+      - laplace
+      mask_pattern:
+      - all_valid
+      - right_padding
+      - interior_holes
+      neighbor_topology:
+      - local_offset
+      - irregular
+      - mixed_chain_local
+    validation_rules: []
+    neighbor_count_rule: min(48,residue_count)
+    neighbor_index: valid [B,L,K] int64 K-neighbor lists, deterministic under seed, including self only when source KNN construction
+      would include it
+    mask_attend: mask_v[:,:,None] * gather(mask_v,e_idx)
+    minimum_valid_residues: 1
+evidence:
+- id: task_source
+  kind: task_source
+  reference: tasks/level2/043_EncLayer__proteinmpnn_v_48_020/reference.py
+  location: Model.forward, get_init_inputs, and retained nominal get_inputs
+  claim: Defines the immutable Level-2 neural workload, constructor configuration, and captured source call signature.
+- id: selected_source
+  kind: official_repository
+  reference: https://github.com/dauparas/ProteinMPNN
+  location: Selected parent model source target and upstream architecture
+  claim: Exact module extraction from the official ProteinMPNN v_48_020 PyTorch implementation.
+- id: derived_contract
+  kind: benchmark_policy
+  reference: tasks/level2/043_EncLayer__proteinmpnn_v_48_020/input_contract.yaml
+  location: generator.settings and input specifications
+  claim: Records shape equalities, index bounds, aliasing, and cross-field conditions strictly derived from the retained forward.
+- id: sampling_policy
+  kind: benchmark_policy
+  reference: tasks/level2/043_EncLayer__proteinmpnn_v_48_020/input_contract.yaml
+  location: dimension_policies and generator.settings
+  claim: Records bounded small, nominal, and stress choices separately from direct source limits.
+dimension_policies:
+- dimension: input_value_domain_distribution
+  status: variable
+  rationale: The input value domain distribution policy is variable; only source-supported controls are exercised. Variable
+    controls for this task are ['batch_size', 'residue_count', 'neighbor_count', 'feature_distribution', 'mask_pattern', 'neighbor_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: shape
+  status: variable
+  rationale: The shape policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['batch_size', 'residue_count', 'neighbor_count', 'feature_distribution', 'mask_pattern', 'neighbor_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: batch
+  status: variable
+  rationale: The batch policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['batch_size', 'residue_count', 'neighbor_count', 'feature_distribution', 'mask_pattern', 'neighbor_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: parameter_values
+  status: variable
+  rationale: The parameter values policy is variable; only source-supported controls are exercised. Variable controls for
+    this task are ['batch_size', 'residue_count', 'neighbor_count', 'feature_distribution', 'mask_pattern', 'neighbor_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: initialization
+  status: variable
+  rationale: The initialization policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['batch_size', 'residue_count', 'neighbor_count', 'feature_distribution', 'mask_pattern', 'neighbor_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dtype
+  status: fixed
+  rationale: The dtype policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['batch_size', 'residue_count', 'neighbor_count', 'feature_distribution', 'mask_pattern', 'neighbor_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: layout
+  status: fixed
+  rationale: The layout policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['batch_size', 'residue_count', 'neighbor_count', 'feature_distribution', 'mask_pattern', 'neighbor_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: mask
+  status: variable
+  rationale: The mask policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['batch_size', 'residue_count', 'neighbor_count', 'feature_distribution', 'mask_pattern', 'neighbor_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: sparsity
+  status: not_applicable
+  rationale: The selected forward has no sparsity input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: raggedness
+  status: mixed
+  rationale: The raggedness policy is mixed; only source-supported controls are exercised. Variable controls for this task
+    are ['batch_size', 'residue_count', 'neighbor_count', 'feature_distribution', 'mask_pattern', 'neighbor_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: token_content
+  status: not_applicable
+  rationale: The selected forward has no token content input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_topology
+  status: not_applicable
+  rationale: The selected forward has no graph topology input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_size
+  status: not_applicable
+  rationale: The selected forward has no graph size input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: geometry
+  status: not_applicable
+  rationale: The selected forward has no geometry input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: transformations
+  status: not_applicable
+  rationale: The selected forward has no transformations input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: noise_corruption
+  status: not_applicable
+  rationale: The selected forward has no noise corruption input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: missingness
+  status: not_applicable
+  rationale: The selected forward has no missingness input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: zero_pattern
+  status: variable
+  rationale: The zero pattern policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['batch_size', 'residue_count', 'neighbor_count', 'feature_distribution', 'mask_pattern', 'neighbor_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dynamic_range
+  status: variable
+  rationale: The dynamic range policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['batch_size', 'residue_count', 'neighbor_count', 'feature_distribution', 'mask_pattern', 'neighbor_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: cross_field_dependencies
+  status: mixed
+  rationale: The cross field dependencies policy is mixed; only source-supported controls are exercised. Variable controls
+    for this task are ['batch_size', 'residue_count', 'neighbor_count', 'feature_distribution', 'mask_pattern', 'neighbor_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+controls:
+- name: batch_size
+  category: batch
+  status: variable
+  applies_to:
+  - args[0]:0
+  - args[1]:0
+  - args[2]:0
+  - args[3]:0
+  - args[4]:0
+  - output:$[0]:0
+  - output:$[1]:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 1
+    - 2
+    exclusions: []
+  nominal: 1
+  required_coverage:
+  - choice_0
+  - choice_1
+  description: 'batch_size. Direct source constraint: EncLayer supports a shared leading batch. Derived constraint: Both residual
+    outputs preserve it. Benchmark sampling policy: Keep batch one for small/nominal folding workloads and add batch-two stress.'
+- name: residue_count
+  category: shape
+  status: variable
+  applies_to:
+  - args[0]:1
+  - args[1]:1
+  - args[2]:1
+  - args[3]:1
+  - args[4]:1
+  - output:$[0]:1
+  - output:$[1]:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 32
+    - 96
+    - 192
+    exclusions: []
+  nominal: 96
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'residue_count. Direct source constraint: The layer accepts runtime protein length L. Derived constraint: Node
+    and edge tensors share residue source axis. Benchmark sampling policy: 32/96/192 bracket the captured 96-residue workload.'
+- name: neighbor_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - args[1]:2
+  - args[2]:2
+  - args[4]:2
+  - output:$[1]:2
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 32
+    - 48
+    exclusions: []
+  nominal: 48
+  required_coverage:
+  - choice_0
+  - choice_1
+  description: 'neighbor_count. Direct source constraint: Official top_k=48 and K cannot exceed L. Derived constraint: K=min(48,L)
+    for source-generated neighborhoods. Benchmark sampling policy: Role values exactly apply min(48,L).'
+- name: hidden_width
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0]:2
+  - args[1]:3
+  - output:$[0]:2
+  - output:$[1]:3
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 128
+  description: 'hidden_width. Direct source constraint: num_hidden=128 and num_in=256. Derived constraint: h_v width 128 and
+    h_e width 128 concatenate to 256 in cat_neighbors_nodes. Benchmark sampling policy: Architecture identity is fixed.'
+- name: feature_distribution
+  category: distribution
+  status: variable
+  applies_to:
+  - args[0]
+  - args[1]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - normal
+    - uniform
+    - laplace
+    exclusions: []
+  nominal: uniform
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'feature_distribution. Direct source constraint: h_v and h_e are post-embedding ProteinMPNN representations.
+    Derived constraint: LayerNorm/residual MLP paths accept finite signed values. Benchmark sampling policy: Centered families
+    at bounded scale.'
+- name: mask_pattern
+  category: mask
+  status: variable
+  applies_to:
+  - args[3]
+  - args[4]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - all_valid
+    - right_padding
+    - interior_holes
+    exclusions: []
+  nominal: right_padding
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'mask_pattern. Direct source constraint: mask_v and mask_attend are optional multiplicative masks in EncLayer.
+    Derived constraint: mask_attend[b,i,k]=mask_v[b,i]*mask_v[b,e_idx[b,i,k]]. Benchmark sampling policy: Generate linked
+    masks; do not sample mask_attend independently.'
+- name: neighbor_topology
+  category: graph_topology
+  status: variable
+  applies_to:
+  - args[2]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - local_offset
+    - irregular
+    - mixed_chain_local
+    exclusions: []
+  nominal: irregular
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'neighbor_topology. Direct source constraint: e_idx indexes h_v neighbors. Derived constraint: Every index
+    is in [0,L); repeated neighbors are excluded when K<=L. Benchmark sampling policy: Cover regular and irregular bounded-degree
+    neighborhoods.'
+distributions:
+- name: feature_distribution
+  family: feature_distribution
+  applies_to:
+  - args[0]
+  - args[1]
+  parameters:
+    legal_values:
+    - normal
+    - uniform
+    - laplace
+  constraints:
+  - h_v and h_e are post-embedding ProteinMPNN representations.
+  - Centered families at bounded scale.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: mask_pattern
+  family: mask_pattern
+  applies_to:
+  - args[3]
+  - args[4]
+  parameters:
+    legal_values:
+    - all_valid
+    - right_padding
+    - interior_holes
+  constraints:
+  - mask_v and mask_attend are optional multiplicative masks in EncLayer.
+  - Generate linked masks; do not sample mask_attend independently.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: neighbor_topology
+  family: neighbor_topology
+  applies_to:
+  - args[2]
+  parameters:
+    legal_values:
+    - local_offset
+    - irregular
+    - mixed_chain_local
+  constraints:
+  - e_idx indexes h_v neighbors.
+  - Cover regular and irregular bounded-degree neighborhoods.
+  evidence:
+  - task_source
+  - sampling_policy
+input_fields:
+- path: args[0]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - batch_size
+  - residue_count
+  - 128
+  semantics: Node hidden states h_v.
+  controls:
+  - batch_size
+  - feature_distribution
+  - hidden_width
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[1]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - batch_size
+  - residue_count
+  - neighbor_count
+  - 128
+  semantics: Neighbor-aligned edge hidden states h_e.
+  controls:
+  - batch_size
+  - feature_distribution
+  - hidden_width
+  - neighbor_count
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[2]
+  kind: tensor
+  dtypes:
+  - int64
+  shape:
+  - batch_size
+  - residue_count
+  - neighbor_count
+  semantics: Neighbor residue indices e_idx.
+  controls:
+  - batch_size
+  - neighbor_count
+  - neighbor_topology
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[3]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - batch_size
+  - residue_count
+  semantics: Binary valid-residue mask.
+  controls:
+  - batch_size
+  - mask_pattern
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[4]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - batch_size
+  - residue_count
+  - neighbor_count
+  semantics: Derived binary mask for valid source-neighbor pairs.
+  controls:
+  - batch_size
+  - mask_pattern
+  - neighbor_count
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+structural_invariants:
+- id: proteinmpnn_neighbor_range
+  description: 'Every e_idx value is in [0,L) and its [B,L,K] axes match h_e/mask_attend. Evidence: cat_neighbors_nodes gathers
+    h_v using e_idx.'
+  validator: neighbor_index_shape_range
+  evidence:
+  - task_source
+- id: proteinmpnn_linked_mask
+  description: 'mask_attend is exactly source-node mask times gathered neighbor-node mask. Evidence: Official ProteinMPNN
+    full forward constructs mask_attend this way before EncLayer.'
+  validator: derived_neighbor_mask
+  evidence:
+  - task_source
+- id: proteinmpnn_nonempty
+  description: 'Each batch member retains at least one valid residue. Evidence: Empty proteins are outside the source interface.'
+  validator: mask_any_per_batch:args[3]
+  evidence:
+  - derived_contract
+evaluation_state:
+  initialization_method: source_implementation
+  vary_initialization_seed: true
+  checkpoint_required: false
+  model_mode: eval
+  forward_randomness: forbidden
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  parameter_overrides: []
+output:
+  structure: tuple
+  leaves:
+  - path: $[0]
+    kind: tensor
+    dtype: float32
+    atol: 1.0e-05
+    rtol: 1.0e-07
+    shape:
+    - batch_size
+    - residue_count
+    - 128
+    semantics: Updated node hidden states.
+    allow_nonfinite: false
+  - path: $[1]
+    kind: tensor
+    dtype: float32
+    atol: 1.0e-05
+    rtol: 1.0e-07
+    shape:
+    - batch_size
+    - residue_count
+    - neighbor_count
+    - 128
+    semantics: Updated neighbor edge hidden states.
+    allow_nonfinite: false
+performance_profile: heavy
+unresolved_items: []

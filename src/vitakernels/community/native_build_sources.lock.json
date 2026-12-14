@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "reason": "Pinned source distributions omit required CUDA files; build the unchanged full upstream release commits instead.",
+  "sources": [
+    {
+      "package": "causal-conv1d",
+      "version": "1.2.0.post2",
+      "repository": "https://github.com/Dao-AILab/causal-conv1d.git",
+      "revision": "96456720c00393a5c32872d8352d7a7ec31fb3db",
+      "archive_sha256": "5cae301e478f7cd9291974e448ba4f41b48e562a341c42a6a8bbf83882d1598c",
+      "release_tag": "v1.2.0.post2",
+      "required_cuda_source": "csrc/causal_conv1d.cpp"
+    },
+    {
+      "package": "mamba-ssm",
+      "version": "1.2.0.post1",
+      "repository": "https://github.com/state-spaces/mamba.git",
+      "revision": "34076d664838588a3c97727b263478ab9f621a07",
+      "archive_sha256": "f58d2609af14b464d33a3c6a5f9eba2f70f4c5e4a6a901c6d5492c3f763ba43f",
+      "release_tag": "v1.2.0.post1",
+      "required_cuda_source": "csrc/selective_scan/selective_scan.cpp"
+    }
+  ]
+}

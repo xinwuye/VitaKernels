@@ -1,0 +1,409 @@
+schema_version: 1
+task_id: 030_SingleTranslator__scbutterfly_b_rna_atac
+domain: single_cell_analysis
+model:
+  module: task.py
+  class_name: Model
+  initialization:
+    provider: task_function
+    function: get_init_inputs
+generator:
+  module: input_generator.py
+  plan_function: plan_case
+  generate_function: generate_case
+  validate_function: validate_case
+  version: level2-contract-v2
+  settings:
+    generator_kind: declarative
+    arguments:
+    - kind: tensor
+      shape:
+      - batch_size
+      - 128
+      dtype: float32
+      distribution: activation
+      family_control: input_distribution
+      scale_control: input_scale
+    performance_roles:
+    - small
+    - nominal
+    - stress
+    control_role_values:
+      batch_size:
+      - 2
+      - 4
+      - 8
+      translator_width:
+      - 128
+      input_distribution:
+      - normal
+      - uniform
+      - laplace
+      input_scale:
+      - 0.5
+      - 1.0
+      - 2.0
+    validation_rules: []
+evidence:
+- id: task_source
+  kind: task_source
+  reference: tasks/level2/030_SingleTranslator__scbutterfly_b_rna_atac/reference.py
+  location: Model.forward, get_init_inputs, and retained nominal get_inputs
+  claim: Defines the immutable Level-2 neural workload, constructor configuration, and captured source call signature.
+- id: selected_source
+  kind: official_repository
+  reference: https://github.com/BioX-NKU/scButterfly
+  location: Selected parent model source target and upstream architecture
+  claim: Exact module extraction from the authors' PyTorch scButterfly implementation and selected B RNA-to-ATAC configuration.
+- id: derived_contract
+  kind: benchmark_policy
+  reference: tasks/level2/030_SingleTranslator__scbutterfly_b_rna_atac/input_contract.yaml
+  location: generator.settings and input specifications
+  claim: Records shape equalities, index bounds, aliasing, and cross-field conditions strictly derived from the retained forward.
+- id: sampling_policy
+  kind: benchmark_policy
+  reference: tasks/level2/030_SingleTranslator__scbutterfly_b_rna_atac/input_contract.yaml
+  location: dimension_policies and generator.settings
+  claim: Records bounded small, nominal, and stress choices separately from direct source limits.
+dimension_policies:
+- dimension: input_value_domain_distribution
+  status: variable
+  rationale: The input value domain distribution policy is variable; only source-supported controls are exercised. Variable
+    controls for this task are ['batch_size', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: shape
+  status: variable
+  rationale: The shape policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['batch_size', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: batch
+  status: variable
+  rationale: The batch policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['batch_size', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: parameter_values
+  status: variable
+  rationale: The parameter values policy is variable; only source-supported controls are exercised. Variable controls for
+    this task are ['batch_size', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: initialization
+  status: variable
+  rationale: The initialization policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['batch_size', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dtype
+  status: fixed
+  rationale: The dtype policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['batch_size', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: layout
+  status: fixed
+  rationale: The layout policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['batch_size', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: mask
+  status: not_applicable
+  rationale: The selected forward has no mask input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: sparsity
+  status: not_applicable
+  rationale: The selected forward has no sparsity input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: raggedness
+  status: not_applicable
+  rationale: The selected forward has no raggedness input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: token_content
+  status: not_applicable
+  rationale: The selected forward has no token content input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_topology
+  status: not_applicable
+  rationale: The selected forward has no graph topology input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_size
+  status: not_applicable
+  rationale: The selected forward has no graph size input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: geometry
+  status: not_applicable
+  rationale: The selected forward has no geometry input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: transformations
+  status: not_applicable
+  rationale: The selected forward has no transformations input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: noise_corruption
+  status: not_applicable
+  rationale: The selected forward has no noise corruption input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: missingness
+  status: not_applicable
+  rationale: The selected forward has no missingness input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: zero_pattern
+  status: not_applicable
+  rationale: The selected forward has no zero pattern input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dynamic_range
+  status: variable
+  rationale: The dynamic range policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['batch_size', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: cross_field_dependencies
+  status: mixed
+  rationale: The cross field dependencies policy is mixed; only source-supported controls are exercised. Variable controls
+    for this task are ['batch_size', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+controls:
+- name: batch_size
+  category: batch
+  status: variable
+  applies_to:
+  - args[0]:0
+  - output:$[0]:0
+  - output:$[1]:0
+  - output:$[2]:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 2
+    - 4
+    - 8
+    exclusions: []
+  nominal: 4
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'batch_size. Direct source constraint: All three Linear/BatchNorm branches accept a leading batch axis. Derived
+    constraint: Reconstruction, mean, and log-variance preserve batch size. Benchmark sampling policy: Includes captured batch
+    4 and safe neighboring workloads.'
+- name: translator_width
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0]:1
+  - output:$[0]:1
+  - output:$[1]:1
+  - output:$[2]:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 128
+  description: 'translator_width. Direct source constraint: Both translator_input_dim and translator_embed_dim are 128. Derived
+    constraint: All three returned tensors therefore have width 128. Benchmark sampling policy: Fixed by selected configuration.'
+- name: input_distribution
+  category: distribution
+  status: variable
+  applies_to:
+  - args[0]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - normal
+    - uniform
+    - laplace
+    exclusions: []
+  nominal: uniform
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'input_distribution. Direct source constraint: The translator consumes a learned dense embedding with no token/count
+    restriction. Derived constraint: The branch computations are valid for finite signed values. Benchmark sampling policy:
+    Centered families vary tails while respecting the source interface.'
+- name: input_scale
+  category: dynamic_range
+  status: variable
+  applies_to:
+  - args[0]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: float
+    choices:
+    - 0.5
+    - 1.0
+    - 2.0
+    exclusions: []
+  nominal: 1.0
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'input_scale. Direct source constraint: No fixed numerical range is asserted by the source. Derived constraint:
+    Moderate scales remain stable through BatchNorm and LeakyReLU. Benchmark sampling policy: Use 0.5, 1.0, and 2.0.'
+distributions:
+- name: input_distribution
+  family: input_distribution
+  applies_to:
+  - args[0]
+  parameters:
+    legal_values:
+    - normal
+    - uniform
+    - laplace
+  constraints:
+  - The translator consumes a learned dense embedding with no token/count restriction.
+  - Centered families vary tails while respecting the source interface.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: input_scale
+  family: input_scale
+  applies_to:
+  - args[0]
+  parameters:
+    legal_values:
+    - 0.5
+    - 1.0
+    - 2.0
+  constraints:
+  - No fixed numerical range is asserted by the source.
+  - Use 0.5, 1.0, and 2.0.
+  evidence:
+  - task_source
+  - sampling_policy
+input_fields:
+- path: args[0]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - batch_size
+  - 128
+  semantics: Dense paired-modality translator input.
+  controls:
+  - batch_size
+  - input_distribution
+  - input_scale
+  - translator_width
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+structural_invariants:
+- id: translator_shared_shape
+  description: 'Input and all three output leaves share [batch_size,128]. Evidence: All selected Linear layers have 128 input/output
+    widths.'
+  validator: same_shape:args[0],$[0],$[1],$[2]
+  evidence:
+  - derived_contract
+evaluation_state:
+  initialization_method: source_implementation
+  vary_initialization_seed: true
+  checkpoint_required: false
+  model_mode: eval
+  forward_randomness: forbidden
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  parameter_overrides: []
+output:
+  structure: tuple
+  leaves:
+  - path: $[0]
+    kind: tensor
+    dtype: float32
+    atol: 1.0e-05
+    rtol: 1.0e-07
+    shape:
+    - batch_size
+    - 128
+    semantics: Decoded reconstruction from the mean branch.
+    allow_nonfinite: false
+  - path: $[1]
+    kind: tensor
+    dtype: float32
+    atol: 1.0e-05
+    rtol: 1.0e-07
+    shape:
+    - batch_size
+    - 128
+    semantics: Latent mean embedding.
+    allow_nonfinite: false
+  - path: $[2]
+    kind: tensor
+    dtype: float32
+    atol: 1.0e-05
+    rtol: 1.0e-07
+    shape:
+    - batch_size
+    - 128
+    semantics: Latent log-variance embedding.
+    allow_nonfinite: false
+performance_profile: standard
+unresolved_items: []

@@ -1,0 +1,627 @@
+schema_version: 1
+task_id: 048_ConvSE3__rfdiffusion_base_official/02_partial_fusion
+domain: proteomics
+model:
+  module: task.py
+  class_name: Model
+  initialization:
+    provider: task_function
+    function: get_init_inputs
+generator:
+  module: input_generator.py
+  plan_function: plan_case
+  generate_function: generate_case
+  validate_function: validate_case
+  version: level2-contract-v2
+  settings:
+    generator_kind: conv_se3
+    arguments:
+    - kind: generated
+      name: node_feature_dict
+    - kind: generated
+      name: edge_feature_dict
+    - kind: generated
+      name: dgl_graph
+    - kind: generated
+      name: se3_basis_dict
+    performance_roles:
+    - small
+    - nominal
+    - stress
+    control_role_values:
+      node_count:
+      - 12
+      - 16
+      - 24
+      edge_count:
+      - 132
+      - 240
+      - 552
+      input_scalar_channels:
+      - 8
+      input_vector_channels:
+      - 3
+      edge_scalar_channels:
+      - 33
+      output_channels:
+      - 16
+      fused_frequency_width:
+      - 4
+      max_degree:
+      - 1
+      input_distribution:
+      - normal
+      - uniform
+      - laplace
+      input_scale:
+      - 0.5
+      - 1.0
+      - 2.0
+      coordinate_scale:
+      - 0.5
+      - 1.0
+      - 2.0
+    validation_rules: []
+    node_channels:
+      '0': 8
+      '1': 3
+    edge_channels: 33
+    graph_topology: complete_directed_no_self
+    edge_count_formula: node_count*(node_count-1)
+    relative_position: one finite nonzero 3-vector per graph edge in graph edge order
+    basis:
+      builder: task.get_basis then task.update_basis_with_fused
+      max_degree: 1
+      compute_gradients: false
+      use_pad_trick: false
+      amp: false
+      fully_fused: false
+      required_keys:
+      - in0_fused
+      - in1_fused
+    transformations: Rotate rel_pos and degree-one node features jointly and recompute basis.
+evidence:
+- id: task_source
+  kind: task_source
+  reference: tasks/level2/048_ConvSE3__rfdiffusion_base_official/02_partial_fusion/reference.py
+  location: Model.forward, get_init_inputs, and retained nominal get_inputs
+  claim: Defines the immutable Level-2 neural workload, constructor configuration, and captured source call signature.
+- id: selected_source
+  kind: official_repository
+  reference: https://github.com/RosettaCommons/RFdiffusion
+  location: Selected parent model source target and upstream architecture
+  claim: Exact module/source closure from the official RFdiffusion base PyTorch implementation; SE(3) primitives retain its
+    NVIDIA SE(3)-Transformer dependency semantics.
+- id: derived_contract
+  kind: benchmark_policy
+  reference: tasks/level2/048_ConvSE3__rfdiffusion_base_official/02_partial_fusion/input_contract.yaml
+  location: generator.settings and input specifications
+  claim: Records shape equalities, index bounds, aliasing, and cross-field conditions strictly derived from the retained forward.
+- id: sampling_policy
+  kind: benchmark_policy
+  reference: tasks/level2/048_ConvSE3__rfdiffusion_base_official/02_partial_fusion/input_contract.yaml
+  location: dimension_policies and generator.settings
+  claim: Records bounded small, nominal, and stress choices separately from direct source limits.
+dimension_policies:
+- dimension: input_value_domain_distribution
+  status: variable
+  rationale: The input value domain distribution policy is variable; only source-supported controls are exercised. Variable
+    controls for this task are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'coordinate_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: shape
+  status: variable
+  rationale: The shape policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'coordinate_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: batch
+  status: not_applicable
+  rationale: The selected forward has no batch input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: parameter_values
+  status: variable
+  rationale: The parameter values policy is variable; only source-supported controls are exercised. Variable controls for
+    this task are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'coordinate_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: initialization
+  status: variable
+  rationale: The initialization policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'coordinate_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dtype
+  status: fixed
+  rationale: The dtype policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'coordinate_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: layout
+  status: fixed
+  rationale: The layout policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'coordinate_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: mask
+  status: not_applicable
+  rationale: The selected forward has no mask input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: sparsity
+  status: variable
+  rationale: The sparsity policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'coordinate_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: raggedness
+  status: mixed
+  rationale: The raggedness policy is mixed; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'coordinate_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: token_content
+  status: not_applicable
+  rationale: The selected forward has no token content input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_topology
+  status: fixed
+  rationale: The graph topology policy is fixed; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'coordinate_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_size
+  status: variable
+  rationale: The graph size policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'coordinate_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: geometry
+  status: variable
+  rationale: The geometry policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'coordinate_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: transformations
+  status: not_applicable
+  rationale: The selected forward has no transformations input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: noise_corruption
+  status: not_applicable
+  rationale: The selected forward has no noise corruption input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: missingness
+  status: not_applicable
+  rationale: The selected forward has no missingness input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: zero_pattern
+  status: fixed
+  rationale: The zero pattern policy is fixed; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'coordinate_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dynamic_range
+  status: variable
+  rationale: The dynamic range policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'coordinate_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: cross_field_dependencies
+  status: mixed
+  rationale: The cross field dependencies policy is mixed; only source-supported controls are exercised. Variable controls
+    for this task are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'coordinate_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+controls:
+- name: node_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - args[0]['0']:0
+  - args[0]['1']:0
+  - args[2]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 12
+    - 16
+    - 24
+    exclusions: []
+  nominal: 16
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'node_count. Direct source constraint: ConvSE3 accepts runtime graph/node count. Derived constraint: This unpooled
+    variant emits one fused row per graph edge. Benchmark sampling policy: 12/16/24 bracket captured N=16.'
+- name: edge_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - args[1]['0']:0
+  - args[2]
+  - args[3]
+  - output:$:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 132
+    - 240
+    - 552
+    exclusions: []
+  nominal: 240
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'edge_count. Direct source constraint: Captured graph is complete directed no-self. Derived constraint: E=N*(N-1).
+    Benchmark sampling policy: Explicit role values follow source graph construction.'
+- name: input_scalar_channels
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0]['0']:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 8
+  description: 'input_scalar_channels. Direct source constraint: fiber_in degree zero has 8 channels. Derived constraint:
+    One scalar frequency component. Benchmark sampling policy: Architecture identity is fixed.'
+- name: input_vector_channels
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0]['1']:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 3
+  description: 'input_vector_channels. Direct source constraint: fiber_in degree one has 3 channels. Derived constraint: Three
+    Cartesian components per channel. Benchmark sampling policy: Architecture identity is fixed.'
+- name: edge_scalar_channels
+  category: shape
+  status: fixed
+  applies_to:
+  - args[1]['0']:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 33
+  description: 'edge_scalar_channels. Direct source constraint: Captured edge invariant feature width is 33. Derived constraint:
+    Final singleton degree component is squeezed internally. Benchmark sampling policy: Captured interface is fixed.'
+- name: output_channels
+  category: shape
+  status: fixed
+  applies_to:
+  - output:$:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 16
+  description: 'output_channels. Direct source constraint: fiber_out has 16 channels for each degree 0 and 1. Derived constraint:
+    allow_fused_output=True concatenates output frequencies into one fused tensor. Benchmark sampling policy: Architecture
+    identity is fixed.'
+- name: fused_frequency_width
+  category: shape
+  status: fixed
+  applies_to:
+  - output:$:2
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 4
+  description: 'fused_frequency_width. Direct source constraint: Output degrees are 0 and 1. Derived constraint: Their frequency
+    sizes concatenate as 1+3=4. Benchmark sampling policy: Fixed by output fiber.'
+- name: max_degree
+  category: shape
+  status: fixed
+  applies_to:
+  - args[3]
+  - Model.__init__
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 1
+  description: 'max_degree. Direct source constraint: max_degree=1 and fuse level PARTIAL. Derived constraint: Input-degree
+    fused basis keys are required. Benchmark sampling policy: Variant identity is fixed.'
+- name: input_distribution
+  category: distribution
+  status: variable
+  applies_to:
+  - args[0]
+  - args[1]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - normal
+    - uniform
+    - laplace
+    exclusions: []
+  nominal: uniform
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'input_distribution. Direct source constraint: Inputs are learned SE(3) features. Derived constraint: Degree-one
+    values share the geometry frame. Benchmark sampling policy: Three centered families.'
+- name: input_scale
+  category: dynamic_range
+  status: variable
+  applies_to:
+  - args[0]
+  - args[1]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: float
+    choices:
+    - 0.5
+    - 1.0
+    - 2.0
+    exclusions: []
+  nominal: 1.0
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'input_scale. Direct source constraint: Source accepts finite hidden features. Derived constraint: Moderate
+    scales remain stable. Benchmark sampling policy: 0.5/1/2.'
+- name: coordinate_scale
+  category: dynamic_range
+  status: variable
+  applies_to:
+  - args[2].edata['rel_pos']
+  - args[3]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: float
+    choices:
+    - 0.5
+    - 1.0
+    - 2.0
+    exclusions: []
+  nominal: 1.0
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'coordinate_scale. Direct source constraint: Basis is a deterministic function of rel_pos. Derived constraint:
+    Basis must be recomputed for every geometry/rotation. Benchmark sampling policy: 0.5/1/2 with proper rotations.'
+distributions:
+- name: input_distribution
+  family: input_distribution
+  applies_to:
+  - args[0]
+  - args[1]
+  parameters:
+    legal_values:
+    - normal
+    - uniform
+    - laplace
+  constraints:
+  - Inputs are learned SE(3) features.
+  - Three centered families.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: input_scale
+  family: input_scale
+  applies_to:
+  - args[0]
+  - args[1]
+  parameters:
+    legal_values:
+    - 0.5
+    - 1.0
+    - 2.0
+  constraints:
+  - Source accepts finite hidden features.
+  - 0.5/1/2.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: coordinate_scale
+  family: coordinate_scale
+  applies_to:
+  - args[2].edata['rel_pos']
+  - args[3]
+  parameters:
+    legal_values:
+    - 0.5
+    - 1.0
+    - 2.0
+  constraints:
+  - Basis is a deterministic function of rel_pos.
+  - 0.5/1/2 with proper rotations.
+  evidence:
+  - task_source
+  - sampling_policy
+input_fields:
+- path: args[0]['0']
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - node_count
+  - 8
+  - 1
+  semantics: Degree-zero node features.
+  controls:
+  - input_scalar_channels
+  - node_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[0]['1']
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - node_count
+  - 3
+  - 3
+  semantics: Degree-one node vector features.
+  controls:
+  - input_vector_channels
+  - node_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[1]['0']
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - edge_count
+  - 33
+  - 1
+  semantics: Invariant edge features.
+  controls:
+  - edge_count
+  - edge_scalar_channels
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[2]
+  kind: object
+  dtypes: []
+  shape: []
+  semantics: DGL complete directed no-self graph with rel_pos edge data.
+  controls:
+  - coordinate_scale
+  - edge_count
+  - node_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[3]
+  kind: mapping
+  dtypes: []
+  shape: []
+  semantics: SE(3) basis derived from rel_pos and containing input-degree fused keys.
+  controls:
+  - coordinate_scale
+  - edge_count
+  - max_degree
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+structural_invariants:
+- id: convse3_complete_graph
+  description: 'Graph/edge feature rows use the same complete directed no-self ordering and E=N(N-1). Evidence: Task graph
+    helper and ConvSE3 source indexing.'
+  validator: dgl_complete_directed_alignment
+  evidence:
+  - task_source
+- id: convse3_partial_basis
+  description: 'in0_fused and in1_fused basis tensors are recomputed from this graph''s rel_pos. Evidence: PARTIAL conv_in
+    branch indexes these exact basis keys.'
+  validator: partial_basis_from_rel_pos
+  evidence:
+  - task_source
+- id: convse3_rotation_link
+  description: 'Proper rotations are shared by rel_pos and degree-one features before basis recomputation. Evidence: SE(3)
+    equivariance semantics.'
+  validator: se3_joint_rotation_and_basis
+  evidence:
+  - derived_contract
+evaluation_state:
+  initialization_method: source_implementation
+  vary_initialization_seed: true
+  checkpoint_required: false
+  model_mode: eval
+  forward_randomness: forbidden
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  parameter_overrides: []
+output:
+  structure: tensor
+  leaves:
+  - path: $
+    kind: tensor
+    dtype: float32
+    atol: 3.0e-06
+    rtol: 1.0e-06
+    shape:
+    - edge_count
+    - 16
+    - 4
+    semantics: Unpooled edge-level fused degree-0/1 convolution output.
+    allow_nonfinite: false
+performance_profile: very_heavy
+unresolved_items: []

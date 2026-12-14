@@ -1,0 +1,185 @@
+{
+  "policy": "Each task represents one operator path. Its V headers identify source models and representative tensor signatures.",
+  "records": [
+    {
+      "task_id": "001_AddMM",
+      "task_source": "tasks/level1/001_AddMM/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "002_BAddBMM",
+      "task_source": "tasks/level1/002_BAddBMM/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "003_MM",
+      "task_source": "tasks/level1/003_MM/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "004_BMM",
+      "task_source": "tasks/level1/004_BMM/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "005_SumReduction",
+      "task_source": "tasks/level1/005_SumReduction/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "006_GELU__none",
+      "task_source": "tasks/level1/006_GELU__none/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "006_GELU__tanh",
+      "task_source": "tasks/level1/006_GELU__tanh/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "007_Exp",
+      "task_source": "tasks/level1/007_Exp/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "008_MeanReduction",
+      "task_source": "tasks/level1/008_MeanReduction/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "009_BatchNorm",
+      "task_source": "tasks/level1/009_BatchNorm/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "010_SiLU",
+      "task_source": "tasks/level1/010_SiLU/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "011_FullyConnectedTensorProduct__diffdock",
+      "task_source": "tasks/level1/011_FullyConnectedTensorProduct__diffdock/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "011_FullyConnectedTensorProduct__mace",
+      "task_source": "tasks/level1/011_FullyConnectedTensorProduct__mace/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "012_Pow",
+      "task_source": "tasks/level1/012_Pow/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "013_MaxReduction__value",
+      "task_source": "tasks/level1/013_MaxReduction__value/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "013_MaxReduction__value_index",
+      "task_source": "tasks/level1/013_MaxReduction__value_index/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "014_LinalgVectorNorm",
+      "task_source": "tasks/level1/014_LinalgVectorNorm/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "015_Norm",
+      "task_source": "tasks/level1/015_Norm/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "016_ScatterSum",
+      "task_source": "tasks/level1/016_ScatterSum/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "017_ScatterSoftmax",
+      "task_source": "tasks/level1/017_ScatterSoftmax/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "018_LayerNorm",
+      "task_source": "tasks/level1/018_LayerNorm/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "019_Softmax",
+      "task_source": "tasks/level1/019_Softmax/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "020_Convolution",
+      "task_source": "tasks/level1/020_Convolution/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "021_VarReduction",
+      "task_source": "tasks/level1/021_VarReduction/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "022_FFTRealToComplex",
+      "task_source": "tasks/level1/022_FFTRealToComplex/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "023_Sqrt",
+      "task_source": "tasks/level1/023_Sqrt/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "024_Rsqrt",
+      "task_source": "tasks/level1/024_Rsqrt/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "025_Cos",
+      "task_source": "tasks/level1/025_Cos/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "026_Sin",
+      "task_source": "tasks/level1/026_Sin/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "027_Log",
+      "task_source": "tasks/level1/027_Log/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "028_Reciprocal",
+      "task_source": "tasks/level1/028_Reciprocal/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "029_ArgmaxReduction",
+      "task_source": "tasks/level1/029_ArgmaxReduction/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "030_AmaxReduction",
+      "task_source": "tasks/level1/030_AmaxReduction/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "031_FFTComplexToReal",
+      "task_source": "tasks/level1/031_FFTComplexToReal/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "032_Cdist",
+      "task_source": "tasks/level1/032_Cdist/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    },
+    {
+      "task_id": "033_CrossProduct",
+      "task_source": "tasks/level1/033_CrossProduct/reference.py",
+      "source_model_provenance": "Task V headers and THIRD_PARTY.md"
+    }
+  ]
+}

@@ -1,0 +1,669 @@
+schema_version: 1
+task_id: 040_MessageModule__pocket2mol_vn_official
+domain: drug_discovery_molecular_modeling
+model:
+  module: task.py
+  class_name: Model
+  initialization:
+    provider: task_function
+    function: get_init_inputs
+generator:
+  module: input_generator.py
+  plan_function: plan_case
+  generate_function: generate_case
+  validate_function: validate_case
+  version: level2-contract-v2
+  settings:
+    generator_kind: pocket2mol_message
+    arguments:
+    - kind: generated
+      name: node_scalar_vector_list
+    - kind: generated
+      name: edge_scalar_vector_tuple
+    - kind: generated
+      name: edge_index_node
+    - kind: generated
+      name: edge_distance
+    - kind: scalar
+      value: true
+    performance_roles:
+    - small
+    - nominal
+    - stress
+    control_role_values:
+      node_count:
+      - 10
+      - 10
+      - 20
+      message_count:
+      - 20
+      - 30
+      - 60
+      node_scalar_width:
+      - 256
+      node_vector_channels:
+      - 64
+      edge_scalar_width:
+      - 64
+      edge_vector_channels:
+      - 64
+      output_scalar_width:
+      - 128
+      output_vector_channels:
+      - 32
+      spatial_components:
+      - 3
+      feature_distribution:
+      - normal
+      - uniform
+      - laplace
+      distance_domain:
+      - within_cutoff
+      - near_cutoff
+      - mixed_beyond_cutoff
+      annealing:
+      - constant
+    validation_rules: []
+    size_role_lock:
+    - node_count
+    - message_count
+    edge_index_node: sample valid source-node IDs in [0,N), with coverage of multiple nodes and no out-of-range sentinels
+    distance:
+      cutoff: 10.0
+      minimum: 0.2
+      maximum: 12.0
+      include_beyond_cutoff_only_in_stress: true
+    vector_layouts:
+      node: contiguous [N,64,3]
+      edge: captured stride [192,1,64] for [A,64,3]
+    transformations: Apply the same proper rotation to node vectors and edge vectors; scalar features, indices, and distances
+      remain unchanged.
+evidence:
+- id: task_source
+  kind: task_source
+  reference: tasks/level2/040_MessageModule__pocket2mol_vn_official/reference.py
+  location: Model.forward, get_init_inputs, and retained nominal get_inputs
+  claim: Defines the immutable Level-2 neural workload, constructor configuration, and captured source call signature.
+- id: selected_source
+  kind: official_repository
+  reference: https://github.com/pengxingang/Pocket2Mol
+  location: Selected parent model source target and upstream architecture
+  claim: Exact module extraction from the official Pocket2Mol vector-neuron PyTorch implementation.
+- id: derived_contract
+  kind: benchmark_policy
+  reference: tasks/level2/040_MessageModule__pocket2mol_vn_official/input_contract.yaml
+  location: generator.settings and input specifications
+  claim: Records shape equalities, index bounds, aliasing, and cross-field conditions strictly derived from the retained forward.
+- id: sampling_policy
+  kind: benchmark_policy
+  reference: tasks/level2/040_MessageModule__pocket2mol_vn_official/input_contract.yaml
+  location: dimension_policies and generator.settings
+  claim: Records bounded small, nominal, and stress choices separately from direct source limits.
+dimension_policies:
+- dimension: input_value_domain_distribution
+  status: variable
+  rationale: The input value domain distribution policy is variable; only source-supported controls are exercised. Variable
+    controls for this task are ['node_count', 'message_count', 'feature_distribution', 'distance_domain'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: shape
+  status: variable
+  rationale: The shape policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['node_count', 'message_count', 'feature_distribution', 'distance_domain'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: batch
+  status: not_applicable
+  rationale: The selected forward has no batch input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: parameter_values
+  status: variable
+  rationale: The parameter values policy is variable; only source-supported controls are exercised. Variable controls for
+    this task are ['node_count', 'message_count', 'feature_distribution', 'distance_domain'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: initialization
+  status: variable
+  rationale: The initialization policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'message_count', 'feature_distribution', 'distance_domain'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dtype
+  status: fixed
+  rationale: The dtype policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['node_count', 'message_count', 'feature_distribution', 'distance_domain'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: layout
+  status: fixed
+  rationale: The layout policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['node_count', 'message_count', 'feature_distribution', 'distance_domain'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: mask
+  status: not_applicable
+  rationale: The selected forward has no mask input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: sparsity
+  status: not_applicable
+  rationale: The selected forward has no sparsity input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: raggedness
+  status: mixed
+  rationale: The raggedness policy is mixed; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'message_count', 'feature_distribution', 'distance_domain'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: token_content
+  status: not_applicable
+  rationale: The selected forward has no token content input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_topology
+  status: fixed
+  rationale: The graph topology policy is fixed; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'message_count', 'feature_distribution', 'distance_domain'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_size
+  status: variable
+  rationale: The graph size policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'message_count', 'feature_distribution', 'distance_domain'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: geometry
+  status: variable
+  rationale: The geometry policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'message_count', 'feature_distribution', 'distance_domain'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: transformations
+  status: not_applicable
+  rationale: The selected forward has no transformations input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: noise_corruption
+  status: not_applicable
+  rationale: The selected forward has no noise corruption input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: missingness
+  status: not_applicable
+  rationale: The selected forward has no missingness input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: zero_pattern
+  status: not_applicable
+  rationale: The selected forward has no zero pattern input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dynamic_range
+  status: variable
+  rationale: The dynamic range policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'message_count', 'feature_distribution', 'distance_domain'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: cross_field_dependencies
+  status: mixed
+  rationale: The cross field dependencies policy is mixed; only source-supported controls are exercised. Variable controls
+    for this task are ['node_count', 'message_count', 'feature_distribution', 'distance_domain'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+controls:
+- name: node_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - args[0][0]:0
+  - args[0][1]:0
+  - args[2]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 10
+    - 20
+    exclusions: []
+  nominal: 10
+  required_coverage:
+  - choice_0
+  - choice_1
+  description: 'node_count. Direct source constraint: node_features is indexed by edge_index_node. Derived constraint: All
+    edge messages select one of node_count nodes. Benchmark sampling policy: Captured ten nodes for small/nominal and twenty-node
+    stress.'
+- name: message_count
+  category: shape
+  status: variable
+  applies_to:
+  - args[1][0]:0
+  - args[1][1]:0
+  - args[2]:0
+  - args[3]:0
+  - output:$[0]:0
+  - output:$[1]:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 20
+    - 30
+    - 60
+    exclusions: []
+  nominal: 30
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'message_count. Direct source constraint: Every edge/message-aligned field shares A. Derived constraint: One
+    output message is emitted per input edge row. Benchmark sampling policy: 2x/3x node regimes around captured A=30.'
+- name: node_scalar_width
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0][0]:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 256
+  description: 'node_scalar_width. Direct source constraint: node_sca=256. Derived constraint: node_gvlinear consumes this
+    width. Benchmark sampling policy: Architecture identity is fixed.'
+- name: node_vector_channels
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0][1]:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 64
+  description: 'node_vector_channels. Direct source constraint: node_vec=64. Derived constraint: node_gvlinear consumes 64
+    vectors. Benchmark sampling policy: Architecture identity is fixed.'
+- name: edge_scalar_width
+  category: shape
+  status: fixed
+  applies_to:
+  - args[1][0]:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 64
+  description: 'edge_scalar_width. Direct source constraint: edge_sca=64. Derived constraint: edge_gvp and scalar gates consume
+    this width. Benchmark sampling policy: Architecture identity is fixed.'
+- name: edge_vector_channels
+  category: shape
+  status: fixed
+  applies_to:
+  - args[1][1]:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 64
+  description: 'edge_vector_channels. Direct source constraint: edge_vec=64. Derived constraint: edge_gvp consumes 64 vectors.
+    Benchmark sampling policy: Architecture identity is fixed.'
+- name: output_scalar_width
+  category: shape
+  status: fixed
+  applies_to:
+  - output:$[0]:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 128
+  description: 'output_scalar_width. Direct source constraint: out_sca=128. Derived constraint: out_gvlinear emits 128 scalar
+    channels. Benchmark sampling policy: Architecture identity is fixed.'
+- name: output_vector_channels
+  category: shape
+  status: fixed
+  applies_to:
+  - output:$[1]:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 32
+  description: 'output_vector_channels. Direct source constraint: out_vec=32. Derived constraint: out_gvlinear emits 32 vectors.
+    Benchmark sampling policy: Architecture identity is fixed.'
+- name: spatial_components
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0][1]:2
+  - args[1][1]:2
+  - output:$[1]:2
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 3
+  description: 'spatial_components. Direct source constraint: Vector-neuron fields are Cartesian three-vectors. Derived constraint:
+    VNLinear transposes and maps vector channels while preserving xyz components. Benchmark sampling policy: Physical dimension
+    is fixed.'
+- name: feature_distribution
+  category: distribution
+  status: variable
+  applies_to:
+  - args[0][0]
+  - args[0][1]
+  - args[1][0]
+  - args[1][1]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - normal
+    - uniform
+    - laplace
+    exclusions: []
+  nominal: uniform
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'feature_distribution. Direct source constraint: All four tensors are learned message-passing representations.
+    Derived constraint: Vector fields must share any applied rotation. Benchmark sampling policy: Centered families and proper
+    joint rotations.'
+- name: distance_domain
+  category: geometry
+  status: variable
+  applies_to:
+  - args[3]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - within_cutoff
+    - near_cutoff
+    - mixed_beyond_cutoff
+    exclusions: []
+  nominal: near_cutoff
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'distance_domain. Direct source constraint: annealing computes cosine cutoff for 0<=dist<=10 and zeros values
+    outside. Derived constraint: Negative distances are nonphysical and excluded; above-cutoff values deliberately exercise
+    the source zero branch. Benchmark sampling policy: Cover interior, boundary, and a bounded beyond-cutoff subset.'
+- name: annealing
+  category: input_value
+  status: fixed
+  applies_to:
+  - args[4]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: constant
+  description: 'annealing. Direct source constraint: Captured get_inputs and Model wrapper pass annealing=True. Derived constraint:
+    Output is a list only on this branch and receives cutoff scaling. Benchmark sampling policy: Held fixed to preserve output
+    structure.'
+distributions:
+- name: feature_distribution
+  family: feature_distribution
+  applies_to:
+  - args[0][0]
+  - args[0][1]
+  - args[1][0]
+  - args[1][1]
+  parameters:
+    legal_values:
+    - normal
+    - uniform
+    - laplace
+  constraints:
+  - All four tensors are learned message-passing representations.
+  - Centered families and proper joint rotations.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: distance_domain
+  family: distance_domain
+  applies_to:
+  - args[3]
+  parameters:
+    legal_values:
+    - within_cutoff
+    - near_cutoff
+    - mixed_beyond_cutoff
+  constraints:
+  - annealing computes cosine cutoff for 0<=dist<=10 and zeros values outside.
+  - Cover interior, boundary, and a bounded beyond-cutoff subset.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: annealing
+  family: annealing
+  applies_to:
+  - args[4]
+  parameters:
+    legal_values:
+    - constant
+  constraints:
+  - Captured get_inputs and Model wrapper pass annealing=True.
+  - Held fixed to preserve output structure.
+  evidence:
+  - task_source
+  - sampling_policy
+input_fields:
+- path: args[0][0]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - node_count
+  - 256
+  semantics: Scalar node features.
+  controls:
+  - feature_distribution
+  - node_count
+  - node_scalar_width
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[0][1]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - node_count
+  - 64
+  - 3
+  semantics: Vector node features.
+  controls:
+  - feature_distribution
+  - node_count
+  - node_vector_channels
+  - spatial_components
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[1][0]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - message_count
+  - 64
+  semantics: Scalar edge/message features.
+  controls:
+  - edge_scalar_width
+  - feature_distribution
+  - message_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[1][1]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - message_count
+  - 64
+  - 3
+  semantics: Vector edge/message features with captured stride [192,1,64].
+  controls:
+  - edge_vector_channels
+  - feature_distribution
+  - message_count
+  - spatial_components
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[2]
+  kind: tensor
+  dtypes:
+  - int64
+  shape:
+  - message_count
+  semantics: Source-node index selected for each message.
+  controls:
+  - message_count
+  - node_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[3]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - message_count
+  - 1
+  semantics: Nonnegative message distance used by cosine annealing.
+  controls:
+  - distance_domain
+  - message_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[4]
+  kind: scalar
+  dtypes: []
+  shape: []
+  semantics: annealing=True.
+  controls:
+  - annealing
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+structural_invariants:
+- id: p2m_message_alignment
+  description: 'All edge/message fields share message_count and every edge_index_node is in [0,node_count). Evidence: MessageModule
+    indexes transformed node features and combines them rowwise with edge features.'
+  validator: aligned_messages_valid_index
+  evidence:
+  - task_source
+- id: p2m_distance_cutoff
+  description: 'Distances are finite/nonnegative and annealing is exactly True. Evidence: Cosine cutoff branch in MessageModule.forward.'
+  validator: distance_and_flag:args[3]:args[4]
+  evidence:
+  - task_source
+- id: p2m_message_rotation
+  description: 'Node and edge vector fields receive a common proper rotation. Evidence: All vector-neuron combinations assume
+    a common Cartesian frame.'
+  validator: joint_so3_transform
+  evidence:
+  - derived_contract
+evaluation_state:
+  initialization_method: source_implementation
+  vary_initialization_seed: true
+  checkpoint_required: false
+  model_mode: eval
+  forward_randomness: forbidden
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  parameter_overrides: []
+output:
+  structure: list
+  leaves:
+  - path: $[0]
+    kind: tensor
+    dtype: float32
+    atol: 1.0e-06
+    rtol: 1.0e-07
+    shape:
+    - message_count
+    - 128
+    semantics: Cosine-cutoff-weighted scalar messages.
+    allow_nonfinite: false
+  - path: $[1]
+    kind: tensor
+    dtype: float32
+    atol: 1.0e-06
+    rtol: 1.0e-07
+    shape:
+    - message_count
+    - 32
+    - 3
+    semantics: Cosine-cutoff-weighted vector messages.
+    allow_nonfinite: false
+performance_profile: standard
+unresolved_items: []

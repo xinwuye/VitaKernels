@@ -1,0 +1,494 @@
+schema_version: 1
+task_id: 006_ParallelHyenaFilter__evo1_8k_base_official
+domain: unified_cross_domain
+model:
+  module: task.py
+  class_name: Model
+  initialization:
+    provider: task_function
+    function: get_init_inputs
+generator:
+  module: input_generator.py
+  plan_function: plan_case
+  generate_function: generate_case
+  validate_function: validate_case
+  version: level2-contract-v2
+  settings:
+    generator_kind: declarative
+    arguments:
+    - kind: tensor
+      shape:
+      - $batch_size
+      - $sequence_length
+      - $input_width
+      dtype: bfloat16
+      distribution: activation
+    - kind: none
+    - kind: none
+    performance_roles:
+    - small
+    - nominal
+    - stress
+    control_role_values:
+      batch_size:
+      - 1
+      sequence_length:
+      - 64
+      - 256
+      - 1024
+      input_width:
+      - 12288
+      hidden_size:
+      - 4096
+      num_heads:
+      - 32
+      state_size:
+      - 8
+      input_distribution:
+      - normal
+      - uniform
+      - laplace
+      input_scale:
+      - 0.5
+      - 1.0
+      - 2.0
+    validation_rules: []
+evidence:
+- id: task_source
+  kind: task_source
+  reference: tasks/level2/006_ParallelHyenaFilter__evo1_8k_base_official/reference.py
+  location: Model.forward, get_init_inputs, and retained nominal get_inputs
+  claim: Defines the immutable Level-2 neural workload, constructor configuration, and captured source call signature.
+- id: selected_source
+  kind: official_repository
+  reference: https://github.com/evo-design/evo
+  location: Selected parent model source target and upstream architecture
+  claim: The official evo-1-8k-base inference YAML fixes hidden size, layer type, and maximum context.
+- id: derived_contract
+  kind: benchmark_policy
+  reference: tasks/level2/006_ParallelHyenaFilter__evo1_8k_base_official/input_contract.yaml
+  location: generator.settings and input specifications
+  claim: Records shape equalities, index bounds, aliasing, and cross-field conditions strictly derived from the retained forward.
+- id: sampling_policy
+  kind: benchmark_policy
+  reference: tasks/level2/006_ParallelHyenaFilter__evo1_8k_base_official/input_contract.yaml
+  location: dimension_policies and generator.settings
+  claim: Records bounded small, nominal, and stress choices separately from direct source limits.
+- id: public_initialization
+  kind: task_source
+  reference: tasks/level2/006_ParallelHyenaFilter__evo1_8k_base_official/reference.py
+  location: Model.__init__; level2_benchmark/public_initialization_corrections.json
+  claim: Standalone initialization; source SHA-256 575de457afb4961a792e605fc9b83eede96934ca795ff795a73bd866c0f8734f.
+    The learned direct-feedthrough coefficient is zero, removing its input-dependent contribution. Uses the constructor RNG
+    seed, preserves the forward implementation, and introduces no hidden evaluator parameter overrides.
+dimension_policies:
+- dimension: input_value_domain_distribution
+  status: variable
+  rationale: The input value domain distribution policy is variable; only source-supported controls are exercised. Variable
+    controls for this task are ['sequence_length', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: shape
+  status: variable
+  rationale: The shape policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['sequence_length', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: batch
+  status: fixed
+  rationale: The batch policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['sequence_length', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: parameter_values
+  status: variable
+  rationale: The parameter values policy is variable; only source-supported controls are exercised. Variable controls for
+    this task are ['sequence_length', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: initialization
+  status: variable
+  rationale: The initialization policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['sequence_length', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dtype
+  status: fixed
+  rationale: The dtype policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['sequence_length', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: layout
+  status: fixed
+  rationale: The layout policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['sequence_length', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: mask
+  status: fixed
+  rationale: The mask policy is fixed; only source-supported controls are exercised. Variable controls for this task are ['sequence_length',
+    'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: sparsity
+  status: not_applicable
+  rationale: The selected forward has no sparsity input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: raggedness
+  status: mixed
+  rationale: The raggedness policy is mixed; only source-supported controls are exercised. Variable controls for this task
+    are ['sequence_length', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: token_content
+  status: not_applicable
+  rationale: The selected forward has no token content input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_topology
+  status: not_applicable
+  rationale: The selected forward has no graph topology input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_size
+  status: not_applicable
+  rationale: The selected forward has no graph size input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: geometry
+  status: not_applicable
+  rationale: The selected forward has no geometry input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: transformations
+  status: not_applicable
+  rationale: The selected forward has no transformations input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: noise_corruption
+  status: not_applicable
+  rationale: The selected forward has no noise corruption input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: missingness
+  status: not_applicable
+  rationale: The selected forward has no missingness input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: zero_pattern
+  status: fixed
+  rationale: The zero pattern policy is fixed; only source-supported controls are exercised. Variable controls for this task
+    are ['sequence_length', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dynamic_range
+  status: variable
+  rationale: The dynamic range policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['sequence_length', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: cross_field_dependencies
+  status: mixed
+  rationale: The cross field dependencies policy is mixed; only source-supported controls are exercised. Variable controls
+    for this task are ['sequence_length', 'input_distribution', 'input_scale'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+controls:
+- name: batch_size
+  category: batch
+  status: fixed
+  applies_to:
+  - u[0]
+  - output[0][0]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 1
+  description: 'batch_size. Direct source constraint: The retained official Evo scoring call is batch one. Derived constraint:
+    This task does not assert larger-batch support for the extracted state/cache interface. Benchmark sampling policy: Batch
+    remains fixed; performance diversity comes from sequence length.'
+- name: sequence_length
+  category: shape
+  status: variable
+  applies_to:
+  - u[1]
+  - output[0][1]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 64
+    - 256
+    - 1024
+    exclusions: []
+  nominal: 256
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'sequence_length. Direct source constraint: The official Evo-1 configuration supports sequences up to max_sequence_len=8192.
+    Derived constraint: The extracted operator computes length from its input and preserves it. Benchmark sampling policy:
+    The selected values fit the Level-2 resource budget and are not claimed as the official maximum.'
+- name: input_width
+  category: shape
+  status: fixed
+  applies_to:
+  - u[2]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 12288
+  description: 'input_width. Direct source constraint: The extracted call site fixes input width 12288. Derived constraint:
+    No additional constraint is inferred. Benchmark sampling policy: Fixed because this axis is part of the task identity.'
+- name: hidden_size
+  category: shape
+  status: fixed
+  applies_to:
+  - constructor.hidden_size
+  - output[0][2]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 4096
+  description: 'hidden_size. Direct source constraint: The official evo-1-8k-base config fixes hidden_size=4096. Derived constraint:
+    No additional constraint is inferred. Benchmark sampling policy: Fixed because this axis is part of the task identity.'
+- name: num_heads
+  category: shape
+  status: fixed
+  applies_to:
+  - constructor.num_attention_heads
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 32
+  description: 'num_heads. Direct source constraint: The official configuration fixes 32 attention heads. Derived constraint:
+    No additional constraint is inferred. Benchmark sampling policy: Fixed because this axis is part of the task identity.'
+- name: state_size
+  category: shape
+  status: fixed
+  applies_to:
+  - constructor.state_size
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 8
+  description: 'state_size. Direct source constraint: The official configuration fixes Hyena state_size=8. Derived constraint:
+    No additional constraint is inferred. Benchmark sampling policy: Fixed because this axis is part of the task identity.'
+- name: input_distribution
+  category: distribution
+  status: variable
+  applies_to:
+  - u
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - normal
+    - uniform
+    - laplace
+    exclusions: []
+  nominal: uniform
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'input_distribution. Direct source constraint: The source forward accepts finite floating-point feature tensors.
+    Derived constraint: These centered finite families preserve the source tensor domain without changing its schema. Benchmark
+    sampling policy: Use multiple families to prevent specialization to torch.randn samples.'
+- name: input_scale
+  category: dynamic_range
+  status: variable
+  applies_to:
+  - u
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: float
+    choices:
+    - 0.5
+    - 1.0
+    - 2.0
+    exclusions: []
+  nominal: 1.0
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'input_scale. Direct source constraint: No tighter activation bound is imposed by the selected forward. Derived
+    constraint: Moderate finite scales avoid overflow in attention, exponentials, and normalization. Benchmark sampling policy:
+    The three scales exercise low, nominal, and moderately elevated dynamic range.'
+distributions:
+- name: input_distribution
+  family: input_distribution
+  applies_to:
+  - u
+  parameters:
+    legal_values:
+    - normal
+    - uniform
+    - laplace
+  constraints:
+  - The source forward accepts finite floating-point feature tensors.
+  - Use multiple families to prevent specialization to torch.randn samples.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: input_scale
+  family: input_scale
+  applies_to:
+  - u
+  parameters:
+    legal_values:
+    - 0.5
+    - 1.0
+    - 2.0
+  constraints:
+  - No tighter activation bound is imposed by the selected forward.
+  - The three scales exercise low, nominal, and moderately elevated dynamic range.
+  evidence:
+  - task_source
+  - sampling_policy
+input_fields:
+- path: args[0]
+  kind: tensor
+  dtypes:
+  - bfloat16
+  shape:
+  - batch_size
+  - sequence_length
+  - input_width
+  semantics: Concatenated x1/x2/v projections with width 3*hidden_size.
+  controls:
+  - batch_size
+  - hidden_size
+  - input_distribution
+  - input_scale
+  - input_width
+  - num_heads
+  - sequence_length
+  - state_size
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[1]
+  kind: scalar
+  dtypes: []
+  shape: []
+  semantics: None selects the parallel full-sequence filter path.
+  controls: []
+  evidence:
+  - task_source
+  - derived_contract
+  optional: true
+- path: args[2]
+  kind: scalar
+  dtypes: []
+  shape: []
+  semantics: The selected source call has no padding mask.
+  controls: []
+  evidence:
+  - task_source
+  - derived_contract
+  optional: true
+structural_invariants:
+- id: hyena_projection_width
+  description: 'Input width equals exactly three times hidden_size. Evidence: parallel_forward splits the last axis into x2,
+    x1, and v.'
+  validator: three_way_projection_width
+  evidence:
+  - task_source
+- id: parallel_full_sequence
+  description: 'inference_params and padding_mask remain None. Evidence: This is the official parallel prefill path used by
+    the retained call site.'
+  validator: both_none
+  evidence:
+  - task_source
+evaluation_state:
+  initialization_method: source_implementation
+  vary_initialization_seed: true
+  checkpoint_required: false
+  model_mode: eval
+  forward_randomness: forbidden
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  - public_initialization
+  parameter_overrides: []
+output:
+  structure: tuple
+  leaves:
+  - path: $[0]
+    kind: tensor
+    dtype: bfloat16
+    atol: 1.0e-04
+    rtol: 1.0e-04
+    shape:
+    - batch_size
+    - sequence_length
+    - hidden_size
+    semantics: Parallel Hyena filtered hidden states.
+    allow_nonfinite: false
+  - path: $[1]
+    kind: scalar
+    dtype: none
+    shape: []
+    semantics: Unchanged absent inference state.
+    allow_nonfinite: false
+performance_profile: very_heavy
+unresolved_items: []

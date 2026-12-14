@@ -1,0 +1,836 @@
+schema_version: 1
+task_id: 034_TensorProductConvLayer__diffdock_v1_1_score_official
+domain: drug_discovery_molecular_modeling
+model:
+  module: task.py
+  class_name: Model
+  initialization:
+    provider: task_function
+    function: get_init_inputs
+generator:
+  module: input_generator.py
+  plan_function: plan_case
+  generate_function: generate_case
+  validate_function: validate_case
+  version: level2-contract-v2
+  settings:
+    generator_kind: diffdock_tensor_product
+    arguments:
+    - kind: generated
+      name: node_attr
+    - kind: generated
+      name: edge_index
+    - kind: generated
+      name: edge_attr_groups
+    - kind: generated
+      name: edge_spherical_harmonics
+    - kind: generated
+      name: edge_weight
+    performance_roles:
+    - small
+    - nominal
+    - stress
+    control_role_values:
+      ligand_node_count:
+      - 4
+      - 6
+      - 8
+      receptor_node_count:
+      - 6
+      - 8
+      - 12
+      total_node_count:
+      - 10
+      - 14
+      - 20
+      ligand_edge_count:
+      - 20
+      - 42
+      - 72
+      cross_edge_count:
+      - 24
+      - 48
+      - 96
+      receptor_edge_count:
+      - 30
+      - 56
+      - 132
+      total_edge_count:
+      - 98
+      - 194
+      - 396
+      node_irrep_width:
+      - 118
+      edge_feature_width:
+      - 144
+      spherical_harmonic_width:
+      - 9
+      edge_group_count:
+      - 4
+      node_feature_distribution:
+      - normal
+      - uniform
+      - laplace
+      coordinate_scale_angstrom:
+      - 0.5
+      - 1.0
+      - 2.0
+      edge_weight_domain:
+      - official_cutoff_envelope
+    validation_rules: []
+    size_role_lock:
+    - ligand_node_count
+    - receptor_node_count
+    - ligand_edge_count
+    - cross_edge_count
+    - receptor_edge_count
+    - total_edge_count
+    node_partition_order:
+    - ligand
+    - receptor
+    edge_group_order:
+    - ligand_to_ligand
+    - ligand_to_receptor
+    - receptor_to_receptor
+    - receptor_to_ligand
+    allow_multiedges_in_ligand_group: true
+    allow_self_edges: false
+    cross_group_rule: group_3 reverses group_1 endpoints and reuses its scalar edge features and weights
+    direction_rule: edge displacement is position[target]-position[source] in concatenated-node coordinates
+    spherical_harmonics:
+      degrees:
+      - 0
+      - 1
+      - 2
+      normalize: true
+      normalization: component
+      width: 9
+      reverse_cross_uses_negated_direction: true
+    edge_weight:
+      construction: official DiffDock cutoff envelope from displacement norm
+      range:
+      - 0.0
+      - 1.0
+evidence:
+- id: task_source
+  kind: task_source
+  reference: tasks/level2/034_TensorProductConvLayer__diffdock_v1_1_score_official/reference.py
+  location: Model.forward, get_init_inputs, and retained nominal get_inputs
+  claim: Defines the immutable Level-2 neural workload, constructor configuration, and captured source call signature.
+- id: selected_source
+  kind: official_repository
+  reference: https://github.com/gcorso/DiffDock
+  location: Selected parent model source target and upstream architecture
+  claim: Exact tensor-product convolution extraction from the official DiffDock v1.1 PyTorch score model.
+- id: derived_contract
+  kind: benchmark_policy
+  reference: tasks/level2/034_TensorProductConvLayer__diffdock_v1_1_score_official/input_contract.yaml
+  location: generator.settings and input specifications
+  claim: Records shape equalities, index bounds, aliasing, and cross-field conditions strictly derived from the retained forward.
+- id: sampling_policy
+  kind: benchmark_policy
+  reference: tasks/level2/034_TensorProductConvLayer__diffdock_v1_1_score_official/input_contract.yaml
+  location: dimension_policies and generator.settings
+  claim: Records bounded small, nominal, and stress choices separately from direct source limits.
+dimension_policies:
+- dimension: input_value_domain_distribution
+  status: variable
+  rationale: The input value domain distribution policy is variable; only source-supported controls are exercised. Variable
+    controls for this task are ['ligand_node_count', 'receptor_node_count', 'total_node_count', 'ligand_edge_count', 'cross_edge_count',
+    'receptor_edge_count', 'total_edge_count', 'node_feature_distribution', 'coordinate_scale_angstrom'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: shape
+  status: variable
+  rationale: The shape policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['ligand_node_count', 'receptor_node_count', 'total_node_count', 'ligand_edge_count', 'cross_edge_count', 'receptor_edge_count',
+    'total_edge_count', 'node_feature_distribution', 'coordinate_scale_angstrom'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: batch
+  status: not_applicable
+  rationale: The selected forward has no batch input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: parameter_values
+  status: variable
+  rationale: The parameter values policy is variable; only source-supported controls are exercised. Variable controls for
+    this task are ['ligand_node_count', 'receptor_node_count', 'total_node_count', 'ligand_edge_count', 'cross_edge_count',
+    'receptor_edge_count', 'total_edge_count', 'node_feature_distribution', 'coordinate_scale_angstrom'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: initialization
+  status: variable
+  rationale: The initialization policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['ligand_node_count', 'receptor_node_count', 'total_node_count', 'ligand_edge_count', 'cross_edge_count', 'receptor_edge_count',
+    'total_edge_count', 'node_feature_distribution', 'coordinate_scale_angstrom'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dtype
+  status: fixed
+  rationale: The dtype policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['ligand_node_count', 'receptor_node_count', 'total_node_count', 'ligand_edge_count', 'cross_edge_count', 'receptor_edge_count',
+    'total_edge_count', 'node_feature_distribution', 'coordinate_scale_angstrom'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: layout
+  status: fixed
+  rationale: The layout policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['ligand_node_count', 'receptor_node_count', 'total_node_count', 'ligand_edge_count', 'cross_edge_count', 'receptor_edge_count',
+    'total_edge_count', 'node_feature_distribution', 'coordinate_scale_angstrom'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: mask
+  status: not_applicable
+  rationale: The selected forward has no mask input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: sparsity
+  status: variable
+  rationale: The sparsity policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['ligand_node_count', 'receptor_node_count', 'total_node_count', 'ligand_edge_count', 'cross_edge_count', 'receptor_edge_count',
+    'total_edge_count', 'node_feature_distribution', 'coordinate_scale_angstrom'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: raggedness
+  status: mixed
+  rationale: The raggedness policy is mixed; only source-supported controls are exercised. Variable controls for this task
+    are ['ligand_node_count', 'receptor_node_count', 'total_node_count', 'ligand_edge_count', 'cross_edge_count', 'receptor_edge_count',
+    'total_edge_count', 'node_feature_distribution', 'coordinate_scale_angstrom'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: token_content
+  status: not_applicable
+  rationale: The selected forward has no token content input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_topology
+  status: fixed
+  rationale: The graph topology policy is fixed; only source-supported controls are exercised. Variable controls for this
+    task are ['ligand_node_count', 'receptor_node_count', 'total_node_count', 'ligand_edge_count', 'cross_edge_count', 'receptor_edge_count',
+    'total_edge_count', 'node_feature_distribution', 'coordinate_scale_angstrom'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_size
+  status: variable
+  rationale: The graph size policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['ligand_node_count', 'receptor_node_count', 'total_node_count', 'ligand_edge_count', 'cross_edge_count', 'receptor_edge_count',
+    'total_edge_count', 'node_feature_distribution', 'coordinate_scale_angstrom'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: geometry
+  status: variable
+  rationale: The geometry policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['ligand_node_count', 'receptor_node_count', 'total_node_count', 'ligand_edge_count', 'cross_edge_count', 'receptor_edge_count',
+    'total_edge_count', 'node_feature_distribution', 'coordinate_scale_angstrom'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: transformations
+  status: not_applicable
+  rationale: The selected forward has no transformations input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: noise_corruption
+  status: not_applicable
+  rationale: The selected forward has no noise corruption input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: missingness
+  status: not_applicable
+  rationale: The selected forward has no missingness input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: zero_pattern
+  status: not_applicable
+  rationale: The selected forward has no zero pattern input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dynamic_range
+  status: variable
+  rationale: The dynamic range policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['ligand_node_count', 'receptor_node_count', 'total_node_count', 'ligand_edge_count', 'cross_edge_count', 'receptor_edge_count',
+    'total_edge_count', 'node_feature_distribution', 'coordinate_scale_angstrom'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: cross_field_dependencies
+  status: mixed
+  rationale: The cross field dependencies policy is mixed; only source-supported controls are exercised. Variable controls
+    for this task are ['ligand_node_count', 'receptor_node_count', 'total_node_count', 'ligand_edge_count', 'cross_edge_count',
+    'receptor_edge_count', 'total_edge_count', 'node_feature_distribution', 'coordinate_scale_angstrom'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+controls:
+- name: ligand_node_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - generator:ligand_partition
+  - args[0]:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 4
+    - 6
+    - 8
+    exclusions: []
+  nominal: 6
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'ligand_node_count. Direct source constraint: The official convolution receives a concatenated ligand/receptor
+    node tensor and grouped ligand edges. Derived constraint: Ligand endpoints occupy the leading node partition. Benchmark
+    sampling policy: 4/6/8 bracket the captured ligand-sized workload without changing irreps.'
+- name: receptor_node_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - generator:receptor_partition
+  - args[0]:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 6
+    - 8
+    - 12
+    exclusions: []
+  nominal: 8
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'receptor_node_count. Direct source constraint: The source concatenates receptor nodes after ligand nodes and
+    offsets receptor edge indices. Derived constraint: total_node_count is ligand_node_count + receptor_node_count. Benchmark
+    sampling policy: 6/8/12 provide bounded receptor neighborhoods.'
+- name: total_node_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - args[0]:0
+  - output:$:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 10
+    - 14
+    - 20
+    exclusions: []
+  nominal: 14
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'total_node_count. Direct source constraint: Captured nominal node_attr is [14,118]. Derived constraint: N=N_ligand+N_receptor.
+    Benchmark sampling policy: Values are role-locked to the two partition controls.'
+- name: ligand_edge_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - args[2][0]:0
+  - args[1]:1
+  - args[3]:0
+  - args[4]:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 20
+    - 42
+    - 72
+    exclusions: []
+  nominal: 42
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'ligand_edge_count. Direct source constraint: Group zero is the ligand edge group in the official concatenation.
+    Derived constraint: Parallel edge tensors share its segment length. Benchmark sampling policy: Bounded multigraph counts
+    preserve the captured nominal 42.'
+- name: cross_edge_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - args[2][1]:0
+  - args[2][3]:0
+  - args[1]:1
+  - args[3]:0
+  - args[4]:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 24
+    - 48
+    - 96
+    exclusions: []
+  nominal: 48
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'cross_edge_count. Direct source constraint: Official groups one and three are forward and reverse ligand-receptor
+    edges and have equal size. Derived constraint: The reverse group is a direction-reversed copy of the forward group. Benchmark
+    sampling policy: Use complete bipartite counts for each role''s ligand/receptor partition.'
+- name: receptor_edge_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - args[2][2]:0
+  - args[1]:1
+  - args[3]:0
+  - args[4]:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 30
+    - 56
+    - 132
+    exclusions: []
+  nominal: 56
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'receptor_edge_count. Direct source constraint: Group two is the receptor edge group. Derived constraint: The
+    chosen values equal complete directed no-self receptor graphs. Benchmark sampling policy: Role-locked to receptor_node_count.'
+- name: total_edge_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - args[1]:1
+  - args[3]:0
+  - args[4]:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 98
+    - 194
+    - 396
+    exclusions: []
+  nominal: 194
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'total_edge_count. Direct source constraint: Captured nominal edge tensors contain 194 rows. Derived constraint:
+    E=G_ligand+2*G_cross+G_receptor. Benchmark sampling policy: Values are role-locked to all four edge groups.'
+- name: node_irrep_width
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0]:1
+  - output:$:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 118
+  description: 'node_irrep_width. Direct source constraint: The selected irreps are 48x0e+10x1o+10x1e+10x0o, whose flattened
+    size is 118. Derived constraint: Residual input and output irreps are identical. Benchmark sampling policy: Architecture
+    identity is fixed.'
+- name: edge_feature_width
+  category: shape
+  status: fixed
+  applies_to:
+  - args[2][0]:1
+  - args[2][1]:1
+  - args[2][2]:1
+  - args[2][3]:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 144
+  description: 'edge_feature_width. Direct source constraint: n_edge_features=hidden_features=144. Derived constraint: Each
+    group-specific FC block consumes 144 channels. Benchmark sampling policy: Architecture identity is fixed.'
+- name: spherical_harmonic_width
+  category: shape
+  status: fixed
+  applies_to:
+  - args[3]:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 9
+  description: 'spherical_harmonic_width. Direct source constraint: sh irreps contain l=0,1,2. Derived constraint: 1+3+5=9
+    real spherical-harmonic components. Benchmark sampling policy: Fixed by selected irreps.'
+- name: edge_group_count
+  category: shape
+  status: fixed
+  applies_to:
+  - args[2]
+  - Model.__init__
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 4
+  description: 'edge_group_count. Direct source constraint: edge_groups=4. Derived constraint: The four FC modules consume
+    the four contiguous edge segments. Benchmark sampling policy: Architecture identity is fixed.'
+- name: node_feature_distribution
+  category: distribution
+  status: variable
+  applies_to:
+  - args[0]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - normal
+    - uniform
+    - laplace
+    exclusions: []
+  nominal: uniform
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'node_feature_distribution. Direct source constraint: node_attr is the learned irreps representation entering
+    a score-model convolution. Derived constraint: All 118 coefficients are ordinary finite floating values. Benchmark sampling
+    policy: Use centered families at scales 0.5/1/2.'
+- name: coordinate_scale_angstrom
+  category: dynamic_range
+  status: variable
+  applies_to:
+  - generator:positions
+  - args[3]
+  - args[4]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: float
+    choices:
+    - 0.5
+    - 1.0
+    - 2.0
+    exclusions: []
+  nominal: 1.0
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'coordinate_scale_angstrom. Direct source constraint: Official edge_sh and edge_weight are functions of edge
+    displacement and cutoff. Derived constraint: Directions determine l<=2 spherical harmonics; norms determine cutoff weights.
+    Benchmark sampling policy: Use coordinate scales 0.5, 1.0, and 2.0 Angstrom-equivalent units.'
+- name: edge_weight_domain
+  category: input_value
+  status: fixed
+  applies_to:
+  - args[4]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: official_cutoff_envelope
+  description: 'edge_weight_domain. Direct source constraint: DiffDock get_edge_weight returns a cutoff envelope. Derived
+    constraint: Each weight is linked to the corresponding displacement norm. Benchmark sampling policy: No independent random
+    edge weights are allowed.'
+distributions:
+- name: node_feature_distribution
+  family: node_feature_distribution
+  applies_to:
+  - args[0]
+  parameters:
+    legal_values:
+    - normal
+    - uniform
+    - laplace
+  constraints:
+  - node_attr is the learned irreps representation entering a score-model convolution.
+  - Use centered families at scales 0.5/1/2.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: coordinate_scale_angstrom
+  family: coordinate_scale_angstrom
+  applies_to:
+  - generator:positions
+  - args[3]
+  - args[4]
+  parameters:
+    legal_values:
+    - 0.5
+    - 1.0
+    - 2.0
+  constraints:
+  - Official edge_sh and edge_weight are functions of edge displacement and cutoff.
+  - Use coordinate scales 0.5, 1.0, and 2.0 Angstrom-equivalent units.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: edge_weight_domain
+  family: edge_weight_domain
+  applies_to:
+  - args[4]
+  parameters:
+    legal_values:
+    - official_cutoff_envelope
+  constraints:
+  - DiffDock get_edge_weight returns a cutoff envelope.
+  - No independent random edge weights are allowed.
+  evidence:
+  - task_source
+  - sampling_policy
+input_fields:
+- path: args[0]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - total_node_count
+  - 118
+  semantics: Concatenated ligand and receptor equivariant node coefficients.
+  controls:
+  - ligand_node_count
+  - node_feature_distribution
+  - node_irrep_width
+  - receptor_node_count
+  - total_node_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[1]
+  kind: tensor
+  dtypes:
+  - int64
+  shape:
+  - 2
+  - total_edge_count
+  semantics: Four contiguous groups of directed edges over concatenated nodes.
+  controls:
+  - cross_edge_count
+  - ligand_edge_count
+  - receptor_edge_count
+  - total_edge_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[2][0]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - ligand_edge_count
+  - 144
+  semantics: Ligand-edge scalar features.
+  controls:
+  - edge_feature_width
+  - ligand_edge_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[2][1]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - cross_edge_count
+  - 144
+  semantics: Ligand-to-receptor scalar edge features.
+  controls:
+  - cross_edge_count
+  - edge_feature_width
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[2][2]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - receptor_edge_count
+  - 144
+  semantics: Receptor-edge scalar features.
+  controls:
+  - edge_feature_width
+  - receptor_edge_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[2][3]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - cross_edge_count
+  - 144
+  semantics: Reverse receptor-to-ligand scalar edge features linked to group one.
+  controls:
+  - cross_edge_count
+  - edge_feature_width
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[3]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - total_edge_count
+  - 9
+  semantics: Real spherical harmonics of each directed edge displacement for l=0,1,2.
+  controls:
+  - coordinate_scale_angstrom
+  - cross_edge_count
+  - ligand_edge_count
+  - receptor_edge_count
+  - spherical_harmonic_width
+  - total_edge_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[4]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - total_edge_count
+  - 1
+  semantics: Distance-cutoff weight per edge.
+  controls:
+  - coordinate_scale_angstrom
+  - cross_edge_count
+  - edge_weight_domain
+  - ligand_edge_count
+  - receptor_edge_count
+  - total_edge_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+structural_invariants:
+- id: diffdock_partition
+  description: 'Ligand indices are [0,N_lig) and receptor indices are [N_lig,N); every endpoint lies in [0,N). Evidence: Official
+    DiffDock concatenation offsets receptor indices by the ligand-node count.'
+  validator: partitioned_edge_index
+  evidence:
+  - task_source
+- id: diffdock_group_sum
+  description: 'The four edge-feature group lengths sum to E in the same order as edge_index, edge_sh, and edge_weight. Evidence:
+    tp_scatter_multigroup slices all edge-aligned fields using group lengths.'
+  validator: edge_group_partition:0,1,2,3
+  evidence:
+  - task_source
+- id: diffdock_reverse_cross
+  description: 'The fourth edge group reverses the second group''s endpoints and uses spherical harmonics of the negated directions.
+    Evidence: Official forward concatenates lr_edge_index and its reversed form, with lr_edge_sh and rev_lr_edge_sh.'
+  validator: reverse_edge_group:1:3
+  evidence:
+  - task_source
+- id: diffdock_sh_direction
+  description: 'Every edge_sh row is recomputed from that edge''s displacement using the selected e3nn convention. Evidence:
+    Official ligand/receptor/cross graph builders call o3.spherical_harmonics on edge vectors.'
+  validator: spherical_harmonics_from_direction:l=0,1,2
+  evidence:
+  - derived_contract
+- id: diffdock_weight_direction
+  description: 'edge_weight is recomputed from the same displacement norm and source cutoff, never sampled independently.
+    Evidence: Official get_edge_weight invocation at each graph builder.'
+  validator: cutoff_weight_from_distance
+  evidence:
+  - derived_contract
+evaluation_state:
+  initialization_method: source_implementation
+  vary_initialization_seed: true
+  checkpoint_required: false
+  model_mode: eval
+  forward_randomness: forbidden
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  parameter_overrides: []
+output:
+  structure: tensor
+  leaves:
+  - path: $
+    kind: tensor
+    dtype: float32
+    atol: 1.0e-06
+    rtol: 3.0e-07
+    shape:
+    - total_node_count
+    - 118
+    semantics: Mean-reduced equivariant convolution output plus residual input.
+    allow_nonfinite: false
+performance_profile: heavy
+unresolved_items: []

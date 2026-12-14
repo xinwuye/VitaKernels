@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vitakernels"
+version = "0.1.0"
+description = "Scientific AI workloads and an evaluation harness for GPU kernel optimization"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = ["torch>=2.3", "numpy>=1.26", "pydantic>=2.11,<3", "PyYAML>=6"]
+
+[project.scripts]
+vitakernels = "vitakernels.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+exclude = ["vitakernels.community.upstream*"]
+
+[tool.setuptools.package-data]
+"vitakernels.evaluation" = ["native/*.cpp"]
+"vitakernels.community" = ["*.json", "0*/*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "third_party/rfdiffusion_se3_transformer"]

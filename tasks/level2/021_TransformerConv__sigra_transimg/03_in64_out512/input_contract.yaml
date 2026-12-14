@@ -1,0 +1,526 @@
+schema_version: 1
+task_id: 021_TransformerConv__sigra_transimg/03_in64_out512
+domain: single_cell_analysis
+model:
+  module: task.py
+  class_name: Model
+  initialization:
+    provider: task_function
+    function: get_init_inputs
+generator:
+  module: input_generator.py
+  plan_function: plan_case
+  generate_function: generate_case
+  validate_function: validate_case
+  version: level2-contract-v2
+  settings:
+    generator_kind: declarative
+    arguments:
+    - kind: tensor
+      shape:
+      - $node_count
+      - $input_width
+      dtype: float32
+      distribution: activation
+    - kind: edge_index
+      node_count: $node_count
+      edge_count: $edge_count
+      topology: $graph_topology
+      allow_self: false
+    performance_roles:
+    - small
+    - nominal
+    - stress
+    control_role_values:
+      node_count:
+      - 12
+      - 24
+      - 48
+      edge_count:
+      - 48
+      - 144
+      - 384
+      input_width:
+      - 64
+      output_width:
+      - 512
+      num_heads:
+      - 1
+      input_distribution:
+      - normal
+      - uniform
+      - laplace
+      input_scale:
+      - 0.5
+      - 1.0
+      - 2.0
+      graph_topology:
+      - bidirectional_chain
+      - offset_cycle
+      - random
+    validation_rules:
+    - kind: edge_index
+      path: args[1]
+      node_count: $node_count
+      allow_self: false
+evidence:
+- id: task_source
+  kind: task_source
+  reference: tasks/level2/021_TransformerConv__sigra_transimg/03_in64_out512/reference.py
+  location: Model.forward, get_init_inputs, and retained nominal get_inputs
+  claim: Defines the immutable Level-2 neural workload, constructor configuration, and captured source call signature.
+- id: selected_source
+  kind: official_repository
+  reference: https://github.com/QSong-github/SiGra
+  location: Selected parent model source target and upstream architecture
+  claim: Each variant corresponds to an actual call-site width in the official TransImg architecture.
+- id: derived_contract
+  kind: benchmark_policy
+  reference: tasks/level2/021_TransformerConv__sigra_transimg/03_in64_out512/input_contract.yaml
+  location: generator.settings and input specifications
+  claim: Records shape equalities, index bounds, aliasing, and cross-field conditions strictly derived from the retained forward.
+- id: sampling_policy
+  kind: benchmark_policy
+  reference: tasks/level2/021_TransformerConv__sigra_transimg/03_in64_out512/input_contract.yaml
+  location: dimension_policies and generator.settings
+  claim: Records bounded small, nominal, and stress choices separately from direct source limits.
+dimension_policies:
+- dimension: input_value_domain_distribution
+  status: variable
+  rationale: The input value domain distribution policy is variable; only source-supported controls are exercised. Variable
+    controls for this task are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: shape
+  status: variable
+  rationale: The shape policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: batch
+  status: not_applicable
+  rationale: The selected forward has no batch input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: parameter_values
+  status: variable
+  rationale: The parameter values policy is variable; only source-supported controls are exercised. Variable controls for
+    this task are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: initialization
+  status: variable
+  rationale: The initialization policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dtype
+  status: fixed
+  rationale: The dtype policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: layout
+  status: fixed
+  rationale: The layout policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: mask
+  status: not_applicable
+  rationale: The selected forward has no mask input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: sparsity
+  status: variable
+  rationale: The sparsity policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: raggedness
+  status: mixed
+  rationale: The raggedness policy is mixed; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: token_content
+  status: not_applicable
+  rationale: The selected forward has no token content input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_topology
+  status: variable
+  rationale: The graph topology policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_size
+  status: variable
+  rationale: The graph size policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: geometry
+  status: not_applicable
+  rationale: The selected forward has no geometry input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: transformations
+  status: not_applicable
+  rationale: The selected forward has no transformations input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: noise_corruption
+  status: not_applicable
+  rationale: The selected forward has no noise corruption input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: missingness
+  status: not_applicable
+  rationale: The selected forward has no missingness input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: zero_pattern
+  status: not_applicable
+  rationale: The selected forward has no zero pattern input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dynamic_range
+  status: variable
+  rationale: The dynamic range policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: cross_field_dependencies
+  status: mixed
+  rationale: The cross field dependencies policy is mixed; only source-supported controls are exercised. Variable controls
+    for this task are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+controls:
+- name: node_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - x[0]
+  - output[0]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 12
+    - 24
+    - 48
+    exclusions: []
+  nominal: 24
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'node_count. Direct source constraint: The official TransImg call passes a variable number of spatial nodes
+    to TransformerConv. Derived constraint: All node-indexed tensors share this positive leading dimension. Benchmark sampling
+    policy: The three values are bounded graph workloads, not upstream graph-size limits.'
+- name: edge_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - edge_index[1]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 48
+    - 144
+    - 384
+    exclusions: []
+  nominal: 144
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'edge_count. Direct source constraint: The official call supplies an explicit spatial-neighborhood edge_index.
+    Derived constraint: edge_index and every edge-indexed feature share this positive count. Benchmark sampling policy: Small/nominal/stress
+    vary density and work while remaining practical for deterministic Python reductions.'
+- name: input_width
+  category: shape
+  status: fixed
+  applies_to:
+  - input_fields[0].symbolic_shape[1]
+  - constructor.in_channels
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 64
+  description: 'input_width. Direct source constraint: The selected call site fixes input width 64. Derived constraint: No
+    additional constraint is inferred. Benchmark sampling policy: Fixed because this axis is part of the task identity.'
+- name: output_width
+  category: shape
+  status: fixed
+  applies_to:
+  - output.leaves[0].symbolic_shape[1]
+  - constructor.out_channels
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 512
+  description: 'output_width. Direct source constraint: The selected constructor fixes output width 512. Derived constraint:
+    No additional constraint is inferred. Benchmark sampling policy: Fixed because this axis is part of the task identity.'
+- name: num_heads
+  category: shape
+  status: fixed
+  applies_to:
+  - constructor.num_heads
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 1
+  description: 'num_heads. Direct source constraint: The selected official SiGra TransformerConv call sites are single-head.
+    Derived constraint: No additional constraint is inferred. Benchmark sampling policy: Fixed because this axis is part of
+    the task identity.'
+- name: input_distribution
+  category: distribution
+  status: variable
+  applies_to:
+  - x
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - normal
+    - uniform
+    - laplace
+    exclusions: []
+  nominal: uniform
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'input_distribution. Direct source constraint: The source forward accepts finite floating-point feature tensors.
+    Derived constraint: These centered finite families preserve the source tensor domain without changing its schema. Benchmark
+    sampling policy: Use multiple families to prevent specialization to torch.randn samples.'
+- name: input_scale
+  category: dynamic_range
+  status: variable
+  applies_to:
+  - x
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: float
+    choices:
+    - 0.5
+    - 1.0
+    - 2.0
+    exclusions: []
+  nominal: 1.0
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'input_scale. Direct source constraint: No tighter activation bound is imposed by the selected forward. Derived
+    constraint: Moderate finite scales avoid overflow in attention, exponentials, and normalization. Benchmark sampling policy:
+    The three scales exercise low, nominal, and moderately elevated dynamic range.'
+- name: graph_topology
+  category: graph_topology
+  status: variable
+  applies_to:
+  - edge_index
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - bidirectional_chain
+    - offset_cycle
+    - random
+    exclusions: []
+  nominal: offset_cycle
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'graph_topology. Direct source constraint: The source graph operators consume an explicit edge_index rather
+    than a fixed graph object. Derived constraint: All selected topologies produce valid indices and nonempty finite graphs.
+    Benchmark sampling policy: Vary regularity and destination degree while retaining deterministic replay.'
+distributions:
+- name: input_distribution
+  family: input_distribution
+  applies_to:
+  - x
+  parameters:
+    legal_values:
+    - normal
+    - uniform
+    - laplace
+  constraints:
+  - The source forward accepts finite floating-point feature tensors.
+  - Use multiple families to prevent specialization to torch.randn samples.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: input_scale
+  family: input_scale
+  applies_to:
+  - x
+  parameters:
+    legal_values:
+    - 0.5
+    - 1.0
+    - 2.0
+  constraints:
+  - No tighter activation bound is imposed by the selected forward.
+  - The three scales exercise low, nominal, and moderately elevated dynamic range.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: graph_topology
+  family: graph_topology
+  applies_to:
+  - edge_index
+  parameters:
+    legal_values:
+    - bidirectional_chain
+    - offset_cycle
+    - random
+  constraints:
+  - The source graph operators consume an explicit edge_index rather than a fixed graph object.
+  - Vary regularity and destination degree while retaining deterministic replay.
+  evidence:
+  - task_source
+  - sampling_policy
+input_fields:
+- path: args[0]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - node_count
+  - input_width
+  semantics: Node features at this concrete SiGra call site.
+  controls:
+  - edge_count
+  - graph_topology
+  - input_distribution
+  - input_scale
+  - input_width
+  - node_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[1]
+  kind: tensor
+  dtypes:
+  - int64
+  shape:
+  - 2
+  - edge_count
+  semantics: Directed spatial-neighborhood edges.
+  controls:
+  - edge_count
+  - graph_topology
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+structural_invariants:
+- id: sigra_edge_range
+  description: 'Every edge endpoint is an integer in [0,node_count). Evidence: TransformerConv gathers source and destination
+    projections by edge_index.'
+  validator: edge_index_in_range
+  evidence:
+  - task_source
+- id: sigra_counts_positive
+  description: 'node_count and edge_count are strictly positive. Evidence: The retained spatial graph call excludes empty
+    inputs.'
+  validator: positive_graph_counts
+  evidence:
+  - derived_contract
+- id: sigra_variant_widths
+  description: 'This concrete variant maps exactly 64 input channels to 512 output channels. Evidence: The width pair is taken
+    from an actual TransImg module call site and get_init_inputs.'
+  validator: fixed_input_output_widths
+  evidence:
+  - task_source
+evaluation_state:
+  initialization_method: source_implementation
+  vary_initialization_seed: true
+  checkpoint_required: false
+  model_mode: eval
+  forward_randomness: forbidden
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  parameter_overrides: []
+output:
+  structure: tensor
+  leaves:
+  - path: $
+    kind: tensor
+    dtype: float32
+    atol: 3.0e-06
+    rtol: 1.0e-06
+    shape:
+    - node_count
+    - output_width
+    semantics: Single-head attention aggregation plus learned skip projection.
+    allow_nonfinite: false
+performance_profile: standard
+unresolved_items: []

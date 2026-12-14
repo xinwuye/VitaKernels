@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "task_id": "017_ScatterSoftmax",
+  "domain": "Level-1 scatter operator",
+  "model": {
+    "module": "task.py",
+    "class_name": "Model",
+    "initialization": {
+      "provider": "task_function",
+      "function": "get_init_inputs"
+    }
+  },
+  "generator": {
+    "module": "input_generator.py",
+    "plan_function": "plan_case",
+    "generate_function": "generate_case",
+    "validate_function": "validate_case",
+    "version": "level1-rule-v5",
+    "settings": {
+      "family": "scatter",
+      "branches": [
+        "grouped_softmax"
+      ],
+      "performance_branches": [
+        "grouped_softmax",
+        "grouped_softmax",
+        "grouped_softmax"
+      ],
+      "dtypes": [
+        "float32"
+      ],
+      "extents": [
+        4,
+        9,
+        18
+      ],
+      "ranks": [],
+      "source_hash_sha256": "92b26b7c05e0c22c4465fb2f2ad058b9679213edd890d6df075462c00fc85536"
+    }
+  },
+  "evidence": [
+    {
+      "id": "source",
+      "kind": "task_source",
+      "reference": "tasks/level1/017_ScatterSoftmax/reference.py",
+      "location": "V workload header and Model.forward",
+      "claim": "Public source SHA-256 92b26b7c05e0c22c4465fb2f2ad058b9679213edd890d6df075462c00fc85536; retained historical source-model and operator annotations define the legal family."
+    },
+    {
+      "id": "source_resolution",
+      "kind": "task_source",
+      "reference": "tasks/level1/017_ScatterSoftmax/reference.py",
+      "location": "Representative model signatures and operator definition",
+      "claim": "The retained operator path and its input parameters define the reference computation."
+    },
+    {
+      "id": "rule_policy",
+      "kind": "benchmark_policy",
+      "reference": "src/vitakernels/inputs/level1.py",
+      "location": "plan_case and generate_case",
+      "claim": "One task per selected computational path, with independently generated case factors rather than one case per historical V."
+    }
+  ],
+  "dimension_policies": [
+    {
+      "dimension": "input_value_domain_distribution",
+      "status": "variable",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived input_value_domain_distribution choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "shape",
+      "status": "variable",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived shape choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "batch",
+      "status": "variable",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived batch choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "parameter_values",
+      "status": "fixed",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived parameter_values choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "initialization",
+      "status": "fixed",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived initialization choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "dtype",
+      "status": "fixed",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived dtype choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "layout",
+      "status": "fixed",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived layout choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "mask",
+      "status": "not_applicable",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived mask choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "sparsity",
+      "status": "not_applicable",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived sparsity choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "raggedness",
+      "status": "not_applicable",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived raggedness choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "token_content",
+      "status": "not_applicable",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived token_content choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "graph_topology",
+      "status": "not_applicable",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived graph_topology choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "graph_size",
+      "status": "not_applicable",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived graph_size choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "geometry",
+      "status": "not_applicable",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived geometry choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "transformations",
+      "status": "not_applicable",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived transformations choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "noise_corruption",
+      "status": "not_applicable",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived noise_corruption choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "missingness",
+      "status": "not_applicable",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived missingness choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "zero_pattern",
+      "status": "not_applicable",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived zero_pattern choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "dynamic_range",
+      "status": "variable",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived dynamic_range choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    },
+    {
+      "dimension": "cross_field_dependencies",
+      "status": "variable",
+      "rationale": "Level-1 017_ScatterSoftmax uses rule-derived cross_field_dependencies choices; the public task API and generator validate the selected branch. Input ranks are operator-fixed. Historical V signatures establish scope, not a one-to-one case list.",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "name": "branch",
+      "category": "other",
+      "status": "variable",
+      "applies_to": [
+        "args[0]"
+      ],
+      "evidence": [
+        "source",
+        "rule_policy"
+      ],
+      "domain": {
+        "kind": "categorical",
+        "choices": [
+          "grouped_softmax"
+        ],
+        "exclusions": []
+      },
+      "nominal": "grouped_softmax",
+      "required_coverage": [
+        "choice_0"
+      ],
+      "final_required_coverage": [
+        "choice_0"
+      ],
+      "description": "branch is selected from a source-derived legal domain. Coverage anchors precede seed-derived factor sampling; the input seed changes tensor values."
+    },
+    {
+      "name": "dtype",
+      "category": "dtype",
+      "status": "variable",
+      "applies_to": [
+        "args[0]"
+      ],
+      "evidence": [
+        "source",
+        "rule_policy"
+      ],
+      "domain": {
+        "kind": "categorical",
+        "choices": [
+          "float32"
+        ],
+        "exclusions": []
+      },
+      "nominal": "float32",
+      "required_coverage": [
+        "choice_0"
+      ],
+      "final_required_coverage": [
+        "choice_0"
+      ],
+      "description": "dtype is selected from a source-derived legal domain. Coverage anchors precede seed-derived factor sampling; the input seed changes tensor values."
+    },
+    {
+      "name": "extent",
+      "category": "shape",
+      "status": "variable",
+      "applies_to": [
+        "args[0]"
+      ],
+      "evidence": [
+        "source",
+        "rule_policy"
+      ],
+      "domain": {
+        "kind": "integer",
+        "choices": [
+          4,
+          9,
+          18
+        ],
+        "exclusions": []
+      },
+      "nominal": 9,
+      "required_coverage": [
+        "choice_0",
+        "choice_1",
+        "choice_2"
+      ],
+      "final_required_coverage": [
+        "choice_0",
+        "choice_1",
+        "choice_2"
+      ],
+      "description": "extent is selected from a source-derived legal domain. Coverage anchors precede seed-derived factor sampling; the input seed changes tensor values."
+    }
+  ],
+  "distributions": [
+    {
+      "name": "seeded_values",
+      "family": "normal, bounded integer, or bounded Boolean by dtype",
+      "applies_to": [
+        "args[0]"
+      ],
+      "parameters": {
+        "seed_source": "case.input_seed",
+        "positive_domain_minimum": 0.25
+      },
+      "constraints": [
+        "finite values",
+        "operator-specific positive domains for sqrt, rsqrt and real log"
+      ],
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    }
+  ],
+  "input_fields": [
+    {
+      "path": "args[0]",
+      "kind": "tensor",
+      "dtypes": [
+        "float32"
+      ],
+      "shape": [],
+      "dynamic_shape": true,
+      "semantics": "Primary native-operator input; rank, extent and dtype are explicit case controls",
+      "controls": [
+        "branch",
+        "dtype",
+        "extent"
+      ],
+      "evidence": [
+        "source",
+        "rule_policy"
+      ],
+      "optional": false
+    }
+  ],
+  "structural_invariants": [
+    {
+      "id": "operator_signature",
+      "description": "The generator validates tensor relationships and scalar parameters for the selected operator branch.",
+      "validator": "input_generator.validate_case",
+      "evidence": [
+        "source",
+        "rule_policy"
+      ]
+    }
+  ],
+  "evaluation_state": {
+    "initialization_method": "source_implementation",
+    "vary_initialization_seed": true,
+    "checkpoint_required": false,
+    "model_mode": "eval",
+    "forward_randomness": "forbidden",
+    "evidence": [
+      "source",
+      "rule_policy",
+      "source_resolution"
+    ],
+    "parameter_overrides": []
+  },
+  "output": {
+    "structure": "tensor",
+    "leaves": [
+      {
+        "path": "$",
+        "kind": "tensor",
+        "dtype": "float32",
+        "dtypes": [
+          "float32"
+        ],
+        "shape": [],
+        "dynamic_shape": true,
+        "semantics": "Native operator result; rank and shape depend on the declared case branch",
+        "allow_nonfinite": false,
+        "tolerances_by_dtype": {
+          "float32": {
+            "atol": 1e-06,
+            "rtol": 1e-07
+          }
+        }
+      }
+    ]
+  },
+  "performance_profile": "standard",
+  "unresolved_items": []
+}

@@ -1,0 +1,613 @@
+schema_version: 1
+task_id: 042_PositionPredictor__pocket2mol_vn_official
+domain: drug_discovery_molecular_modeling
+model:
+  module: task.py
+  class_name: Model
+  initialization:
+    provider: task_function
+    function: get_init_inputs
+generator:
+  module: input_generator.py
+  plan_function: plan_case
+  generate_function: generate_case
+  validate_function: validate_case
+  version: level2-contract-v2
+  settings:
+    generator_kind: pocket2mol_position
+    arguments:
+    - kind: generated
+      name: compose_scalar_vector_list
+    - kind: generated
+      name: focal_subset_indices
+    - kind: generated
+      name: compose_positions
+    performance_roles:
+    - small
+    - nominal
+    - stress
+    control_role_values:
+      node_count:
+      - 10
+      - 10
+      - 20
+      focal_count:
+      - 2
+      - 3
+      - 4
+      scalar_width:
+      - 256
+      vector_channels:
+      - 64
+      mixture_components:
+      - 3
+      spatial_components:
+      - 3
+      feature_distribution:
+      - normal
+      - uniform
+      - laplace
+      coordinate_scale_angstrom:
+      - 0.5
+      - 1.0
+      - 2.0
+      focal_subset:
+      - prefix
+      - spaced
+      - seeded_subset
+    validation_rules: []
+    focal_subset_unique: true
+    index_range: '[0,node_count)'
+    transformations: Apply one proper rotation to pos_compose and all vector channels and one translation to pos_compose;
+      expected relative vectors rotate, absolute means rotate and translate, sigma/pi remain invariant to translation.
+    coordinate_min_separation: 0.1
+evidence:
+- id: task_source
+  kind: task_source
+  reference: tasks/level2/042_PositionPredictor__pocket2mol_vn_official/reference.py
+  location: Model.forward, get_init_inputs, and retained nominal get_inputs
+  claim: Defines the immutable Level-2 neural workload, constructor configuration, and captured source call signature.
+- id: selected_source
+  kind: official_repository
+  reference: https://github.com/pengxingang/Pocket2Mol
+  location: Selected parent model source target and upstream architecture
+  claim: Exact module extraction from the official Pocket2Mol vector-neuron PyTorch implementation.
+- id: derived_contract
+  kind: benchmark_policy
+  reference: tasks/level2/042_PositionPredictor__pocket2mol_vn_official/input_contract.yaml
+  location: generator.settings and input specifications
+  claim: Records shape equalities, index bounds, aliasing, and cross-field conditions strictly derived from the retained forward.
+- id: sampling_policy
+  kind: benchmark_policy
+  reference: tasks/level2/042_PositionPredictor__pocket2mol_vn_official/input_contract.yaml
+  location: dimension_policies and generator.settings
+  claim: Records bounded small, nominal, and stress choices separately from direct source limits.
+dimension_policies:
+- dimension: input_value_domain_distribution
+  status: variable
+  rationale: The input value domain distribution policy is variable; only source-supported controls are exercised. Variable
+    controls for this task are ['node_count', 'focal_count', 'feature_distribution', 'coordinate_scale_angstrom', 'focal_subset'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: shape
+  status: variable
+  rationale: The shape policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['node_count', 'focal_count', 'feature_distribution', 'coordinate_scale_angstrom', 'focal_subset'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: batch
+  status: not_applicable
+  rationale: The selected forward has no batch input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: parameter_values
+  status: variable
+  rationale: The parameter values policy is variable; only source-supported controls are exercised. Variable controls for
+    this task are ['node_count', 'focal_count', 'feature_distribution', 'coordinate_scale_angstrom', 'focal_subset'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: initialization
+  status: variable
+  rationale: The initialization policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'focal_count', 'feature_distribution', 'coordinate_scale_angstrom', 'focal_subset'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dtype
+  status: fixed
+  rationale: The dtype policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['node_count', 'focal_count', 'feature_distribution', 'coordinate_scale_angstrom', 'focal_subset'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: layout
+  status: fixed
+  rationale: The layout policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['node_count', 'focal_count', 'feature_distribution', 'coordinate_scale_angstrom', 'focal_subset'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: mask
+  status: not_applicable
+  rationale: The selected forward has no mask input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: sparsity
+  status: not_applicable
+  rationale: The selected forward has no sparsity input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: raggedness
+  status: mixed
+  rationale: The raggedness policy is mixed; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'focal_count', 'feature_distribution', 'coordinate_scale_angstrom', 'focal_subset'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: token_content
+  status: not_applicable
+  rationale: The selected forward has no token content input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_topology
+  status: fixed
+  rationale: The graph topology policy is fixed; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'focal_count', 'feature_distribution', 'coordinate_scale_angstrom', 'focal_subset'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_size
+  status: variable
+  rationale: The graph size policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'focal_count', 'feature_distribution', 'coordinate_scale_angstrom', 'focal_subset'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: geometry
+  status: variable
+  rationale: The geometry policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'focal_count', 'feature_distribution', 'coordinate_scale_angstrom', 'focal_subset'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: transformations
+  status: not_applicable
+  rationale: The selected forward has no transformations input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: noise_corruption
+  status: not_applicable
+  rationale: The selected forward has no noise corruption input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: missingness
+  status: not_applicable
+  rationale: The selected forward has no missingness input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: zero_pattern
+  status: not_applicable
+  rationale: The selected forward has no zero pattern input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dynamic_range
+  status: variable
+  rationale: The dynamic range policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'focal_count', 'feature_distribution', 'coordinate_scale_angstrom', 'focal_subset'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: cross_field_dependencies
+  status: mixed
+  rationale: The cross field dependencies policy is mixed; only source-supported controls are exercised. Variable controls
+    for this task are ['node_count', 'focal_count', 'feature_distribution', 'coordinate_scale_angstrom', 'focal_subset'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+controls:
+- name: node_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - args[0][0]:0
+  - args[0][1]:0
+  - args[2]:0
+  - args[1]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 10
+    - 20
+    exclusions: []
+  nominal: 10
+  required_coverage:
+  - choice_0
+  - choice_1
+  description: 'node_count. Direct source constraint: h_compose and pos_compose share compose-node count. Derived constraint:
+    idx_focal selects from both. Benchmark sampling policy: Captured ten nodes plus twenty-node stress.'
+- name: focal_count
+  category: shape
+  status: variable
+  applies_to:
+  - args[1]:0
+  - output:$[0]:0
+  - output:$[1]:0
+  - output:$[2]:0
+  - output:$[3]:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 2
+    - 3
+    - 4
+    exclusions: []
+  nominal: 3
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'focal_count. Direct source constraint: One mixture is emitted per focal index. Derived constraint: All four
+    output leaves preserve focal_count. Benchmark sampling policy: 2/3/4 bracket captured F=3.'
+- name: scalar_width
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0][0]:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 256
+  description: 'scalar_width. Direct source constraint: in_sca=256. Derived constraint: The first GVP consumes this width.
+    Benchmark sampling policy: Architecture identity is fixed.'
+- name: vector_channels
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0][1]:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 64
+  description: 'vector_channels. Direct source constraint: in_vec=64. Derived constraint: The first GVP consumes 64 vectors.
+    Benchmark sampling policy: Architecture identity is fixed.'
+- name: mixture_components
+  category: shape
+  status: fixed
+  applies_to:
+  - output:$[0]:1
+  - output:$[1]:1
+  - output:$[2]:1
+  - output:$[3]:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 3
+  description: 'mixture_components. Direct source constraint: n_component=3. Derived constraint: mu/logsigma/pi heads each
+    emit three components. Benchmark sampling policy: Architecture identity is fixed.'
+- name: spatial_components
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0][1]:2
+  - args[2]:1
+  - output:$[0]:2
+  - output:$[1]:2
+  - output:$[2]:2
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 3
+  description: 'spatial_components. Direct source constraint: Coordinates and vector-neuron fields are 3-D. Derived constraint:
+    relative_mu and sigma contain xyz components. Benchmark sampling policy: Physical dimension is fixed.'
+- name: feature_distribution
+  category: distribution
+  status: variable
+  applies_to:
+  - args[0][0]
+  - args[0][1]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - normal
+    - uniform
+    - laplace
+    exclusions: []
+  nominal: uniform
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'feature_distribution. Direct source constraint: h_compose is a learned scalar/vector representation. Derived
+    constraint: Vector outputs transform with the shared coordinate frame. Benchmark sampling policy: Centered families with
+    joint rotations.'
+- name: coordinate_scale_angstrom
+  category: dynamic_range
+  status: variable
+  applies_to:
+  - args[2]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: float
+    choices:
+    - 0.5
+    - 1.0
+    - 2.0
+    exclusions: []
+  nominal: 1.0
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'coordinate_scale_angstrom. Direct source constraint: abs_mu adds the selected focal coordinate to relative_mu.
+    Derived constraint: Global translation changes abs_mu but not relative_mu/sigma/pi. Benchmark sampling policy: Use scales
+    0.5/1/2 and sampled global translations/rotations.'
+- name: focal_subset
+  category: input_value
+  status: variable
+  applies_to:
+  - args[1]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - prefix
+    - spaced
+    - seeded_subset
+    exclusions: []
+  nominal: spaced
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'focal_subset. Direct source constraint: idx_focal indexes h_compose and pos_compose. Derived constraint: Each
+    selected node contributes one output mixture. Benchmark sampling policy: Use unique subsets to cover different nodes.'
+distributions:
+- name: feature_distribution
+  family: feature_distribution
+  applies_to:
+  - args[0][0]
+  - args[0][1]
+  parameters:
+    legal_values:
+    - normal
+    - uniform
+    - laplace
+  constraints:
+  - h_compose is a learned scalar/vector representation.
+  - Centered families with joint rotations.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: coordinate_scale_angstrom
+  family: coordinate_scale_angstrom
+  applies_to:
+  - args[2]
+  parameters:
+    legal_values:
+    - 0.5
+    - 1.0
+    - 2.0
+  constraints:
+  - abs_mu adds the selected focal coordinate to relative_mu.
+  - Use scales 0.5/1/2 and sampled global translations/rotations.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: focal_subset
+  family: focal_subset
+  applies_to:
+  - args[1]
+  parameters:
+    legal_values:
+    - prefix
+    - spaced
+    - seeded_subset
+  constraints:
+  - idx_focal indexes h_compose and pos_compose.
+  - Use unique subsets to cover different nodes.
+  evidence:
+  - task_source
+  - sampling_policy
+input_fields:
+- path: args[0][0]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - node_count
+  - 256
+  semantics: Scalar compose-node features.
+  controls:
+  - feature_distribution
+  - node_count
+  - scalar_width
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[0][1]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - node_count
+  - 64
+  - 3
+  semantics: Vector compose-node features.
+  controls:
+  - feature_distribution
+  - node_count
+  - spatial_components
+  - vector_channels
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[1]
+  kind: tensor
+  dtypes:
+  - int64
+  shape:
+  - focal_count
+  semantics: Unique focal-node indices.
+  controls:
+  - focal_count
+  - focal_subset
+  - node_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[2]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - node_count
+  - 3
+  semantics: Compose-node coordinates.
+  controls:
+  - coordinate_scale_angstrom
+  - node_count
+  - spatial_components
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+structural_invariants:
+- id: p2m_focal_subset
+  description: 'idx_focal is a unique valid subset of compose nodes. Evidence: PositionPredictor indexes features and positions
+    by idx_focal.'
+  validator: unique_index_subset:args[1]:args[2]
+  evidence:
+  - task_source
+- id: p2m_absolute_mean
+  description: 'abs_mu equals relative_mu plus pos_compose[idx_focal] broadcast over mixture components. Evidence: Explicit
+    addition in PositionPredictor.forward.'
+  validator: output_relation:abs_mu=relative_mu+focal_pos
+  evidence:
+  - task_source
+- id: p2m_distribution_outputs
+  description: 'sigma is positive and each pi row is finite, nonnegative, and sums to one. Evidence: torch.exp(logsigma) and
+    F.softmax(pi,dim=1).'
+  validator: positive_and_simplex:$[2]:$[3]
+  evidence:
+  - derived_contract
+- id: p2m_position_transform
+  description: 'The same proper rotation is applied to vector features and positions; position translation is shared globally.
+    Evidence: Vector-neuron coordinate semantics and absolute/relative output relation.'
+  validator: joint_se3_transform
+  evidence:
+  - derived_contract
+evaluation_state:
+  initialization_method: source_implementation
+  vary_initialization_seed: true
+  checkpoint_required: false
+  model_mode: eval
+  forward_randomness: forbidden
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  parameter_overrides: []
+output:
+  structure: tuple
+  leaves:
+  - path: $[0]
+    kind: tensor
+    dtype: float32
+    atol: 3.0e-07
+    rtol: 3.0e-07
+    shape:
+    - focal_count
+    - 3
+    - 3
+    semantics: Relative Gaussian-component means as three-vectors.
+    allow_nonfinite: false
+  - path: $[1]
+    kind: tensor
+    dtype: float32
+    atol: 3.0e-07
+    rtol: 3.0e-07
+    shape:
+    - focal_count
+    - 3
+    - 3
+    semantics: Absolute means obtained by adding each focal coordinate.
+    allow_nonfinite: false
+  - path: $[2]
+    kind: tensor
+    dtype: float32
+    atol: 3.0e-07
+    rtol: 3.0e-07
+    shape:
+    - focal_count
+    - 3
+    - 3
+    semantics: Strictly positive per-axis Gaussian scales.
+    allow_nonfinite: false
+  - path: $[3]
+    kind: tensor
+    dtype: float32
+    atol: 3.0e-07
+    rtol: 3.0e-07
+    shape:
+    - focal_count
+    - 3
+    semantics: Softmax-normalized mixture weights.
+    allow_nonfinite: false
+performance_profile: standard
+unresolved_items: []

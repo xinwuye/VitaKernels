@@ -1,0 +1,625 @@
+schema_version: 1
+task_id: 016_TripletTransformer__kpgt_base
+domain: drug_discovery_molecular_modeling
+model:
+  module: task.py
+  class_name: Model
+  initialization:
+    provider: task_function
+    function: get_init_inputs
+generator:
+  module: input_generator.py
+  plan_function: plan_case
+  generate_function: generate_case
+  validate_function: validate_case
+  version: level2-contract-v2
+  settings:
+    generator_kind: declarative
+    arguments:
+    - kind: scalar
+      value: $node_count
+    - kind: edge_index
+      node_count: $node_count
+      edge_count: $edge_count
+      topology: $graph_topology
+      allow_self: false
+    - kind: tensor
+      shape:
+      - $node_count
+      - $d_feats
+      dtype: float32
+      distribution: activation
+    - kind: tensor
+      shape:
+      - $edge_count
+      - $num_heads
+      dtype: float32
+      distribution: activation
+    - kind: tensor
+      shape:
+      - $edge_count
+      - $num_heads
+      dtype: float32
+      distribution: activation
+    performance_roles:
+    - small
+    - nominal
+    - stress
+    control_role_values:
+      node_count:
+      - 8
+      - 18
+      - 32
+      edge_count:
+      - 24
+      - 68
+      - 160
+      d_feats:
+      - 768
+      num_heads:
+      - 12
+      d_hpath_ratio:
+      - 12
+      path_length:
+      - 5
+      ffn_dense_layers:
+      - 2
+      input_distribution:
+      - normal
+      - uniform
+      - laplace
+      input_scale:
+      - 0.5
+      - 1.0
+      - 2.0
+      graph_topology:
+      - bidirectional_chain
+      - offset_cycle
+      - random
+    validation_rules:
+    - kind: edge_index
+      path: args[1]
+      node_count: $node_count
+      allow_self: false
+evidence:
+- id: task_source
+  kind: task_source
+  reference: tasks/level2/016_TripletTransformer__kpgt_base/reference.py
+  location: Model.forward, get_init_inputs, and retained nominal get_inputs
+  claim: Defines the immutable Level-2 neural workload, constructor configuration, and captured source call signature.
+- id: selected_source
+  kind: official_repository
+  reference: https://github.com/lihan97/KPGT
+  location: Selected parent model source target and upstream architecture
+  claim: The official base model configuration fixes d_feats=768, 12 heads, and path feature widths.
+- id: derived_contract
+  kind: benchmark_policy
+  reference: tasks/level2/016_TripletTransformer__kpgt_base/input_contract.yaml
+  location: generator.settings and input specifications
+  claim: Records shape equalities, index bounds, aliasing, and cross-field conditions strictly derived from the retained forward.
+- id: sampling_policy
+  kind: benchmark_policy
+  reference: tasks/level2/016_TripletTransformer__kpgt_base/input_contract.yaml
+  location: dimension_policies and generator.settings
+  claim: Records bounded small, nominal, and stress choices separately from direct source limits.
+dimension_policies:
+- dimension: input_value_domain_distribution
+  status: variable
+  rationale: The input value domain distribution policy is variable; only source-supported controls are exercised. Variable
+    controls for this task are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: shape
+  status: variable
+  rationale: The shape policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: batch
+  status: not_applicable
+  rationale: The selected forward has no batch input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: parameter_values
+  status: variable
+  rationale: The parameter values policy is variable; only source-supported controls are exercised. Variable controls for
+    this task are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: initialization
+  status: variable
+  rationale: The initialization policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dtype
+  status: fixed
+  rationale: The dtype policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: layout
+  status: fixed
+  rationale: The layout policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: mask
+  status: not_applicable
+  rationale: The selected forward has no mask input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: sparsity
+  status: variable
+  rationale: The sparsity policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: raggedness
+  status: mixed
+  rationale: The raggedness policy is mixed; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: token_content
+  status: not_applicable
+  rationale: The selected forward has no token content input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_topology
+  status: variable
+  rationale: The graph topology policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_size
+  status: variable
+  rationale: The graph size policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: geometry
+  status: variable
+  rationale: The geometry policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: transformations
+  status: not_applicable
+  rationale: The selected forward has no transformations input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: noise_corruption
+  status: not_applicable
+  rationale: The selected forward has no noise corruption input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: missingness
+  status: not_applicable
+  rationale: The selected forward has no missingness input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: zero_pattern
+  status: not_applicable
+  rationale: The selected forward has no zero pattern input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dynamic_range
+  status: variable
+  rationale: The dynamic range policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: cross_field_dependencies
+  status: mixed
+  rationale: The cross field dependencies policy is mixed; only source-supported controls are exercised. Variable controls
+    for this task are ['node_count', 'edge_count', 'input_distribution', 'input_scale', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+controls:
+- name: node_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - num_nodes
+  - triplet_h[0]
+  - output[0]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 8
+    - 18
+    - 32
+    exclusions: []
+  nominal: 18
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'node_count. Direct source constraint: TripletTransformer accepts num_nodes and an N-row triplet representation
+    explicitly. Derived constraint: Every edge endpoint lies in [0,N), and aggregation allocates N output rows. Benchmark
+    sampling policy: Values bracket the retained 18-node call without claiming a molecular maximum.'
+- name: edge_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - edge_index[1]
+  - dist_attn[0]
+  - path_attn[0]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 24
+    - 68
+    - 160
+    exclusions: []
+  nominal: 68
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'edge_count. Direct source constraint: The source consumes an explicit E-column edge_index and E-row attention
+    features. Derived constraint: All edge-indexed tensors must share E. Benchmark sampling policy: The values vary average
+    degree across bounded molecular-style graphs.'
+- name: d_feats
+  category: shape
+  status: fixed
+  applies_to:
+  - constructor.d_feats
+  - triplet_h[1]
+  - output[1]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 768
+  description: 'd_feats. Direct source constraint: The official KPGT base config fixes d_feats=768. Derived constraint: No
+    additional constraint is inferred. Benchmark sampling policy: Fixed because this axis is part of the task identity.'
+- name: num_heads
+  category: shape
+  status: fixed
+  applies_to:
+  - constructor.n_heads
+  - dist_attn[1]
+  - path_attn[1]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 12
+  description: 'num_heads. Direct source constraint: The official base config fixes 12 heads. Derived constraint: No additional
+    constraint is inferred. Benchmark sampling policy: Fixed because this axis is part of the task identity.'
+- name: d_hpath_ratio
+  category: shape
+  status: fixed
+  applies_to:
+  - constructor.d_hpath_ratio
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 12
+  description: 'd_hpath_ratio. Direct source constraint: get_init_inputs fixes d_hpath_ratio=12. Derived constraint: No additional
+    constraint is inferred. Benchmark sampling policy: Fixed because this axis is part of the task identity.'
+- name: path_length
+  category: shape
+  status: fixed
+  applies_to:
+  - constructor.path_length
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 5
+  description: 'path_length. Direct source constraint: get_init_inputs fixes path_length=5. Derived constraint: No additional
+    constraint is inferred. Benchmark sampling policy: Fixed because this axis is part of the task identity.'
+- name: ffn_dense_layers
+  category: shape
+  status: fixed
+  applies_to:
+  - constructor.n_ffn_dense_layers
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 2
+  description: 'ffn_dense_layers. Direct source constraint: get_init_inputs fixes two dense FFN layers. Derived constraint:
+    No additional constraint is inferred. Benchmark sampling policy: Fixed because this axis is part of the task identity.'
+- name: input_distribution
+  category: distribution
+  status: variable
+  applies_to:
+  - triplet_h
+  - dist_attn
+  - path_attn
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - normal
+    - uniform
+    - laplace
+    exclusions: []
+  nominal: uniform
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'input_distribution. Direct source constraint: The source forward accepts finite floating-point feature tensors.
+    Derived constraint: These centered finite families preserve the source tensor domain without changing its schema. Benchmark
+    sampling policy: Use multiple families to prevent specialization to torch.randn samples.'
+- name: input_scale
+  category: dynamic_range
+  status: variable
+  applies_to:
+  - triplet_h
+  - dist_attn
+  - path_attn
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: float
+    choices:
+    - 0.5
+    - 1.0
+    - 2.0
+    exclusions: []
+  nominal: 1.0
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'input_scale. Direct source constraint: No tighter activation bound is imposed by the selected forward. Derived
+    constraint: Moderate finite scales avoid overflow in attention, exponentials, and normalization. Benchmark sampling policy:
+    The three scales exercise low, nominal, and moderately elevated dynamic range.'
+- name: graph_topology
+  category: graph_topology
+  status: variable
+  applies_to:
+  - edge_index
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - bidirectional_chain
+    - offset_cycle
+    - random
+    exclusions: []
+  nominal: offset_cycle
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'graph_topology. Direct source constraint: The source graph operators consume an explicit edge_index rather
+    than a fixed graph object. Derived constraint: All selected topologies produce valid indices and nonempty finite graphs.
+    Benchmark sampling policy: Vary regularity and destination degree while retaining deterministic replay.'
+distributions:
+- name: input_distribution
+  family: input_distribution
+  applies_to:
+  - triplet_h
+  - dist_attn
+  - path_attn
+  parameters:
+    legal_values:
+    - normal
+    - uniform
+    - laplace
+  constraints:
+  - The source forward accepts finite floating-point feature tensors.
+  - Use multiple families to prevent specialization to torch.randn samples.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: input_scale
+  family: input_scale
+  applies_to:
+  - triplet_h
+  - dist_attn
+  - path_attn
+  parameters:
+    legal_values:
+    - 0.5
+    - 1.0
+    - 2.0
+  constraints:
+  - No tighter activation bound is imposed by the selected forward.
+  - The three scales exercise low, nominal, and moderately elevated dynamic range.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: graph_topology
+  family: graph_topology
+  applies_to:
+  - edge_index
+  parameters:
+    legal_values:
+    - bidirectional_chain
+    - offset_cycle
+    - random
+  constraints:
+  - The source graph operators consume an explicit edge_index rather than a fixed graph object.
+  - Vary regularity and destination degree while retaining deterministic replay.
+  evidence:
+  - task_source
+  - sampling_policy
+input_fields:
+- path: args[0]
+  kind: scalar
+  dtypes:
+  - int
+  shape: []
+  semantics: Positive node count used to size aggregation.
+  controls:
+  - node_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[1]
+  kind: tensor
+  dtypes:
+  - int64
+  shape:
+  - 2
+  - edge_count
+  semantics: Directed source/destination node indices.
+  controls:
+  - edge_count
+  - graph_topology
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[2]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - node_count
+  - d_feats
+  semantics: Triplet/node representation.
+  controls:
+  - d_feats
+  - input_distribution
+  - input_scale
+  - node_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[3]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - edge_count
+  - num_heads
+  semantics: Per-edge, per-head distance attention bias.
+  controls:
+  - edge_count
+  - input_distribution
+  - input_scale
+  - num_heads
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[4]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - edge_count
+  - num_heads
+  semantics: Per-edge, per-head path attention bias.
+  controls:
+  - edge_count
+  - input_distribution
+  - input_scale
+  - num_heads
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+structural_invariants:
+- id: kpgt_edge_range
+  description: 'Every edge endpoint is an integer in [0,node_count). Evidence: The source indexes q/k/v by src and dst and
+    aggregates to num_nodes.'
+  validator: edge_index_in_range
+  evidence:
+  - task_source
+- id: kpgt_edge_alignment
+  description: 'edge_index, dist_attn, and path_attn have the same edge_count. Evidence: Their rows are added and multiplied
+    per edge.'
+  validator: edge_fields_aligned
+  evidence:
+  - task_source
+- id: kpgt_counts_positive
+  description: 'node_count and edge_count are strictly positive. Evidence: The source reduction and edge softmax require a
+    nonempty graph contract.'
+  validator: positive_graph_counts
+  evidence:
+  - derived_contract
+evaluation_state:
+  initialization_method: source_implementation
+  vary_initialization_seed: true
+  checkpoint_required: false
+  model_mode: eval
+  forward_randomness: forbidden
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  parameter_overrides: []
+output:
+  structure: tensor
+  leaves:
+  - path: $
+    kind: tensor
+    dtype: float32
+    atol: 3.0e-06
+    rtol: 1.0e-06
+    shape:
+    - node_count
+    - d_feats
+    semantics: Residual node/triplet representation after edge attention and FFN.
+    allow_nonfinite: false
+performance_profile: standard
+unresolved_items: []

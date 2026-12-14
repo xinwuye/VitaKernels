@@ -1,0 +1,542 @@
+schema_version: 1
+task_id: 035_ZBLBasis__mace_multireference_official
+domain: drug_discovery_molecular_modeling
+model:
+  module: task.py
+  class_name: Model
+  initialization:
+    provider: task_function
+    function: get_init_inputs
+generator:
+  module: input_generator.py
+  plan_function: plan_case
+  generate_function: generate_case
+  validate_function: validate_case
+  version: level2-contract-v2
+  settings:
+    generator_kind: mace_zbl
+    arguments:
+    - kind: generated
+      name: edge_distance
+    - kind: generated
+      name: node_one_hot
+    - kind: generated
+      name: edge_index
+    - kind: generated
+      name: atomic_numbers
+    performance_roles:
+    - small
+    - nominal
+    - stress
+    control_role_values:
+      node_count:
+      - 4
+      - 4
+      - 16
+      edge_count:
+      - 8
+      - 12
+      - 240
+      element_count:
+      - 2
+      distance_width:
+      - 1
+      distance_regime:
+      - near_repulsive
+      - uniform
+      - near_cutoff
+      element_assignment:
+      - alternating
+      - alternating
+      - seeded_balanced
+      graph_topology:
+      - bidirectional_chain
+      - offset_cycle
+      - complete_directed
+    validation_rules: []
+    size_role_lock:
+    - node_count
+    - edge_count
+    - graph_topology
+    atomic_numbers:
+    - 1
+    - 6
+    node_attrs: balanced one-hot rows with width two
+    distance: strictly positive; sample relative to the selected species-pair covalent-radius sum and exclude zero
+    edge_index: directed endpoints valid for node_count; no self edges; duplicates only when required by sparse role construction
+evidence:
+- id: task_source
+  kind: task_source
+  reference: tasks/level2/035_ZBLBasis__mace_multireference_official/reference.py
+  location: Model.forward, get_init_inputs, and retained nominal get_inputs
+  claim: Defines the immutable Level-2 neural workload, constructor configuration, and captured source call signature.
+- id: selected_source
+  kind: official_repository
+  reference: https://github.com/ACEsuit/mace
+  location: Selected parent model source target and upstream architecture
+  claim: Exact neural module extraction from the official MACE PyTorch implementation and multireference configuration.
+- id: derived_contract
+  kind: benchmark_policy
+  reference: tasks/level2/035_ZBLBasis__mace_multireference_official/input_contract.yaml
+  location: generator.settings and input specifications
+  claim: Records shape equalities, index bounds, aliasing, and cross-field conditions strictly derived from the retained forward.
+- id: sampling_policy
+  kind: benchmark_policy
+  reference: tasks/level2/035_ZBLBasis__mace_multireference_official/input_contract.yaml
+  location: dimension_policies and generator.settings
+  claim: Records bounded small, nominal, and stress choices separately from direct source limits.
+dimension_policies:
+- dimension: input_value_domain_distribution
+  status: variable
+  rationale: The input value domain distribution policy is variable; only source-supported controls are exercised. Variable
+    controls for this task are ['node_count', 'edge_count', 'distance_regime', 'element_assignment', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: shape
+  status: variable
+  rationale: The shape policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['node_count', 'edge_count', 'distance_regime', 'element_assignment', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: batch
+  status: not_applicable
+  rationale: The selected forward has no batch input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: parameter_values
+  status: variable
+  rationale: The parameter values policy is variable; only source-supported controls are exercised. Variable controls for
+    this task are ['node_count', 'edge_count', 'distance_regime', 'element_assignment', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: initialization
+  status: variable
+  rationale: The initialization policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'edge_count', 'distance_regime', 'element_assignment', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dtype
+  status: fixed
+  rationale: The dtype policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['node_count', 'edge_count', 'distance_regime', 'element_assignment', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: layout
+  status: fixed
+  rationale: The layout policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['node_count', 'edge_count', 'distance_regime', 'element_assignment', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: mask
+  status: not_applicable
+  rationale: The selected forward has no mask input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: sparsity
+  status: variable
+  rationale: The sparsity policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'edge_count', 'distance_regime', 'element_assignment', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: raggedness
+  status: mixed
+  rationale: The raggedness policy is mixed; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'edge_count', 'distance_regime', 'element_assignment', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: token_content
+  status: variable
+  rationale: The token content policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'edge_count', 'distance_regime', 'element_assignment', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_topology
+  status: variable
+  rationale: The graph topology policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'edge_count', 'distance_regime', 'element_assignment', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_size
+  status: variable
+  rationale: The graph size policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'edge_count', 'distance_regime', 'element_assignment', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: geometry
+  status: variable
+  rationale: The geometry policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['node_count', 'edge_count', 'distance_regime', 'element_assignment', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: transformations
+  status: not_applicable
+  rationale: The selected forward has no transformations input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: noise_corruption
+  status: not_applicable
+  rationale: The selected forward has no noise corruption input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: missingness
+  status: not_applicable
+  rationale: The selected forward has no missingness input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: zero_pattern
+  status: not_applicable
+  rationale: The selected forward has no zero pattern input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dynamic_range
+  status: variable
+  rationale: The dynamic range policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['node_count', 'edge_count', 'distance_regime', 'element_assignment', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: cross_field_dependencies
+  status: mixed
+  rationale: The cross field dependencies policy is mixed; only source-supported controls are exercised. Variable controls
+    for this task are ['node_count', 'edge_count', 'distance_regime', 'element_assignment', 'graph_topology'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+controls:
+- name: node_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - args[1]:0
+  - args[2]
+  - output:$:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 4
+    - 16
+    exclusions: []
+  nominal: 4
+  required_coverage:
+  - choice_0
+  - choice_1
+  description: 'node_count. Direct source constraint: ZBLBasis scatters edge energies to node_attrs.size(0). Derived constraint:
+    Output length is node_count. Benchmark sampling policy: Retain captured four-node nominal and add a bounded larger graph;
+    the small role uses a sparse four-node topology.'
+- name: edge_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - args[0]:0
+  - args[2]:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 8
+    - 12
+    - 240
+    exclusions: []
+  nominal: 12
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'edge_count. Direct source constraint: x and edge_index share one row/column per directed edge. Derived constraint:
+    Stress uses the complete directed no-self graph for 16 nodes. Benchmark sampling policy: Sparse, captured nominal, and
+    dense stress regimes.'
+- name: element_count
+  category: shape
+  status: fixed
+  applies_to:
+  - args[1]:1
+  - args[3]:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 2
+  description: 'element_count. Direct source constraint: Captured node_attrs has two one-hot channels and atomic_numbers=[1,6].
+    Derived constraint: argmax(node_attrs) indexes atomic_numbers. Benchmark sampling policy: Hydrogen/carbon element schema
+    is fixed.'
+- name: distance_width
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0]:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 1
+  description: 'distance_width. Direct source constraint: ZBLBasis expects x as [E,1]. Derived constraint: Distance arithmetic
+    broadcasts one scalar per edge. Benchmark sampling policy: Fixed source interface.'
+- name: distance_regime
+  category: distribution
+  status: variable
+  applies_to:
+  - args[0]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - near_repulsive
+    - uniform
+    - near_cutoff
+    exclusions: []
+  nominal: uniform
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'distance_regime. Direct source constraint: The ZBL formula divides by x and computes a covalent-radius cutoff.
+    Derived constraint: x=0 is singular; finite positive distances are required. Benchmark sampling policy: Sample short,
+    captured-like, and near-cutoff distances without crossing zero.'
+- name: element_assignment
+  category: token_content
+  status: variable
+  applies_to:
+  - args[1]
+  - args[3]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - alternating
+    - seeded_balanced
+    exclusions: []
+  nominal: alternating
+  required_coverage:
+  - choice_0
+  - choice_1
+  description: 'element_assignment. Direct source constraint: forward uses argmax(node_attrs) to index atomic_numbers. Derived
+    constraint: Every node must map to exactly one valid element column. Benchmark sampling policy: Ensure both species appear
+    when node_count permits.'
+- name: graph_topology
+  category: graph_topology
+  status: variable
+  applies_to:
+  - args[2]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - bidirectional_chain
+    - offset_cycle
+    - complete_directed
+    exclusions: []
+  nominal: offset_cycle
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'graph_topology. Direct source constraint: edge_index supplies sender and receiver arrays. Derived constraint:
+    scatter_sum uses receiver and element lookup uses both endpoints. Benchmark sampling policy: Three topology/density regimes
+    are role-locked to edge_count.'
+distributions:
+- name: distance_regime
+  family: distance_regime
+  applies_to:
+  - args[0]
+  parameters:
+    legal_values:
+    - near_repulsive
+    - uniform
+    - near_cutoff
+  constraints:
+  - The ZBL formula divides by x and computes a covalent-radius cutoff.
+  - Sample short, captured-like, and near-cutoff distances without crossing zero.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: element_assignment
+  family: element_assignment
+  applies_to:
+  - args[1]
+  - args[3]
+  parameters:
+    legal_values:
+    - alternating
+    - seeded_balanced
+  constraints:
+  - forward uses argmax(node_attrs) to index atomic_numbers.
+  - Ensure both species appear when node_count permits.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: graph_topology
+  family: graph_topology
+  applies_to:
+  - args[2]
+  parameters:
+    legal_values:
+    - bidirectional_chain
+    - offset_cycle
+    - complete_directed
+  constraints:
+  - edge_index supplies sender and receiver arrays.
+  - Three topology/density regimes are role-locked to edge_count.
+  evidence:
+  - task_source
+  - sampling_policy
+input_fields:
+- path: args[0]
+  kind: tensor
+  dtypes:
+  - float64
+  shape:
+  - edge_count
+  - 1
+  semantics: Positive directed-edge distances in Angstrom.
+  controls:
+  - distance_regime
+  - distance_width
+  - edge_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[1]
+  kind: tensor
+  dtypes:
+  - float64
+  shape:
+  - node_count
+  - 2
+  semantics: One-hot H/C node species.
+  controls:
+  - element_assignment
+  - element_count
+  - node_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[2]
+  kind: tensor
+  dtypes:
+  - int64
+  shape:
+  - 2
+  - edge_count
+  semantics: Directed sender/receiver node indices.
+  controls:
+  - edge_count
+  - graph_topology
+  - node_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[3]
+  kind: tensor
+  dtypes:
+  - int64
+  shape:
+  - 2
+  semantics: Element-column to atomic-number lookup [1,6].
+  controls:
+  - element_assignment
+  - element_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+structural_invariants:
+- id: zbl_positive_distance
+  description: 'Every edge distance is finite and strictly positive. Evidence: The source divides by x and evaluates exponentials
+    of x/a.'
+  validator: range:args[0]:(0,inf)
+  evidence:
+  - task_source
+- id: zbl_one_hot_species
+  description: 'Each node_attrs row has exactly one unit entry; atomic_numbers is exactly [1,6]. Evidence: argmax/indexing
+    in ZBLBasis.forward and captured get_inputs.'
+  validator: one_hot_lookup:args[1]:args[3]
+  evidence:
+  - task_source
+- id: zbl_valid_edges
+  description: 'Every edge endpoint is a valid node index and self edges are excluded by the benchmark topology contract.
+    Evidence: Both endpoint arrays index node_atomic_numbers and receivers drive scatter_sum.'
+  validator: edge_index_range_no_self
+  evidence:
+  - derived_contract
+evaluation_state:
+  initialization_method: source_implementation
+  vary_initialization_seed: true
+  checkpoint_required: false
+  model_mode: eval
+  forward_randomness: forbidden
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  parameter_overrides: []
+output:
+  structure: tensor
+  leaves:
+  - path: $
+    kind: tensor
+    dtype: float64
+    atol: 1.0e-10
+    rtol: 3.0e-06
+    shape:
+    - node_count
+    semantics: Per-node accumulated ZBL repulsive energy.
+    allow_nonfinite: false
+performance_profile: standard
+unresolved_items: []

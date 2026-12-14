@@ -1,0 +1,254 @@
+{
+  "enformer_wheel_sha256": "6d939dc58ca301b546c2036f053e8f047edd4a75fb4053ea9645c92cc445aea1",
+  "excluded_families": [
+    "052",
+    "053"
+  ],
+  "family_count": 10,
+  "runtime_dependencies": {
+    "causal-conv1d": "1.2.0.post2",
+    "dgl": "2.3.0+cu121",
+    "mamba-ssm": "1.2.0.post1",
+    "torch": "2.3.1",
+    "torch-geometric": "2.5.3"
+  },
+  "schema_version": 1,
+  "scope": "Computation exposure and self-contained adaptation",
+  "sources": [
+    {
+      "bytes": 14291,
+      "path": "mamba/mamba_simple.py",
+      "sha256": "dc035a4dcfbc9f9809e2bb60764f7bfe38259b6397968399fc33cad159300a43",
+      "url": "https://raw.githubusercontent.com/state-spaces/mamba/34076d664838588a3c97727b263478ab9f621a07/mamba_ssm/modules/mamba_simple.py"
+    },
+    {
+      "bytes": 16835,
+      "path": "mamba/selective_scan_interface.py",
+      "sha256": "fe606b4c7e81b47bb091cf59dc474aece1112a6ca01eb6f22309090e56030bc4",
+      "url": "https://raw.githubusercontent.com/state-spaces/mamba/34076d664838588a3c97727b263478ab9f621a07/mamba_ssm/ops/selective_scan_interface.py"
+    },
+    {
+      "bytes": 42633,
+      "path": "hyenadna/standalone_hyenadna.py",
+      "sha256": "9121af5eb03ae68ed104d381046418453a8483d4cdbfe94a5ddb016d669a4c53",
+      "url": "https://raw.githubusercontent.com/HazyResearch/hyena-dna/d553021b483b82980aa4b868b37ec2d4332e198a/standalone_hyenadna.py"
+    },
+    {
+      "bytes": 6719,
+      "path": "marsgt/conv.py",
+      "sha256": "37e8c3789f94dcbd323b9185cef958a14f0110fde5d6b9a21d38bafbed5b191f",
+      "url": "https://raw.githubusercontent.com/OSU-BMBL/marsgt/e3ce66839d570fb2cc41b44c35b037c1e4042d08/MarsGT/conv.py"
+    },
+    {
+      "bytes": 20942,
+      "path": "molebert/model.py",
+      "sha256": "d8150f751532dcb4e6bd25cc5571f23d0eb16141016ce49629c2c5036a22f140",
+      "url": "https://raw.githubusercontent.com/junxia97/Mole-BERT/2feff8a33e3634b66b7408e2e2780fc9d960909f/model.py"
+    },
+    {
+      "bytes": 13491,
+      "path": "kpgt/light.py",
+      "sha256": "daab5314ab73c1b762e7289f28c3e91d4659d8a1a13c439f45740fe62f5e875e",
+      "url": "https://raw.githubusercontent.com/lihan97/KPGT/47dc1646c70b2138a157de481d24a1ac35d174cd/src/model/light.py"
+    },
+    {
+      "bytes": 10415,
+      "path": "pyg/gcn_conv.py",
+      "sha256": "036b464769ad1d98501c9fc18ff3132b507890b2c5cb41b3e6f9e1f22d4f57f6",
+      "url": "https://raw.githubusercontent.com/pyg-team/pytorch_geometric/2.5.3/torch_geometric/nn/conv/gcn_conv.py"
+    },
+    {
+      "bytes": 10407,
+      "path": "pyg/transformer_conv.py",
+      "sha256": "9041cffaacb6168d6c298d40a286e49d30730694fcc2723449e86c1604304f4b",
+      "url": "https://raw.githubusercontent.com/pyg-team/pytorch_geometric/2.5.3/torch_geometric/nn/conv/transformer_conv.py"
+    },
+    {
+      "bytes": 40690,
+      "path": "dnabert2/bert_layers.py",
+      "sha256": "317ad7e9667980ac724c07f0174ba265c8446ca5230f6b473068ff1b911edcf9",
+      "url": "https://huggingface.co/zhihan1996/DNABERT-2-117M/resolve/7bce263b15377fc15361f52cfab88f8b586abda0/bert_layers.py"
+    },
+    {
+      "bytes": 6099,
+      "path": "dnabert2/bert_padding.py",
+      "sha256": "44d1c68afb1f585fdc66c150d4c60f1ed44a89c006abc57d50531d71940d7421",
+      "url": "https://huggingface.co/zhihan1996/DNABERT-2-117M/resolve/7bce263b15377fc15361f52cfab88f8b586abda0/bert_padding.py"
+    },
+    {
+      "bytes": 42737,
+      "path": "dnabert2/flash_attn_triton.py",
+      "sha256": "568d1ac3beca0b5e1df528a1f136aa19b6489a616fcf3784f33336a50bb1de81",
+      "url": "https://huggingface.co/zhihan1996/DNABERT-2-117M/resolve/7bce263b15377fc15361f52cfab88f8b586abda0/flash_attn_triton.py"
+    },
+    {
+      "bytes": 1011,
+      "path": "dnabert2/configuration_bert.py",
+      "sha256": "95fc868641b87bbcd7a32d2cd7b9f4769c27592e129daf167d14b5b8c74ec4c5",
+      "url": "https://huggingface.co/zhihan1996/DNABERT-2-117M/resolve/7bce263b15377fc15361f52cfab88f8b586abda0/configuration_bert.py"
+    },
+    {
+      "bytes": 904,
+      "path": "dnabert2/config.json",
+      "sha256": "ba9bdafaff0cc3e30556927474d4a179519a9864012bed2628e9f1bc23c84bfd",
+      "url": "https://huggingface.co/zhihan1996/DNABERT-2-117M/resolve/7bce263b15377fc15361f52cfab88f8b586abda0/config.json"
+    },
+    {
+      "bytes": 15729,
+      "path": "enformer/modeling_enformer.py",
+      "sha256": "a64eb976f809167adef51cfe90e032e9d0d99be9695a34732de9504034b3ab3c",
+      "url": "https://files.pythonhosted.org/packages/df/b3/a1591eeeb2d09845ad28e313d6fd04c73437333b5b71a9b49e96465eea97/enformer_pytorch-0.8.12-py3-none-any.whl#enformer_pytorch/modeling_enformer.py"
+    },
+    {
+      "bytes": 1238,
+      "path": "enformer/config_enformer.py",
+      "sha256": "715f799e2a55f0b7f991b434197a17718694a4e85e2bc7c47c5486114db2193a",
+      "url": "https://files.pythonhosted.org/packages/df/b3/a1591eeeb2d09845ad28e313d6fd04c73437333b5b71a9b49e96465eea97/enformer_pytorch-0.8.12-py3-none-any.whl#enformer_pytorch/config_enformer.py"
+    },
+    {
+      "bytes": 1066,
+      "path": "enformer/LICENSE",
+      "sha256": "fe74654058fe2ba069808dbf36defd6e207baf8859f36366a6a3ceae5aa6ecc5",
+      "url": "https://files.pythonhosted.org/packages/df/b3/a1591eeeb2d09845ad28e313d6fd04c73437333b5b71a9b49e96465eea97/enformer_pytorch-0.8.12-py3-none-any.whl#enformer_pytorch-0.8.12.dist-info/licenses/LICENSE"
+    }
+  ],
+  "task_count": 17,
+  "tasks": [
+    {
+      "canonical_source": "tasks/level2/002_MambaMixer__caduceus_lm_d128_n2/reference.py",
+      "canonical_source_sha256": "10e90b43cdcb7028bb5ed56ff490c6facb785f4a654ad534211eeade445ec61d",
+      "community_source": "002_MambaMixer__caduceus_lm_d128_n2.py",
+      "module": "MambaMixer",
+      "source_model": "Caduceus",
+      "task_id": "002_MambaMixer__caduceus_lm_d128_n2"
+    },
+    {
+      "canonical_source": "tasks/level2/003_BertSelfAttention__dnabert2_117m/reference.py",
+      "canonical_source_sha256": "82e6737d1da335addd147314209c7a73bc72d1beadc171d342e2120092562c0b",
+      "community_source": "003_BertSelfAttention__dnabert2_117m.py",
+      "module": "BertSelfAttention",
+      "source_model": "DNABERT-2",
+      "task_id": "003_BertSelfAttention__dnabert2_117m"
+    },
+    {
+      "canonical_source": "tasks/level2/007_HyenaOperator__hyenadna_tiny_1k_d256/reference.py",
+      "canonical_source_sha256": "9d93c278597b02f9eac1cb68726567662777b2d3c8ecb042d1e4162a09e7abea",
+      "community_source": "007_HyenaOperator__hyenadna_tiny_1k_d256.py",
+      "module": "HyenaOperator",
+      "source_model": "HyenaDNA",
+      "task_id": "007_HyenaOperator__hyenadna_tiny_1k_d256"
+    },
+    {
+      "canonical_source": "tasks/level2/014_MultiheadAttention__enformer_official/reference.py",
+      "canonical_source_sha256": "cf8db59643f540fa1ecddd96b09089135e6dd53d45d574ef690dabdb56ea75c2",
+      "community_source": "014_MultiheadAttention__enformer_official.py",
+      "module": "MultiheadAttention",
+      "source_model": "Enformer",
+      "task_id": "014_MultiheadAttention__enformer_official"
+    },
+    {
+      "canonical_source": "tasks/level2/016_TripletTransformer__kpgt_base/reference.py",
+      "canonical_source_sha256": "215444e078e8d412230aee6f3944706d2d92456fd7e225040788561559142235",
+      "community_source": "016_TripletTransformer__kpgt_base.py",
+      "module": "TripletTransformer",
+      "source_model": "KPGT",
+      "task_id": "016_TripletTransformer__kpgt_base"
+    },
+    {
+      "canonical_source": "tasks/level2/017_HGTConv__marsgt_hgt/reference.py",
+      "canonical_source_sha256": "ca02c86330111082328aea6a7a8a0cc0cbea8b83173f8d25e72af1fe27deb983",
+      "community_source": "017_HGTConv__marsgt_hgt.py",
+      "module": "HGTConv",
+      "source_model": "MarsGT",
+      "task_id": "017_HGTConv__marsgt_hgt"
+    },
+    {
+      "canonical_source": "tasks/level2/018_GINConv__molebert_gin_graphpred/reference.py",
+      "canonical_source_sha256": "72253715053f7bc940f22269b3b572d2a755f85a14ca62be38e6267c64914b41",
+      "community_source": "018_GINConv__molebert_gin_graphpred.py",
+      "module": "GINConv",
+      "source_model": "Mole-BERT",
+      "task_id": "018_GINConv__molebert_gin_graphpred"
+    },
+    {
+      "canonical_source": "tasks/level2/020_GCNConv__scprotein_stage2_gcn/reference.py",
+      "canonical_source_sha256": "cbc979a356447f12db64afd83506e2bc0b56b84f6872ed25de80733179dc7dd0",
+      "community_source": "020_GCNConv__scprotein_stage2_gcn.py",
+      "module": "GCNConv",
+      "source_model": "scPROTEIN",
+      "task_id": "020_GCNConv__scprotein_stage2_gcn"
+    },
+    {
+      "canonical_source": "tasks/level2/021_TransformerConv__sigra_transimg/01_in512_out64/reference.py",
+      "canonical_source_sha256": "278dbf7678d814bc8fea813d9b4b4294e89601134b451352cd32b37c32db4e97",
+      "community_source": "021_TransformerConv__sigra_transimg/01_in512_out64.py",
+      "module": "TransformerConv",
+      "source_model": "SiGra",
+      "task_id": "021_TransformerConv__sigra_transimg/01_in512_out64"
+    },
+    {
+      "canonical_source": "tasks/level2/021_TransformerConv__sigra_transimg/02_in30_out512/reference.py",
+      "canonical_source_sha256": "dabeafd11fbe3b8cef86564f644128551f6b4d17255863905f2b9fcc9c6b5fcf",
+      "community_source": "021_TransformerConv__sigra_transimg/02_in30_out512.py",
+      "module": "TransformerConv",
+      "source_model": "SiGra",
+      "task_id": "021_TransformerConv__sigra_transimg/02_in30_out512"
+    },
+    {
+      "canonical_source": "tasks/level2/021_TransformerConv__sigra_transimg/03_in64_out512/reference.py",
+      "canonical_source_sha256": "2310b921fd78ba2abb14f73a84a41dff579afce9df5718b215da061ca841c068",
+      "community_source": "021_TransformerConv__sigra_transimg/03_in64_out512.py",
+      "module": "TransformerConv",
+      "source_model": "SiGra",
+      "task_id": "021_TransformerConv__sigra_transimg/03_in64_out512"
+    },
+    {
+      "canonical_source": "tasks/level2/021_TransformerConv__sigra_transimg/04_in512_out30/reference.py",
+      "canonical_source_sha256": "6fa086a75e9485d3fbccd1faac3bdd63388e207bf19ffbf8e8168faceaea5ead",
+      "community_source": "021_TransformerConv__sigra_transimg/04_in512_out30.py",
+      "module": "TransformerConv",
+      "source_model": "SiGra",
+      "task_id": "021_TransformerConv__sigra_transimg/04_in512_out30"
+    },
+    {
+      "canonical_source": "tasks/level2/021_TransformerConv__sigra_transimg/05_in32_out512/reference.py",
+      "canonical_source_sha256": "b4e0b9105fb292854e870ecdf3b86854212d9e753c9f008427a6d94fc24fa3b9",
+      "community_source": "021_TransformerConv__sigra_transimg/05_in32_out512.py",
+      "module": "TransformerConv",
+      "source_model": "SiGra",
+      "task_id": "021_TransformerConv__sigra_transimg/05_in32_out512"
+    },
+    {
+      "canonical_source": "tasks/level2/021_TransformerConv__sigra_transimg/06_in60_out30/reference.py",
+      "canonical_source_sha256": "cfd3fe406734c538a4648c2b4c2fe0eb8b92bdcedcff1e0d9193e09d15cbafeb",
+      "community_source": "021_TransformerConv__sigra_transimg/06_in60_out30.py",
+      "module": "TransformerConv",
+      "source_model": "SiGra",
+      "task_id": "021_TransformerConv__sigra_transimg/06_in60_out30"
+    },
+    {
+      "canonical_source": "tasks/level2/021_TransformerConv__sigra_transimg/07_in30_out30/reference.py",
+      "canonical_source_sha256": "362bc81825915db68fad9b7056eee449f42984d549226a0b6c2a90384b601358",
+      "community_source": "021_TransformerConv__sigra_transimg/07_in30_out30.py",
+      "module": "TransformerConv",
+      "source_model": "SiGra",
+      "task_id": "021_TransformerConv__sigra_transimg/07_in30_out30"
+    },
+    {
+      "canonical_source": "tasks/level2/023_SoftmaxPooling1D__enformer_official/01_length196608/reference.py",
+      "canonical_source_sha256": "1c8de12383d808c67987a222d29899f985df7e1d8dc234faf5a09dead10c433f",
+      "community_source": "023_SoftmaxPooling1D__enformer_official/01_length196608.py",
+      "module": "SoftmaxPooling1D",
+      "source_model": "Enformer",
+      "task_id": "023_SoftmaxPooling1D__enformer_official/01_length196608"
+    },
+    {
+      "canonical_source": "tasks/level2/023_SoftmaxPooling1D__enformer_official/02_length98304/reference.py",
+      "canonical_source_sha256": "0cb779536964903a7cf68b43f415ecec808c39056045970bbfc14f2a2600f1e7",
+      "community_source": "023_SoftmaxPooling1D__enformer_official/02_length98304.py",
+      "module": "SoftmaxPooling1D",
+      "source_model": "Enformer",
+      "task_id": "023_SoftmaxPooling1D__enformer_official/02_length98304"
+    }
+  ]
+}

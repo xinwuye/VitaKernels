@@ -1,0 +1,3069 @@
+schema_version: 2
+protocol_id: vitakernels-level1-rule-data-v6
+evaluation_set: development
+pack_id: vitakernels-level1-development-release-1
+tasks:
+- task_id: 001_AddMM
+  contract_digest: a34658660a3dbeca0bb03d8dee0d259587af2957bddf132f78ca1b83f8cfc97e
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3967292131395033591
+    init_seed: 4059299550194438852
+    parameters:
+      branch: vector_bias
+      dtype: float32
+      extent: 24
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2418313931559342357
+    init_seed: 4059299550194438852
+    parameters:
+      branch: vector_bias
+      dtype: bfloat16
+      extent: 96
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5633503400204902431
+    init_seed: 4059299550194438852
+    parameters:
+      branch: vector_bias
+      dtype: float32
+      extent: 256
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5435884986721346967
+    init_seed: 4059299550194438852
+    parameters:
+      branch: vector_bias
+      dtype: bfloat16
+      extent: 24
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 4324354600737220823
+    init_seed: 4059299550194438852
+    parameters:
+      branch: vector_bias
+      dtype: float32
+      extent: 96
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+- task_id: 002_BAddBMM
+  contract_digest: c93b1e6c1b8f3311d35c1bafd59bfd0483db885fcb4706b26bb0075dcb33b67a
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3312439770735726319
+    init_seed: 2123719353920167897
+    parameters:
+      branch: broadcast_addend
+      dtype: float32
+      extent: 24
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5814831615655498637
+    init_seed: 2123719353920167897
+    parameters:
+      branch: broadcast_addend
+      dtype: float32
+      extent: 96
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 534408053891923759
+    init_seed: 2123719353920167897
+    parameters:
+      branch: broadcast_addend
+      dtype: float32
+      extent: 256
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 7840689476251525429
+    init_seed: 2123719353920167897
+    parameters:
+      branch: broadcast_addend
+      dtype: float32
+      extent: 24
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 7383700058480657369
+    init_seed: 2123719353920167897
+    parameters:
+      branch: broadcast_addend
+      dtype: float32
+      extent: 96
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+- task_id: 003_MM
+  contract_digest: 6833ae7e8f80fa4ce9d0188410ffd8423da82c9b8b1d8355f931a5d80fc4d45b
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2034905608950491142
+    init_seed: 4664665767499103926
+    parameters:
+      branch: matrix_product
+      dtype: float32
+      extent: 24
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5103999972470694235
+    init_seed: 4664665767499103926
+    parameters:
+      branch: matrix_product
+      dtype: bfloat16
+      extent: 96
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6416857266794098302
+    init_seed: 4664665767499103926
+    parameters:
+      branch: matrix_product
+      dtype: float64
+      extent: 256
+    coverage:
+    - branch:choice_0
+    - dtype:choice_2
+    - extent:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1873338853974472855
+    init_seed: 4664665767499103926
+    parameters:
+      branch: matrix_product
+      dtype: float32
+      extent: 24
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1790072270552751051
+    init_seed: 4664665767499103926
+    parameters:
+      branch: matrix_product
+      dtype: bfloat16
+      extent: 96
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_1
+    role: null
+- task_id: 004_BMM
+  contract_digest: be0c3ee2659a5952f2e9629ba35186091f422129b1a8dbedec6b42a3b1528b7b
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 4373354125542768217
+    init_seed: 6743913277768175629
+    parameters:
+      branch: batched_product
+      dtype: float32
+      extent: 24
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 478292278301856064
+    init_seed: 6743913277768175629
+    parameters:
+      branch: batched_product
+      dtype: float64
+      extent: 96
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2866657572202500209
+    init_seed: 6743913277768175629
+    parameters:
+      branch: batched_product
+      dtype: float32
+      extent: 256
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1719941942152441511
+    init_seed: 6743913277768175629
+    parameters:
+      branch: batched_product
+      dtype: float64
+      extent: 24
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2697593318681842891
+    init_seed: 6743913277768175629
+    parameters:
+      branch: batched_product
+      dtype: float32
+      extent: 96
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+- task_id: 005_SumReduction
+  contract_digest: 0a6d364bae8cd767f9e93bef87c06d47d927e11b7827ef74028d90219a3bfa2d
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1602033110484859288
+    init_seed: 2507255237093234625
+    parameters:
+      branch: global
+      dtype: float32
+      extent: 16
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2649046209623210729
+    init_seed: 2507255237093234625
+    parameters:
+      branch: last_drop
+      dtype: float64
+      extent: 64
+      rank: 3
+    coverage:
+    - branch:choice_1
+    - dtype:choice_1
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1867468901482499119
+    init_seed: 2507255237093234625
+    parameters:
+      branch: last_keep
+      dtype: int64
+      extent: 256
+      rank: 3
+    coverage:
+    - branch:choice_2
+    - dtype:choice_2
+    - extent:choice_2
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8788191957429402264
+    init_seed: 2507255237093234625
+    parameters:
+      branch: first_drop
+      dtype: bool
+      extent: 16
+      rank: 3
+    coverage:
+    - branch:choice_3
+    - dtype:choice_3
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3174102736113924848
+    init_seed: 2507255237093234625
+    parameters:
+      branch: middle_drop
+      dtype: float32
+      extent: 64
+      rank: 3
+    coverage:
+    - branch:choice_4
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+- task_id: 006_GELU__none
+  contract_digest: ef4b08cec36eb4f189f14221c2d839948b5fe8229b26fe6b2cf6521be8d99b93
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2223876828525352793
+    init_seed: 7626689464904187009
+    parameters:
+      branch: exact
+      dtype: float32
+      extent: 64
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3287474400393661766
+    init_seed: 7626689464904187009
+    parameters:
+      branch: exact
+      dtype: bfloat16
+      extent: 256
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_1
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 7740420838650538689
+    init_seed: 7626689464904187009
+    parameters:
+      branch: exact
+      dtype: float32
+      extent: 1024
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    - rank:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1573358618501535458
+    init_seed: 7626689464904187009
+    parameters:
+      branch: exact
+      dtype: bfloat16
+      extent: 64
+      rank: 4
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_0
+    - rank:choice_3
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 4992371108339678355
+    init_seed: 7626689464904187009
+    parameters:
+      branch: exact
+      dtype: float32
+      extent: 256
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+- task_id: 006_GELU__tanh
+  contract_digest: ac5fb0d76982a18883de499f66f208aaf120278c69ae0e29bd9dd390ba2dd2ab
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1201281649886450118
+    init_seed: 3622714801291240539
+    parameters:
+      branch: approximate_tanh
+      dtype: float32
+      extent: 64
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 4458832069098514039
+    init_seed: 3622714801291240539
+    parameters:
+      branch: approximate_tanh
+      dtype: bfloat16
+      extent: 256
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_1
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6705335429441066396
+    init_seed: 3622714801291240539
+    parameters:
+      branch: approximate_tanh
+      dtype: float32
+      extent: 1024
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    - rank:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2762670278360193312
+    init_seed: 3622714801291240539
+    parameters:
+      branch: approximate_tanh
+      dtype: bfloat16
+      extent: 64
+      rank: 4
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_0
+    - rank:choice_3
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3869033551496654949
+    init_seed: 3622714801291240539
+    parameters:
+      branch: approximate_tanh
+      dtype: float32
+      extent: 256
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+- task_id: 007_Exp
+  contract_digest: 1b4a410221d099c58b5f74e2d8a89e7f5ce0f14893ac0422a8978da52e89d564
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1087323436853374189
+    init_seed: 1782071805467947973
+    parameters:
+      branch: exponential
+      dtype: float32
+      extent: 64
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 7537459615902144898
+    init_seed: 1782071805467947973
+    parameters:
+      branch: exponential
+      dtype: float64
+      extent: 256
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_1
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8566782771286531883
+    init_seed: 1782071805467947973
+    parameters:
+      branch: exponential
+      dtype: complex64
+      extent: 1024
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_2
+    - extent:choice_2
+    - rank:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 414237082618717314
+    init_seed: 1782071805467947973
+    parameters:
+      branch: exponential
+      dtype: float32
+      extent: 64
+      rank: 4
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_3
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8004124570806477121
+    init_seed: 1782071805467947973
+    parameters:
+      branch: exponential
+      dtype: float64
+      extent: 256
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+- task_id: 008_MeanReduction
+  contract_digest: a7e090166473391e692c3ad7186029fd53ded1eb19d72e9a4aa29b01304dbac4
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3174339549442362413
+    init_seed: 5485619264280162595
+    parameters:
+      branch: last_keep
+      dtype: float32
+      extent: 16
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8597780417071997796
+    init_seed: 5485619264280162595
+    parameters:
+      branch: first_drop
+      dtype: float32
+      extent: 64
+      rank: 3
+    coverage:
+    - branch:choice_1
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5607233536090994583
+    init_seed: 5485619264280162595
+    parameters:
+      branch: middle_drop
+      dtype: float32
+      extent: 256
+      rank: 3
+    coverage:
+    - branch:choice_2
+    - dtype:choice_0
+    - extent:choice_2
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 4934534135180675330
+    init_seed: 5485619264280162595
+    parameters:
+      branch: global
+      dtype: float32
+      extent: 16
+      rank: 3
+    coverage:
+    - branch:choice_3
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1152646222238529314
+    init_seed: 5485619264280162595
+    parameters:
+      branch: last_keep
+      dtype: float32
+      extent: 64
+      rank: 4
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_1
+    role: null
+- task_id: 009_BatchNorm
+  contract_digest: 4582c830f5b848950603833b1ab25b13288dfa8342860dc350a698a7fbfd2cf9
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2642920038786786515
+    init_seed: 523160937604974609
+    parameters:
+      branch: affine_eps_1e_minus_3
+      dtype: float32
+      extent: 16
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 7549613763315047851
+    init_seed: 523160937604974609
+    parameters:
+      branch: affine_eps_1e_minus_5
+      dtype: float32
+      extent: 64
+      rank: 2
+    coverage:
+    - branch:choice_1
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 7733441324401503686
+    init_seed: 523160937604974609
+    parameters:
+      branch: no_affine_eps_6p1e_minus_5
+      dtype: float32
+      extent: 256
+      rank: 2
+    coverage:
+    - branch:choice_2
+    - dtype:choice_0
+    - extent:choice_2
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2478128999451578392
+    init_seed: 523160937604974609
+    parameters:
+      branch: affine_eps_1e_minus_4_momentum_0p01
+      dtype: float32
+      extent: 16
+      rank: 2
+    coverage:
+    - branch:choice_3
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6465285532768775125
+    init_seed: 523160937604974609
+    parameters:
+      branch: affine_eps_1e_minus_3
+      dtype: float32
+      extent: 64
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_1
+    role: null
+- task_id: 010_SiLU
+  contract_digest: 1d30d592ccf8e400e40d5bebbcf4619ccf92f70ac581bbf5923d74f0ccfe8301
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 687237527889395142
+    init_seed: 8253687206935616833
+    parameters:
+      branch: activation
+      dtype: float32
+      extent: 64
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8083920277878864659
+    init_seed: 8253687206935616833
+    parameters:
+      branch: activation
+      dtype: float64
+      extent: 256
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_1
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8479426438363369704
+    init_seed: 8253687206935616833
+    parameters:
+      branch: activation
+      dtype: float32
+      extent: 1024
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    - rank:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3097230064327353418
+    init_seed: 8253687206935616833
+    parameters:
+      branch: activation
+      dtype: float64
+      extent: 64
+      rank: 4
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_0
+    - rank:choice_3
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8769308961308859590
+    init_seed: 8253687206935616833
+    parameters:
+      branch: activation
+      dtype: float32
+      extent: 256
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+- task_id: 011_FullyConnectedTensorProduct__diffdock
+  contract_digest: 69414ee064b1de789e52973d056c7898a8edb865813b551240b4384c20f44659
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1655382453856122729
+    init_seed: 3120843514036538712
+    parameters:
+      branch: external_edge_weights
+      dtype: float32
+      extent: 8
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3538768599066929020
+    init_seed: 3120843514036538712
+    parameters:
+      branch: external_edge_weights
+      dtype: float32
+      extent: 32
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 7424727323368577612
+    init_seed: 3120843514036538712
+    parameters:
+      branch: external_edge_weights
+      dtype: float32
+      extent: 96
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2440249801426960831
+    init_seed: 3120843514036538712
+    parameters:
+      branch: external_edge_weights
+      dtype: float32
+      extent: 8
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5332133099612236270
+    init_seed: 3120843514036538712
+    parameters:
+      branch: external_edge_weights
+      dtype: float32
+      extent: 32
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+- task_id: 011_FullyConnectedTensorProduct__mace
+  contract_digest: cc2b46bd4d3a967ce683fba6da6005cecd47aabbddbfe362d93a92a8d2c7c1f1
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1374210745299827858
+    init_seed: 990317149523710618
+    parameters:
+      branch: internal_shared_weights
+      dtype: float64
+      extent: 8
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6100075316184509081
+    init_seed: 990317149523710618
+    parameters:
+      branch: internal_shared_weights
+      dtype: float64
+      extent: 32
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2474917901272107508
+    init_seed: 990317149523710618
+    parameters:
+      branch: internal_shared_weights
+      dtype: float64
+      extent: 96
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8803916539926838162
+    init_seed: 990317149523710618
+    parameters:
+      branch: internal_shared_weights
+      dtype: float64
+      extent: 8
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1038650299512102933
+    init_seed: 990317149523710618
+    parameters:
+      branch: internal_shared_weights
+      dtype: float64
+      extent: 32
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+- task_id: 012_Pow
+  contract_digest: 47a4b6352f968da5960af8d59241cf248f192980f276186065e24e572186320b
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 4835187951271292292
+    init_seed: 8820110545346318490
+    parameters:
+      branch: scalar_square
+      dtype: float32
+      extent: 64
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6849704318513005155
+    init_seed: 8820110545346318490
+    parameters:
+      branch: scalar_inverse_sqrt
+      dtype: float64
+      extent: 256
+    coverage:
+    - branch:choice_1
+    - dtype:choice_1
+    - extent:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1930218286641069417
+    init_seed: 8820110545346318490
+    parameters:
+      branch: scalar_cube
+      dtype: float32
+      extent: 1024
+    coverage:
+    - branch:choice_2
+    - dtype:choice_0
+    - extent:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 4622379220218851565
+    init_seed: 8820110545346318490
+    parameters:
+      branch: tensor_exponent_6
+      dtype: float64
+      extent: 64
+    coverage:
+    - branch:choice_3
+    - dtype:choice_1
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6524479240941897071
+    init_seed: 8820110545346318490
+    parameters:
+      branch: tensor_exponent_7
+      dtype: float32
+      extent: 256
+    coverage:
+    - branch:choice_4
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+- task_id: 013_MaxReduction__value
+  contract_digest: de02339e0b4cb2f2e9b011015e46e0f663f59c0acc4039c58c9bad5e9c0affc8
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8863528108264538451
+    init_seed: 2273363103119758510
+    parameters:
+      branch: global_value
+      dtype: int64
+      extent: 16
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6145771989681443563
+    init_seed: 2273363103119758510
+    parameters:
+      branch: global_value
+      dtype: float32
+      extent: 64
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_1
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 7914099298687778925
+    init_seed: 2273363103119758510
+    parameters:
+      branch: global_value
+      dtype: int64
+      extent: 256
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    - rank:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5615449435870303849
+    init_seed: 2273363103119758510
+    parameters:
+      branch: global_value
+      dtype: float32
+      extent: 16
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3983094726370790077
+    init_seed: 2273363103119758510
+    parameters:
+      branch: global_value
+      dtype: int64
+      extent: 64
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_1
+    role: null
+- task_id: 013_MaxReduction__value_index
+  contract_digest: 6149d790b3448d473d41beb6f56f5f2af6531c3f67727815894b8f8391931743
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 9100622129072035542
+    init_seed: 3174352550718582345
+    parameters:
+      branch: axis_drop
+      dtype: float32
+      extent: 16
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3895290159564291583
+    init_seed: 3174352550718582345
+    parameters:
+      branch: axis_keep
+      dtype: float32
+      extent: 64
+      rank: 2
+    coverage:
+    - branch:choice_1
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6563155514998179659
+    init_seed: 3174352550718582345
+    parameters:
+      branch: axis_drop
+      dtype: float32
+      extent: 256
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 7644560662682065942
+    init_seed: 3174352550718582345
+    parameters:
+      branch: axis_keep
+      dtype: float32
+      extent: 16
+      rank: 3
+    coverage:
+    - branch:choice_1
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1140165333462390581
+    init_seed: 3174352550718582345
+    parameters:
+      branch: axis_drop
+      dtype: float32
+      extent: 64
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+- task_id: 014_LinalgVectorNorm
+  contract_digest: e4dc66eccae462c3358d99a0182b78746625518378d5c812ea525ab50c614771
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5673014295538810317
+    init_seed: 487055378695713559
+    parameters:
+      branch: last_keep
+      dtype: float32
+      extent: 16
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5904151896909332968
+    init_seed: 487055378695713559
+    parameters:
+      branch: last_drop
+      dtype: float64
+      extent: 64
+      rank: 2
+    coverage:
+    - branch:choice_1
+    - dtype:choice_1
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 4799061575244619887
+    init_seed: 487055378695713559
+    parameters:
+      branch: last_keep
+      dtype: bfloat16
+      extent: 256
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_2
+    - extent:choice_2
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5729315964405685177
+    init_seed: 487055378695713559
+    parameters:
+      branch: last_drop
+      dtype: float32
+      extent: 16
+      rank: 3
+    coverage:
+    - branch:choice_1
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1213826312933131781
+    init_seed: 487055378695713559
+    parameters:
+      branch: last_keep
+      dtype: float64
+      extent: 64
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+- task_id: 015_Norm
+  contract_digest: 062f09d42c354029c1e8cb37b61013a64e616f368e54731a0274b7c6e6b171f1
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5524473944437889903
+    init_seed: 3849602765380256699
+    parameters:
+      branch: global_l2
+      dtype: float32
+      extent: 16
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6059490632393936057
+    init_seed: 3849602765380256699
+    parameters:
+      branch: global_l2
+      dtype: float32
+      extent: 64
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5155834347624943289
+    init_seed: 3849602765380256699
+    parameters:
+      branch: global_l2
+      dtype: float32
+      extent: 256
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1237369098691884934
+    init_seed: 3849602765380256699
+    parameters:
+      branch: global_l2
+      dtype: float32
+      extent: 16
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6807342933564015505
+    init_seed: 3849602765380256699
+    parameters:
+      branch: global_l2
+      dtype: float32
+      extent: 64
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+- task_id: 016_ScatterSum
+  contract_digest: 6e949b46dcdaad599f19bb75a6efc73c0b1d0e0dc3bc1fc60d43cb685f86054b
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1618791995400930325
+    init_seed: 3611165436038770921
+    parameters:
+      branch: grouped_sum
+      dtype: float32
+      extent: 4
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6262899974738813914
+    init_seed: 3611165436038770921
+    parameters:
+      branch: grouped_sum
+      dtype: float32
+      extent: 9
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1876294876899762639
+    init_seed: 3611165436038770921
+    parameters:
+      branch: grouped_sum
+      dtype: float32
+      extent: 18
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5661981801866202819
+    init_seed: 3611165436038770921
+    parameters:
+      branch: grouped_sum
+      dtype: float32
+      extent: 4
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3283522734574732865
+    init_seed: 3611165436038770921
+    parameters:
+      branch: grouped_sum
+      dtype: float32
+      extent: 9
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+- task_id: 017_ScatterSoftmax
+  contract_digest: 482cbd1a3287d8ebe60cb4cd3402e1ef9129dc225545a3efb15ac524342c2de3
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8075063865171685105
+    init_seed: 2595336263489366099
+    parameters:
+      branch: grouped_softmax
+      dtype: float32
+      extent: 4
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2468572173974525328
+    init_seed: 2595336263489366099
+    parameters:
+      branch: grouped_softmax
+      dtype: float32
+      extent: 9
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1497929070158096127
+    init_seed: 2595336263489366099
+    parameters:
+      branch: grouped_softmax
+      dtype: float32
+      extent: 18
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1416267223577160646
+    init_seed: 2595336263489366099
+    parameters:
+      branch: grouped_softmax
+      dtype: float32
+      extent: 4
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 271674580170593834
+    init_seed: 2595336263489366099
+    parameters:
+      branch: grouped_softmax
+      dtype: float32
+      extent: 9
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+- task_id: 018_LayerNorm
+  contract_digest: 7a60da0e4af73e7f8a53cdabffdc19a59c879208f8ec270aaa02ab2d821e535e
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 691103428884414648
+    init_seed: 3088049450818244755
+    parameters:
+      branch: affine_eps_1e_minus_5
+      dtype: float32
+      extent: 16
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2815154851753241425
+    init_seed: 3088049450818244755
+    parameters:
+      branch: affine_eps_1e_minus_3
+      dtype: float32
+      extent: 64
+      rank: 2
+    coverage:
+    - branch:choice_1
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5581811483584226186
+    init_seed: 3088049450818244755
+    parameters:
+      branch: affine_eps_1e_minus_12
+      dtype: float32
+      extent: 256
+      rank: 2
+    coverage:
+    - branch:choice_2
+    - dtype:choice_0
+    - extent:choice_2
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 9112944526043561853
+    init_seed: 3088049450818244755
+    parameters:
+      branch: affine_eps_1e_minus_4
+      dtype: float32
+      extent: 16
+      rank: 2
+    coverage:
+    - branch:choice_3
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6761511734681631860
+    init_seed: 3088049450818244755
+    parameters:
+      branch: weight_only_eps_1e_minus_5
+      dtype: float32
+      extent: 64
+      rank: 2
+    coverage:
+    - branch:choice_4
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+- task_id: 019_Softmax
+  contract_digest: b94baa7da7f6f66d1e85f6e1af05bb7a580c7732f3fc50a9c6caf137ec42d47f
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 388591427150099338
+    init_seed: 8787902987398132163
+    parameters:
+      branch: last
+      dtype: float32
+      extent: 16
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6489933784464785638
+    init_seed: 8787902987398132163
+    parameters:
+      branch: middle
+      dtype: float32
+      extent: 64
+      rank: 3
+    coverage:
+    - branch:choice_1
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5738327308644960707
+    init_seed: 8787902987398132163
+    parameters:
+      branch: first
+      dtype: float32
+      extent: 256
+      rank: 3
+    coverage:
+    - branch:choice_2
+    - dtype:choice_0
+    - extent:choice_2
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2198241485986321068
+    init_seed: 8787902987398132163
+    parameters:
+      branch: last
+      dtype: float32
+      extent: 16
+      rank: 4
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 705371827870137271
+    init_seed: 8787902987398132163
+    parameters:
+      branch: middle
+      dtype: float32
+      extent: 64
+      rank: 4
+    coverage:
+    - branch:choice_1
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_1
+    role: null
+- task_id: 020_Convolution
+  contract_digest: b3ed8b8019bc0dfc486b7309a21930f71c5505e0638d170826f94ad8d54146f8
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2302937768447383096
+    init_seed: 7679845965433143366
+    parameters:
+      branch: pointwise
+      dtype: float32
+      extent: 128
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1787720077153256568
+    init_seed: 7679845965433143366
+    parameters:
+      branch: full_valid_k5
+      dtype: bfloat16
+      extent: 512
+    coverage:
+    - branch:choice_1
+    - dtype:choice_1
+    - extent:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2618362240973011589
+    init_seed: 7679845965433143366
+    parameters:
+      branch: full_valid_k9
+      dtype: float32
+      extent: 2048
+    coverage:
+    - branch:choice_2
+    - dtype:choice_0
+    - extent:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1365033209876382902
+    init_seed: 7679845965433143366
+    parameters:
+      branch: full_same_k5
+      dtype: bfloat16
+      extent: 128
+    coverage:
+    - branch:choice_3
+    - dtype:choice_1
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 7706455922148894724
+    init_seed: 7679845965433143366
+    parameters:
+      branch: full_same_k13
+      dtype: float32
+      extent: 512
+    coverage:
+    - branch:choice_4
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+- task_id: 021_VarReduction
+  contract_digest: 918989fbd6c178042df5edae72dbe42e594eade9368625e326d7de3b4a27aff4
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 4588977801479836575
+    init_seed: 8563152366264053203
+    parameters:
+      branch: last_population
+      dtype: float32
+      extent: 16
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 7388930807203497723
+    init_seed: 8563152366264053203
+    parameters:
+      branch: last_sample
+      dtype: float32
+      extent: 64
+    coverage:
+    - branch:choice_1
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 7151638935175725586
+    init_seed: 8563152366264053203
+    parameters:
+      branch: last_two_population
+      dtype: float32
+      extent: 256
+    coverage:
+    - branch:choice_2
+    - dtype:choice_0
+    - extent:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5965851726077055308
+    init_seed: 8563152366264053203
+    parameters:
+      branch: last_population
+      dtype: float32
+      extent: 16
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3090474165529367944
+    init_seed: 8563152366264053203
+    parameters:
+      branch: last_sample
+      dtype: float32
+      extent: 64
+    coverage:
+    - branch:choice_1
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+- task_id: 022_FFTRealToComplex
+  contract_digest: 4634f0580aa30277490e1678e1c2ad847de8f83fae3af0aeae2e79eaff4691b8
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5812443664703029706
+    init_seed: 3554427972074975335
+    parameters:
+      branch: real_to_half_spectrum
+      dtype: float32
+      extent: 2
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5384640370258610015
+    init_seed: 3554427972074975335
+    parameters:
+      branch: real_to_half_spectrum
+      dtype: float32
+      extent: 8
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8276395766323515469
+    init_seed: 3554427972074975335
+    parameters:
+      branch: real_to_half_spectrum
+      dtype: float32
+      extent: 32
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8726869850845275117
+    init_seed: 3554427972074975335
+    parameters:
+      branch: real_to_half_spectrum
+      dtype: float32
+      extent: 2
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3947887181865906755
+    init_seed: 3554427972074975335
+    parameters:
+      branch: real_to_half_spectrum
+      dtype: float32
+      extent: 8
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+- task_id: 023_Sqrt
+  contract_digest: 452e6ae8c14aed8fe42b85249e9b1e5dbb1e895b231a782ef7f8ce66d24423d1
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 7511592317227838216
+    init_seed: 1715013177757817783
+    parameters:
+      branch: positive_domain
+      dtype: float32
+      extent: 64
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5420933644873535135
+    init_seed: 1715013177757817783
+    parameters:
+      branch: positive_domain
+      dtype: float32
+      extent: 256
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8371578011378431529
+    init_seed: 1715013177757817783
+    parameters:
+      branch: positive_domain
+      dtype: float32
+      extent: 1024
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    - rank:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2578782864077698989
+    init_seed: 1715013177757817783
+    parameters:
+      branch: positive_domain
+      dtype: float32
+      extent: 64
+      rank: 4
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_3
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 170824375482681248
+    init_seed: 1715013177757817783
+    parameters:
+      branch: positive_domain
+      dtype: float32
+      extent: 256
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+- task_id: 024_Rsqrt
+  contract_digest: 5bff3f48fb1d222108ced535d754707206aade43d0cdad45b6cd93e99e920519
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6508926010649666243
+    init_seed: 8407212745771011887
+    parameters:
+      branch: positive_domain
+      dtype: float32
+      extent: 64
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2257505205787952081
+    init_seed: 8407212745771011887
+    parameters:
+      branch: positive_domain
+      dtype: float32
+      extent: 256
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8467770101170297029
+    init_seed: 8407212745771011887
+    parameters:
+      branch: positive_domain
+      dtype: float32
+      extent: 1024
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    - rank:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6719126109371140845
+    init_seed: 8407212745771011887
+    parameters:
+      branch: positive_domain
+      dtype: float32
+      extent: 64
+      rank: 4
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_3
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 7625408411495739187
+    init_seed: 8407212745771011887
+    parameters:
+      branch: positive_domain
+      dtype: float32
+      extent: 256
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+- task_id: 025_Cos
+  contract_digest: 563778d36070cc04bb747017726969f7c088da546a38ef9763bba0ce3b4f7dd8
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6359221043618220728
+    init_seed: 3714678718420209334
+    parameters:
+      branch: cosine
+      dtype: float32
+      extent: 64
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5026911813345661544
+    init_seed: 3714678718420209334
+    parameters:
+      branch: cosine
+      dtype: float32
+      extent: 256
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5799442674747111707
+    init_seed: 3714678718420209334
+    parameters:
+      branch: cosine
+      dtype: float32
+      extent: 1024
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    - rank:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6176473226970057227
+    init_seed: 3714678718420209334
+    parameters:
+      branch: cosine
+      dtype: float32
+      extent: 64
+      rank: 4
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_3
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8113869322424730347
+    init_seed: 3714678718420209334
+    parameters:
+      branch: cosine
+      dtype: float32
+      extent: 256
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+- task_id: 026_Sin
+  contract_digest: 2cf25baa840ec55a240755756b96111d2a6181ffc41be648ccca8fef8cd1b5a8
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3097837147300546194
+    init_seed: 2504411579633333417
+    parameters:
+      branch: sine
+      dtype: float32
+      extent: 64
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6865929160482089061
+    init_seed: 2504411579633333417
+    parameters:
+      branch: sine
+      dtype: float64
+      extent: 256
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_1
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 4188964864903716498
+    init_seed: 2504411579633333417
+    parameters:
+      branch: sine
+      dtype: float32
+      extent: 1024
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    - rank:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 7802903902470388441
+    init_seed: 2504411579633333417
+    parameters:
+      branch: sine
+      dtype: float64
+      extent: 64
+      rank: 4
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_0
+    - rank:choice_3
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8194510106073227071
+    init_seed: 2504411579633333417
+    parameters:
+      branch: sine
+      dtype: float32
+      extent: 256
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+- task_id: 027_Log
+  contract_digest: 4bae4c79f17325aa081da4a1536e3210fc4cd0786896f3010a0ac4598922ef67
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6645430756621598546
+    init_seed: 7075538430845607821
+    parameters:
+      branch: nonzero_domain
+      dtype: float32
+      extent: 64
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 645826251732047419
+    init_seed: 7075538430845607821
+    parameters:
+      branch: nonzero_domain
+      dtype: complex64
+      extent: 256
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_1
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 7129772582764093000
+    init_seed: 7075538430845607821
+    parameters:
+      branch: nonzero_domain
+      dtype: float32
+      extent: 1024
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    - rank:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3242855461314274045
+    init_seed: 7075538430845607821
+    parameters:
+      branch: nonzero_domain
+      dtype: complex64
+      extent: 64
+      rank: 4
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_0
+    - rank:choice_3
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 4257352758814410290
+    init_seed: 7075538430845607821
+    parameters:
+      branch: nonzero_domain
+      dtype: float32
+      extent: 256
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+- task_id: 028_Reciprocal
+  contract_digest: b4da78dd4383de65721e3f694d8555bf8b2cefafbcb4a0e3742c1a6a871081c8
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3680810758086222118
+    init_seed: 1590213013905808013
+    parameters:
+      branch: nonzero_domain
+      dtype: float32
+      extent: 64
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6851687444459503798
+    init_seed: 1590213013905808013
+    parameters:
+      branch: nonzero_domain
+      dtype: float32
+      extent: 256
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8167106453427522753
+    init_seed: 1590213013905808013
+    parameters:
+      branch: nonzero_domain
+      dtype: float32
+      extent: 1024
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    - rank:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2262767346621144012
+    init_seed: 1590213013905808013
+    parameters:
+      branch: nonzero_domain
+      dtype: float32
+      extent: 64
+      rank: 4
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_3
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6258040673004657504
+    init_seed: 1590213013905808013
+    parameters:
+      branch: nonzero_domain
+      dtype: float32
+      extent: 256
+      rank: 1
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+- task_id: 029_ArgmaxReduction
+  contract_digest: a21c5c3ef72d59d9374adea3940c870ef5ec4f711dad86551ea7bcb08aef36f5
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 833236879919246866
+    init_seed: 6336833977674522427
+    parameters:
+      branch: last_drop
+      dtype: float32
+      extent: 16
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 7648902831471955377
+    init_seed: 6336833977674522427
+    parameters:
+      branch: last_drop
+      dtype: float64
+      extent: 64
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_1
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3415515362832558107
+    init_seed: 6336833977674522427
+    parameters:
+      branch: last_drop
+      dtype: int64
+      extent: 256
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_2
+    - extent:choice_2
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5859877983324835521
+    init_seed: 6336833977674522427
+    parameters:
+      branch: last_drop
+      dtype: float32
+      extent: 16
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5944212652893028
+    init_seed: 6336833977674522427
+    parameters:
+      branch: last_drop
+      dtype: float64
+      extent: 64
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_1
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+- task_id: 030_AmaxReduction
+  contract_digest: 36b79dd0f54ea573620592c1c487798877764c6ce7205facff1aa5a72d1a1ca0
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5892409183062857691
+    init_seed: 7670808879685925254
+    parameters:
+      branch: global
+      dtype: float32
+      extent: 16
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2444317160014066102
+    init_seed: 7670808879685925254
+    parameters:
+      branch: last_keep
+      dtype: int64
+      extent: 64
+      rank: 2
+    coverage:
+    - branch:choice_1
+    - dtype:choice_1
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 4945473183161229965
+    init_seed: 7670808879685925254
+    parameters:
+      branch: global
+      dtype: float32
+      extent: 256
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 6265288129100310812
+    init_seed: 7670808879685925254
+    parameters:
+      branch: last_keep
+      dtype: int64
+      extent: 16
+      rank: 3
+    coverage:
+    - branch:choice_1
+    - dtype:choice_1
+    - extent:choice_0
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 5830197957215617230
+    init_seed: 7670808879685925254
+    parameters:
+      branch: global
+      dtype: float32
+      extent: 64
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+- task_id: 031_FFTComplexToReal
+  contract_digest: d79a74cf1128f7f9146557471466d89353e24bd7f1e3d989f27819c830f20b3a
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1464661980436034888
+    init_seed: 9038754486506120290
+    parameters:
+      branch: half_spectrum_to_real
+      dtype: complex64
+      extent: 2
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 4031265996088374750
+    init_seed: 9038754486506120290
+    parameters:
+      branch: half_spectrum_to_real
+      dtype: complex64
+      extent: 8
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3912290290526752448
+    init_seed: 9038754486506120290
+    parameters:
+      branch: half_spectrum_to_real
+      dtype: complex64
+      extent: 32
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    - rank:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8203229095777942794
+    init_seed: 9038754486506120290
+    parameters:
+      branch: half_spectrum_to_real
+      dtype: complex64
+      extent: 2
+      rank: 3
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    - rank:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8512447375187067275
+    init_seed: 9038754486506120290
+    parameters:
+      branch: half_spectrum_to_real
+      dtype: complex64
+      extent: 8
+      rank: 2
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    - rank:choice_0
+    role: null
+- task_id: 032_Cdist
+  contract_digest: 443304e4727115529480d735fd4fb57db13b472bad8ddca7567153065ffbee8d
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3854244166063710562
+    init_seed: 6727663015661577958
+    parameters:
+      branch: euclidean
+      dtype: float32
+      extent: 8
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2035237431196510188
+    init_seed: 6727663015661577958
+    parameters:
+      branch: euclidean
+      dtype: float32
+      extent: 32
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2695547352421754750
+    init_seed: 6727663015661577958
+    parameters:
+      branch: euclidean
+      dtype: float32
+      extent: 96
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 2772264861814485707
+    init_seed: 6727663015661577958
+    parameters:
+      branch: euclidean
+      dtype: float32
+      extent: 8
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3114418020373908432
+    init_seed: 6727663015661577958
+    parameters:
+      branch: euclidean
+      dtype: float32
+      extent: 32
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+- task_id: 033_CrossProduct
+  contract_digest: d583c618e90a41ce2130047588234f7db44e6b819c1f630aabc067e0f29cd898
+  generator_version: level1-rule-v5
+  cases:
+  - schema_version: 2
+    case_id: development-correctness-000
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8970777785622051435
+    init_seed: 6042205391529799525
+    parameters:
+      branch: last_axis_cross
+      dtype: float32
+      extent: 8
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-001
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 8233341922422048212
+    init_seed: 6042205391529799525
+    parameters:
+      branch: last_axis_cross
+      dtype: float32
+      extent: 32
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-002
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 101420704056452463
+    init_seed: 6042205391529799525
+    parameters:
+      branch: last_axis_cross
+      dtype: float32
+      extent: 128
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_2
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-003
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 1189663883327033932
+    init_seed: 6042205391529799525
+    parameters:
+      branch: last_axis_cross
+      dtype: float32
+      extent: 8
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_0
+    role: null
+  - schema_version: 2
+    case_id: development-correctness-004
+    evaluation_set: development
+    purpose: correctness
+    input_seed: 3980595920372695134
+    init_seed: 6042205391529799525
+    parameters:
+      branch: last_axis_cross
+      dtype: float32
+      extent: 32
+    coverage:
+    - branch:choice_0
+    - dtype:choice_0
+    - extent:choice_1
+    role: null

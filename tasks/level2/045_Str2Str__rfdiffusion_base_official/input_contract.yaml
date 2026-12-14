@@ -1,0 +1,819 @@
+schema_version: 1
+task_id: 045_Str2Str__rfdiffusion_base_official
+domain: proteomics
+model:
+  module: task.py
+  class_name: Model
+  initialization:
+    provider: task_function
+    function: get_init_inputs
+generator:
+  module: input_generator.py
+  plan_function: plan_case
+  generate_function: generate_case
+  validate_function: validate_case
+  version: level2-contract-v2
+  settings:
+    generator_kind: rfdiffusion_str2str
+    arguments:
+    - kind: generated
+      name: msa_features
+    - kind: generated
+      name: pair_features
+    - kind: generated
+      name: input_rotations
+    - kind: generated
+      name: input_translations
+    - kind: generated
+      name: backbone_coordinates
+    - kind: generated
+      name: state_features
+    - kind: generated
+      name: residue_indices
+    - kind: generated
+      name: motif_mask
+    performance_roles:
+    - small
+    - nominal
+    - stress
+    control_role_values:
+      batch_size:
+      - 1
+      msa_depth:
+      - 8
+      residue_count:
+      - 12
+      - 16
+      - 24
+      msa_width:
+      - 64
+      pair_width:
+      - 128
+      input_state_width:
+      - 8
+      backbone_atom_count:
+      - 3
+      spatial_components:
+      - 3
+      torsion_count:
+      - 10
+      representation_distribution:
+      - normal
+      - uniform
+      - laplace
+      backbone_geometry:
+      - idealized_backbone
+      - perturbed_backbone
+      - rigidly_transformed_backbone
+      residue_index:
+      - contiguous
+      - contiguous
+      - single_gap
+      motif_mask:
+      - none
+      - contiguous_segment
+      - scattered
+    validation_rules: []
+    msa_depth: 8
+    active_msa_row: 0
+    backbone_atom_order:
+    - N
+    - CA
+    - C
+    rigid_construction: sample proper SO(3) R_in; construct T_in and transform fixed non-collinear local N/CA/C offsets to
+      obtain xyz
+    joint_transform: A global proper rotation/translation is applied consistently to R_in, T_in, and xyz
+    residue_index: monotone int64 with an optional aligned chain gap
+    motif: boolean [L], with at least one False element so the update path remains observable
+    internal_graph: source make_full_graph over CA coordinates; no external graph input
+evidence:
+- id: task_source
+  kind: task_source
+  reference: tasks/level2/045_Str2Str__rfdiffusion_base_official/reference.py
+  location: Model.forward, get_init_inputs, and retained nominal get_inputs
+  claim: Defines the immutable Level-2 neural workload, constructor configuration, and captured source call signature.
+- id: selected_source
+  kind: official_repository
+  reference: https://github.com/RosettaCommons/RFdiffusion
+  location: Selected parent model source target and upstream architecture
+  claim: Exact module/source closure from the official RFdiffusion base PyTorch implementation; SE(3) primitives retain its
+    NVIDIA SE(3)-Transformer dependency semantics.
+- id: derived_contract
+  kind: benchmark_policy
+  reference: tasks/level2/045_Str2Str__rfdiffusion_base_official/input_contract.yaml
+  location: generator.settings and input specifications
+  claim: Records shape equalities, index bounds, aliasing, and cross-field conditions strictly derived from the retained forward.
+- id: sampling_policy
+  kind: benchmark_policy
+  reference: tasks/level2/045_Str2Str__rfdiffusion_base_official/input_contract.yaml
+  location: dimension_policies and generator.settings
+  claim: Records bounded small, nominal, and stress choices separately from direct source limits.
+- id: public_initialization
+  kind: task_source
+  reference: tasks/level2/045_Str2Str__rfdiffusion_base_official/reference.py
+  location: Model.__init__; level2_benchmark/public_initialization_corrections.json
+  claim: Standalone initialization; source SHA-256 9ef73f226c351040b7b37aaf53310b395deab008b6604a9b5a1a4d20181b1def.
+    Zero radial/self-interaction output maps and side-chain residual projections remove learned SE(3) and torsion contributions.
+    Ordinary biases and geometry constants are preserved. Uses the constructor RNG seed, preserves the forward implementation,
+    and introduces no hidden evaluator parameter overrides.
+dimension_policies:
+- dimension: input_value_domain_distribution
+  status: variable
+  rationale: The input value domain distribution policy is variable; only source-supported controls are exercised. Variable
+    controls for this task are ['residue_count', 'representation_distribution', 'backbone_geometry', 'residue_index', 'motif_mask'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: shape
+  status: variable
+  rationale: The shape policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['residue_count', 'representation_distribution', 'backbone_geometry', 'residue_index', 'motif_mask'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: batch
+  status: fixed
+  rationale: The batch policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['residue_count', 'representation_distribution', 'backbone_geometry', 'residue_index', 'motif_mask'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: parameter_values
+  status: variable
+  rationale: The parameter values policy is variable; only source-supported controls are exercised. Variable controls for
+    this task are ['residue_count', 'representation_distribution', 'backbone_geometry', 'residue_index', 'motif_mask'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: initialization
+  status: variable
+  rationale: The initialization policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['residue_count', 'representation_distribution', 'backbone_geometry', 'residue_index', 'motif_mask'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dtype
+  status: fixed
+  rationale: The dtype policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['residue_count', 'representation_distribution', 'backbone_geometry', 'residue_index', 'motif_mask'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: layout
+  status: fixed
+  rationale: The layout policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['residue_count', 'representation_distribution', 'backbone_geometry', 'residue_index', 'motif_mask'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: mask
+  status: variable
+  rationale: The mask policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['residue_count', 'representation_distribution', 'backbone_geometry', 'residue_index', 'motif_mask'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: sparsity
+  status: not_applicable
+  rationale: The selected forward has no sparsity input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: raggedness
+  status: mixed
+  rationale: The raggedness policy is mixed; only source-supported controls are exercised. Variable controls for this task
+    are ['residue_count', 'representation_distribution', 'backbone_geometry', 'residue_index', 'motif_mask'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: token_content
+  status: not_applicable
+  rationale: The selected forward has no token content input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_topology
+  status: fixed
+  rationale: The graph topology policy is fixed; only source-supported controls are exercised. Variable controls for this
+    task are ['residue_count', 'representation_distribution', 'backbone_geometry', 'residue_index', 'motif_mask'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_size
+  status: fixed
+  rationale: The graph size policy is fixed; only source-supported controls are exercised. Variable controls for this task
+    are ['residue_count', 'representation_distribution', 'backbone_geometry', 'residue_index', 'motif_mask'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: geometry
+  status: variable
+  rationale: The geometry policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['residue_count', 'representation_distribution', 'backbone_geometry', 'residue_index', 'motif_mask'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: transformations
+  status: variable
+  rationale: The transformations policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['residue_count', 'representation_distribution', 'backbone_geometry', 'residue_index', 'motif_mask'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: noise_corruption
+  status: not_applicable
+  rationale: The selected forward has no noise corruption input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: missingness
+  status: variable
+  rationale: The missingness policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['residue_count', 'representation_distribution', 'backbone_geometry', 'residue_index', 'motif_mask'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: zero_pattern
+  status: variable
+  rationale: The zero pattern policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['residue_count', 'representation_distribution', 'backbone_geometry', 'residue_index', 'motif_mask'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dynamic_range
+  status: variable
+  rationale: The dynamic range policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['residue_count', 'representation_distribution', 'backbone_geometry', 'residue_index', 'motif_mask'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: cross_field_dependencies
+  status: mixed
+  rationale: The cross field dependencies policy is mixed; only source-supported controls are exercised. Variable controls
+    for this task are ['residue_count', 'representation_distribution', 'backbone_geometry', 'residue_index', 'motif_mask'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+controls:
+- name: batch_size
+  category: batch
+  status: fixed
+  applies_to:
+  - args[0]:0
+  - args[1]:0
+  - args[2]:0
+  - args[3]:0
+  - args[4]:0
+  - args[5]:0
+  - args[6]:0
+  - output:$[0]:0
+  - output:$[1]:0
+  - output:$[2]:0
+  - output:$[3]:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 1
+  description: 'batch_size. Direct source constraint: The captured RFdiffusion Str2Str workload uses batch one. Derived constraint:
+    Internal DGL flattening and all outputs preserve the shared batch. Benchmark sampling policy: Held fixed to the source
+    inference workload.'
+- name: msa_depth
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0]:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 8
+  description: 'msa_depth. Direct source constraint: Captured msa has eight rows. Derived constraint: Str2Str explicitly consumes
+    only msa[:,0]; changing unused rows would not vary neural computation. Benchmark sampling policy: Held fixed and all rows
+    remain structurally valid.'
+- name: residue_count
+  category: shape
+  status: variable
+  applies_to:
+  - args[0]:2
+  - args[1]:1
+  - args[1]:2
+  - args[2]:1
+  - args[3]:1
+  - args[4]:1
+  - args[5]:1
+  - args[6]:1
+  - args[7]:0
+  - output:*
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 12
+    - 16
+    - 24
+    exclusions: []
+  nominal: 16
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'residue_count. Direct source constraint: Str2Str uses runtime residue length L across MSA, pair, rigid, coordinate,
+    state, index, and motif fields. Derived constraint: The full graph has L residues and every output preserves L. Benchmark
+    sampling policy: 12/16/24 bracket captured L=16 while bounding full-graph SE(3) cost.'
+- name: msa_width
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0]:3
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 64
+  description: 'msa_width. Direct source constraint: d_msa=64. Derived constraint: norm_msa/embed_x and sc_predictor consume
+    64 channels. Benchmark sampling policy: Architecture identity is fixed.'
+- name: pair_width
+  category: shape
+  status: fixed
+  applies_to:
+  - args[1]:3
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 128
+  description: 'pair_width. Direct source constraint: d_pair=128. Derived constraint: embed_e1 consumes 128 pair channels.
+    Benchmark sampling policy: Architecture identity is fixed.'
+- name: input_state_width
+  category: shape
+  status: fixed
+  applies_to:
+  - args[5]:2
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 8
+  description: 'input_state_width. Direct source constraint: d_state=8. Derived constraint: norm_state/embed_x consume eight
+    channels. Benchmark sampling policy: Architecture identity is fixed.'
+- name: backbone_atom_count
+  category: shape
+  status: fixed
+  applies_to:
+  - args[4]:2
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 3
+  description: 'backbone_atom_count. Direct source constraint: Extracted Str2Str input xyz is [B,L,3,3]. Derived constraint:
+    CA is xyz[:,:,1] and three local vectors seed l1 features. Benchmark sampling policy: Captured module interface is fixed.'
+- name: spatial_components
+  category: shape
+  status: fixed
+  applies_to:
+  - args[2]:2
+  - args[2]:3
+  - args[3]:2
+  - args[4]:3
+  - output:$[0]:2
+  - output:$[0]:3
+  - output:$[1]:2
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 3
+  description: 'spatial_components. Direct source constraint: Rigid matrices/translations and coordinates are three-dimensional.
+    Derived constraint: SE(3) updates return 3x3 rotations and 3-vectors. Benchmark sampling policy: Physical dimension is
+    fixed.'
+- name: torsion_count
+  category: shape
+  status: fixed
+  applies_to:
+  - output:$[3]:2
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 10
+  description: 'torsion_count. Direct source constraint: SCPred emits 20 values reshaped as ten sine/cosine pairs. Derived
+    constraint: Final angle leaf is [B,L,10,2]. Benchmark sampling policy: Architecture identity is fixed.'
+- name: representation_distribution
+  category: distribution
+  status: variable
+  applies_to:
+  - args[0]
+  - args[1]
+  - args[5]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - normal
+    - uniform
+    - laplace
+    exclusions: []
+  nominal: uniform
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'representation_distribution. Direct source constraint: These are learned neural representations entering normalization/projection
+    layers. Derived constraint: Only MSA row zero affects the forward, but all rows obey the same value domain. Benchmark
+    sampling policy: Centered families at bounded scales.'
+- name: backbone_geometry
+  category: geometry
+  status: variable
+  applies_to:
+  - args[2]
+  - args[3]
+  - args[4]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - idealized_backbone
+    - perturbed_backbone
+    - rigidly_transformed_backbone
+    exclusions: []
+  nominal: perturbed_backbone
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'backbone_geometry. Direct source constraint: R_in/T_in define input frames while xyz defines CA distances
+    and l1 local vectors. Derived constraint: Generate xyz from local N/CA/C offsets transformed by the corresponding R_in/T_in
+    so fields share one frame. Benchmark sampling policy: Use coordinate scales 0.5/1/2 and sampled proper global rigid transforms.'
+- name: residue_index
+  category: input_value
+  status: variable
+  applies_to:
+  - args[6]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - contiguous
+    - single_gap
+    exclusions: []
+  nominal: contiguous
+  required_coverage:
+  - choice_0
+  - choice_1
+  description: 'residue_index. Direct source constraint: get_seqsep and make_full_graph consume idx. Derived constraint: Index
+    differences must align with residue order and any chain discontinuity. Benchmark sampling policy: Single chain by default;
+    include a gap only in stress.'
+- name: motif_mask
+  category: mask
+  status: variable
+  applies_to:
+  - args[7]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - none
+    - contiguous_segment
+    - scattered
+    exclusions: []
+  nominal: contiguous_segment
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'motif_mask. Direct source constraint: Motif positions have predicted offsets zeroed. Derived constraint: Mask
+    length must equal L; both all-false and partially true masks are defined. Benchmark sampling policy: Cover no motif and
+    nonempty motifs while retaining at least one movable residue.'
+distributions:
+- name: representation_distribution
+  family: representation_distribution
+  applies_to:
+  - args[0]
+  - args[1]
+  - args[5]
+  parameters:
+    legal_values:
+    - normal
+    - uniform
+    - laplace
+  constraints:
+  - These are learned neural representations entering normalization/projection layers.
+  - Centered families at bounded scales.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: backbone_geometry
+  family: backbone_geometry
+  applies_to:
+  - args[2]
+  - args[3]
+  - args[4]
+  parameters:
+    legal_values:
+    - idealized_backbone
+    - perturbed_backbone
+    - rigidly_transformed_backbone
+  constraints:
+  - R_in/T_in define input frames while xyz defines CA distances and l1 local vectors.
+  - Use coordinate scales 0.5/1/2 and sampled proper global rigid transforms.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: residue_index
+  family: residue_index
+  applies_to:
+  - args[6]
+  parameters:
+    legal_values:
+    - contiguous
+    - single_gap
+  constraints:
+  - get_seqsep and make_full_graph consume idx.
+  - Single chain by default; include a gap only in stress.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: motif_mask
+  family: motif_mask
+  applies_to:
+  - args[7]
+  parameters:
+    legal_values:
+    - none
+    - contiguous_segment
+    - scattered
+  constraints:
+  - Motif positions have predicted offsets zeroed.
+  - Cover no motif and nonempty motifs while retaining at least one movable residue.
+  evidence:
+  - task_source
+  - sampling_policy
+input_fields:
+- path: args[0]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - 1
+  - 8
+  - residue_count
+  - 64
+  semantics: RFdiffusion MSA features; row zero is the query consumed by Str2Str.
+  controls:
+  - batch_size
+  - msa_depth
+  - msa_width
+  - representation_distribution
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[1]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - 1
+  - residue_count
+  - residue_count
+  - 128
+  semantics: Pair representation for full-graph edge features.
+  controls:
+  - batch_size
+  - pair_width
+  - representation_distribution
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[2]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - 1
+  - residue_count
+  - 3
+  - 3
+  semantics: Proper input residue rotations R_in.
+  controls:
+  - backbone_geometry
+  - batch_size
+  - residue_count
+  - spatial_components
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[3]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - 1
+  - residue_count
+  - 3
+  semantics: Input residue translations T_in.
+  controls:
+  - backbone_geometry
+  - batch_size
+  - residue_count
+  - spatial_components
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[4]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - 1
+  - residue_count
+  - 3
+  - 3
+  semantics: N/CA/C coordinates linked to R_in and T_in.
+  controls:
+  - backbone_atom_count
+  - backbone_geometry
+  - batch_size
+  - residue_count
+  - spatial_components
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[5]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - 1
+  - residue_count
+  - 8
+  semantics: Previous scalar state features.
+  controls:
+  - batch_size
+  - input_state_width
+  - representation_distribution
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[6]
+  kind: tensor
+  dtypes:
+  - int64
+  shape:
+  - 1
+  - residue_count
+  semantics: Residue indices for sequence-separation features.
+  controls:
+  - batch_size
+  - residue_count
+  - residue_index
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[7]
+  kind: tensor
+  dtypes:
+  - bool
+  shape:
+  - residue_count
+  semantics: Residues whose rigid offsets are held fixed.
+  controls:
+  - motif_mask
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+structural_invariants:
+- id: rfdiffusion_str2str_axes
+  description: 'Every residue-bearing field shares L and pair is square. Evidence: Str2Str.forward shape unpacking, normalization,
+    cdist, graph, and output reshapes.'
+  validator: linked_residue_axes_pair_square
+  evidence:
+  - task_source
+- id: rfdiffusion_proper_rotations
+  description: 'Every R_in matrix is orthonormal with determinant +1; xyz/T_in use the same frame. Evidence: R_in composes
+    with quaternion updates and xyz defines equivariant graph geometry.'
+  validator: proper_rotation_linked_geometry
+  evidence:
+  - derived_contract
+- id: rfdiffusion_backbone_noncollinear
+  description: 'Each N/CA/C triplet is finite and non-collinear at peptide scale. Evidence: CA-centered l1 features and pairwise
+    distances drive the SE(3) module.'
+  validator: nondegenerate_backbone_triplet
+  evidence:
+  - derived_contract
+- id: rfdiffusion_motif_mask
+  description: 'motif_mask has length L and leaves at least one residue unmasked. Evidence: Forward uses offset[:,motif_mask,...]=0.'
+  validator: mask_length_and_false:args[7]
+  evidence:
+  - task_source
+evaluation_state:
+  initialization_method: source_implementation
+  vary_initialization_seed: true
+  checkpoint_required: false
+  model_mode: eval
+  forward_randomness: forbidden
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  - public_initialization
+  parameter_overrides: []
+output:
+  structure: tuple
+  leaves:
+  - path: $[0]
+    kind: tensor
+    dtype: float32
+    atol: 1.0e-05
+    rtol: 1.0e-07
+    shape:
+    - 1
+    - residue_count
+    - 3
+    - 3
+    semantics: Updated proper residue rotations.
+    allow_nonfinite: false
+  - path: $[1]
+    kind: tensor
+    dtype: float32
+    atol: 1.0e-05
+    rtol: 1.0e-07
+    shape:
+    - 1
+    - residue_count
+    - 3
+    semantics: Updated residue translations.
+    allow_nonfinite: false
+  - path: $[2]
+    kind: tensor
+    dtype: float32
+    atol: 1.0e-05
+    rtol: 1.0e-07
+    shape:
+    - 1
+    - residue_count
+    - 8
+    semantics: Updated scalar SE(3) state.
+    allow_nonfinite: false
+  - path: $[3]
+    kind: tensor
+    dtype: float32
+    atol: 1.0e-05
+    rtol: 1.0e-07
+    shape:
+    - 1
+    - residue_count
+    - 10
+    - 2
+    semantics: Predicted torsion sine/cosine pairs.
+    allow_nonfinite: false
+performance_profile: very_heavy
+unresolved_items: []

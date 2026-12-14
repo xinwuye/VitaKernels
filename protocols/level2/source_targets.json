@@ -1,0 +1,683 @@
+{
+  "policy": "These are parity targets in the extraction environment. For distributed implementation sources, including the tensor adaptations of families 017 and 018, see THIRD_PARTY.md.",
+  "records": [
+    {
+      "target": {
+        "class_name": "T5Attention",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/unified_cross_domain/biot5_plus_base/task.py"
+      },
+      "task_id": "001_T5Attention__biot5_plus_base/01_biot5_decoder_self_first",
+      "task_source": "tasks/level2/001_T5Attention__biot5_plus_base/01_biot5_decoder_self_first/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "T5Attention",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/unified_cross_domain/biot5_plus_base/task.py"
+      },
+      "task_id": "001_T5Attention__biot5_plus_base/02_biot5_decoder_cross",
+      "task_source": "tasks/level2/001_T5Attention__biot5_plus_base/02_biot5_decoder_cross/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "T5Attention",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/unified_cross_domain/biot5_plus_base/task.py"
+      },
+      "task_id": "001_T5Attention__biot5_plus_base/03_biot5_encoder_self_first",
+      "task_source": "tasks/level2/001_T5Attention__biot5_plus_base/03_biot5_encoder_self_first/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "T5Attention",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/unified_cross_domain/biot5_plus_base/task.py"
+      },
+      "task_id": "001_T5Attention__biot5_plus_base/04_molt5_decoder_cross",
+      "task_source": "tasks/level2/001_T5Attention__biot5_plus_base/04_molt5_decoder_cross/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "T5Attention",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/unified_cross_domain/biot5_plus_base/task.py"
+      },
+      "task_id": "001_T5Attention__biot5_plus_base/05_molt5_decoder_self_later",
+      "task_source": "tasks/level2/001_T5Attention__biot5_plus_base/05_molt5_decoder_self_later/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "T5Attention",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/unified_cross_domain/biot5_plus_base/task.py"
+      },
+      "task_id": "001_T5Attention__biot5_plus_base/06_molt5_encoder_self_later",
+      "task_source": "tasks/level2/001_T5Attention__biot5_plus_base/06_molt5_encoder_self_later/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "MambaMixer",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/genomics/caduceus_lm_d128_n2/task.py"
+      },
+      "task_id": "002_MambaMixer__caduceus_lm_d128_n2",
+      "task_source": "tasks/level2/002_MambaMixer__caduceus_lm_d128_n2/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "BertSelfAttention",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/genomics/dnabert2_117m/task.py"
+      },
+      "task_id": "003_BertSelfAttention__dnabert2_117m",
+      "task_source": "tasks/level2/003_BertSelfAttention__dnabert2_117m/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "MultiheadAttention",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/proteomics/esm2_t6_8m/task.py"
+      },
+      "task_id": "004_MultiheadAttention__esm2_t6_8m",
+      "task_source": "tasks/level2/004_MultiheadAttention__esm2_t6_8m/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "AttentionBlock",
+        "initialization": {
+          "rationale": "The extracted module instance records the parent Evo model's bfloat16 conversion, which is applied after the source constructor.",
+          "state_dtype_policy": "match_task_state_entries"
+        },
+        "kind": "repository_file",
+        "path": "extraction://parent-models/unified_cross_domain/evo1_8k_base_official/task.py"
+      },
+      "task_id": "005_AttentionBlock__evo1_8k_base_official",
+      "task_source": "tasks/level2/005_AttentionBlock__evo1_8k_base_official/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "ParallelHyenaFilter",
+        "initialization": {
+          "rationale": "The extracted module instance records the parent Evo model's bfloat16 conversion, which is applied after the source constructor.",
+          "state_dtype_policy": "match_task_state_entries"
+        },
+        "kind": "repository_file",
+        "path": "extraction://parent-models/unified_cross_domain/evo1_8k_base_official/task.py"
+      },
+      "task_id": "006_ParallelHyenaFilter__evo1_8k_base_official",
+      "task_source": "tasks/level2/006_ParallelHyenaFilter__evo1_8k_base_official/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "HyenaOperator",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/genomics/hyenadna_tiny_1k_d256/task.py"
+      },
+      "task_id": "007_HyenaOperator__hyenadna_tiny_1k_d256",
+      "task_source": "tasks/level2/007_HyenaOperator__hyenadna_tiny_1k_d256/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "ProGenAttention",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/proteomics/progen2_small/task.py"
+      },
+      "task_id": "008_ProGenAttention__progen2_small",
+      "task_source": "tasks/level2/008_ProGenAttention__progen2_small/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "FastAttention",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/scfoundation_mae_autobin/task.py"
+      },
+      "task_id": "009_FastAttention__scfoundation_mae_autobin",
+      "task_source": "tasks/level2/009_FastAttention__scfoundation_mae_autobin/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "ParallelGatedMLP",
+        "initialization": {
+          "rationale": "The extracted module instance records the parent Evo model's bfloat16 conversion, which is applied after the source constructor.",
+          "state_dtype_policy": "match_task_state_entries"
+        },
+        "kind": "repository_file",
+        "path": "extraction://parent-models/unified_cross_domain/evo1_8k_base_official/task.py"
+      },
+      "task_id": "010_ParallelGatedMLP__evo1_8k_base_official",
+      "task_source": "tasks/level2/010_ParallelGatedMLP__evo1_8k_base_official/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "MHABlock",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/genomics/alphagenome_pytorch_community/bundle/alphagenome_pytorch/attention.py"
+      },
+      "task_id": "011_MHABlock__alphagenome_pytorch_community",
+      "task_source": "tasks/level2/011_MHABlock__alphagenome_pytorch_community/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "SequenceToPairBlock",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/genomics/alphagenome_pytorch_community/bundle/alphagenome_pytorch/attention.py"
+      },
+      "task_id": "012_SequenceToPairBlock__alphagenome_pytorch_community",
+      "task_source": "tasks/level2/012_SequenceToPairBlock__alphagenome_pytorch_community/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "BANLayer",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/drug_discovery_molecular_modeling/drugban_vanilla/task.py"
+      },
+      "task_id": "013_BANLayer__drugban_vanilla",
+      "task_source": "tasks/level2/013_BANLayer__drugban_vanilla/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "MultiheadAttention",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/genomics/enformer_official/task.py"
+      },
+      "task_id": "014_MultiheadAttention__enformer_official",
+      "task_source": "tasks/level2/014_MultiheadAttention__enformer_official/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "ESMStyleLayer",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/unified_cross_domain/isoformer_official/task.py"
+      },
+      "task_id": "015_ESMStyleLayer__isoformer_official",
+      "task_source": "tasks/level2/015_ESMStyleLayer__isoformer_official/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "TripletTransformer",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/drug_discovery_molecular_modeling/kpgt_base/task.py"
+      },
+      "task_id": "016_TripletTransformer__kpgt_base",
+      "task_source": "tasks/level2/016_TripletTransformer__kpgt_base/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "HGTConv",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/marsgt_hgt/task.py"
+      },
+      "task_id": "017_HGTConv__marsgt_hgt",
+      "task_source": "tasks/level2/017_HGTConv__marsgt_hgt/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "GINConv",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/drug_discovery_molecular_modeling/molebert_gin_graphpred/task.py"
+      },
+      "task_id": "018_GINConv__molebert_gin_graphpred",
+      "task_source": "tasks/level2/018_GINConv__molebert_gin_graphpred/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "MultiDecoderNbSelfAttention",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/scmvp_multiview_attention/task.py"
+      },
+      "task_id": "019_MultiDecoderNbSelfAttention__scmvp_multiview_attention",
+      "task_source": "tasks/level2/019_MultiDecoderNbSelfAttention__scmvp_multiview_attention/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "GCNConv",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/scprotein_stage2_gcn/task.py"
+      },
+      "task_id": "020_GCNConv__scprotein_stage2_gcn",
+      "task_source": "tasks/level2/020_GCNConv__scprotein_stage2_gcn/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "TransformerConv",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/sigra_transimg/task.py"
+      },
+      "task_id": "021_TransformerConv__sigra_transimg/01_in512_out64",
+      "task_source": "tasks/level2/021_TransformerConv__sigra_transimg/01_in512_out64/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "TransformerConv",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/sigra_transimg/task.py"
+      },
+      "task_id": "021_TransformerConv__sigra_transimg/02_in30_out512",
+      "task_source": "tasks/level2/021_TransformerConv__sigra_transimg/02_in30_out512/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "TransformerConv",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/sigra_transimg/task.py"
+      },
+      "task_id": "021_TransformerConv__sigra_transimg/03_in64_out512",
+      "task_source": "tasks/level2/021_TransformerConv__sigra_transimg/03_in64_out512/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "TransformerConv",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/sigra_transimg/task.py"
+      },
+      "task_id": "021_TransformerConv__sigra_transimg/04_in512_out30",
+      "task_source": "tasks/level2/021_TransformerConv__sigra_transimg/04_in512_out30/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "TransformerConv",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/sigra_transimg/task.py"
+      },
+      "task_id": "021_TransformerConv__sigra_transimg/05_in32_out512",
+      "task_source": "tasks/level2/021_TransformerConv__sigra_transimg/05_in32_out512/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "TransformerConv",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/sigra_transimg/task.py"
+      },
+      "task_id": "021_TransformerConv__sigra_transimg/06_in60_out30",
+      "task_source": "tasks/level2/021_TransformerConv__sigra_transimg/06_in60_out30/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "TransformerConv",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/sigra_transimg/task.py"
+      },
+      "task_id": "021_TransformerConv__sigra_transimg/07_in30_out30",
+      "task_source": "tasks/level2/021_TransformerConv__sigra_transimg/07_in30_out30/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "StandardizedConv1d",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/genomics/alphagenome_pytorch_community/bundle/alphagenome_pytorch/convolutions.py"
+      },
+      "task_id": "022_StandardizedConv1d__alphagenome_pytorch_community/01_c768_to_c768_l8192",
+      "task_source": "tasks/level2/022_StandardizedConv1d__alphagenome_pytorch_community/01_c768_to_c768_l8192/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "StandardizedConv1d",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/genomics/alphagenome_pytorch_community/bundle/alphagenome_pytorch/convolutions.py"
+      },
+      "task_id": "022_StandardizedConv1d__alphagenome_pytorch_community/02_c1152_to_c1024_l1024",
+      "task_source": "tasks/level2/022_StandardizedConv1d__alphagenome_pytorch_community/02_c1152_to_c1024_l1024/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "StandardizedConv1d",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/genomics/alphagenome_pytorch_community/bundle/alphagenome_pytorch/convolutions.py"
+      },
+      "task_id": "022_StandardizedConv1d__alphagenome_pytorch_community/03_c1024_to_c1152_l1024",
+      "task_source": "tasks/level2/022_StandardizedConv1d__alphagenome_pytorch_community/03_c1024_to_c1152_l1024/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "StandardizedConv1d",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/genomics/alphagenome_pytorch_community/bundle/alphagenome_pytorch/convolutions.py"
+      },
+      "task_id": "022_StandardizedConv1d__alphagenome_pytorch_community/04_c1152_to_c1152_l1024",
+      "task_source": "tasks/level2/022_StandardizedConv1d__alphagenome_pytorch_community/04_c1152_to_c1152_l1024/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "SoftmaxPooling1D",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/genomics/enformer_official/task.py"
+      },
+      "task_id": "023_SoftmaxPooling1D__enformer_official/01_length196608",
+      "task_source": "tasks/level2/023_SoftmaxPooling1D__enformer_official/01_length196608/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "SoftmaxPooling1D",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/genomics/enformer_official/task.py"
+      },
+      "task_id": "023_SoftmaxPooling1D__enformer_official/02_length98304",
+      "task_source": "tasks/level2/023_SoftmaxPooling1D__enformer_official/02_length98304/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "BernoulliDataDecoder",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/glue_scglue_default/task.py"
+      },
+      "task_id": "024_BernoulliDataDecoder__glue_scglue_default",
+      "task_source": "tasks/level2/024_BernoulliDataDecoder__glue_scglue_default/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "NBDataDecoder",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/glue_scglue_default/task.py"
+      },
+      "task_id": "025_NBDataDecoder__glue_scglue_default",
+      "task_source": "tasks/level2/025_NBDataDecoder__glue_scglue_default/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "DataEncoder",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/glue_scglue_default/task.py"
+      },
+      "task_id": "026_DataEncoder__glue_scglue_default/01_rna_nb_normalized",
+      "task_source": "tasks/level2/026_DataEncoder__glue_scglue_default/01_rna_nb_normalized/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "DataEncoder",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/glue_scglue_default/task.py"
+      },
+      "task_id": "026_DataEncoder__glue_scglue_default/02_atac_without_nb_normalization",
+      "task_source": "tasks/level2/026_DataEncoder__glue_scglue_default/02_atac_without_nb_normalization/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "GraphDecoder",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/glue_scglue_default/task.py"
+      },
+      "task_id": "027_GraphDecoder__glue_scglue_default",
+      "task_source": "tasks/level2/027_GraphDecoder__glue_scglue_default/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "SplitChromDecoderBlock",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/scbutterfly_b_rna_atac/task.py"
+      },
+      "task_id": "028_SplitChromDecoderBlock__scbutterfly_b_rna_atac",
+      "task_source": "tasks/level2/028_SplitChromDecoderBlock__scbutterfly_b_rna_atac/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "SplitChromEncoderBlock",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/scbutterfly_b_rna_atac/task.py"
+      },
+      "task_id": "029_SplitChromEncoderBlock__scbutterfly_b_rna_atac",
+      "task_source": "tasks/level2/029_SplitChromEncoderBlock__scbutterfly_b_rna_atac/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "SingleTranslator",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/scbutterfly_b_rna_atac/task.py"
+      },
+      "task_id": "030_SingleTranslator__scbutterfly_b_rna_atac",
+      "task_source": "tasks/level2/030_SingleTranslator__scbutterfly_b_rna_atac/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "MVCDecoder",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/single_cell_analysis/scgpt_finetune_integration/task.py"
+      },
+      "task_id": "031_MVCDecoder__scgpt_finetune_integration",
+      "task_source": "tasks/level2/031_MVCDecoder__scgpt_finetune_integration/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "MSAModule",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/unified_cross_domain/alphafold3_pytorch_reference/bundle/alphafold3_pytorch/alphafold3.py"
+      },
+      "task_id": "032_MSAModule__alphafold3_pytorch_reference",
+      "task_source": "tasks/level2/032_MSAModule__alphafold3_pytorch_reference/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "DiffusionTransformerLayer",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/unified_cross_domain/boltz1_full_official/bundle/boltz/model/modules/transformers.py"
+      },
+      "task_id": "033_DiffusionTransformerLayer__boltz1_full_official",
+      "task_source": "tasks/level2/033_DiffusionTransformerLayer__boltz1_full_official/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "TensorProductConvLayer",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/drug_discovery_molecular_modeling/diffdock_v1_1_score_official/task.py"
+      },
+      "task_id": "034_TensorProductConvLayer__diffdock_v1_1_score_official",
+      "task_source": "tasks/level2/034_TensorProductConvLayer__diffdock_v1_1_score_official/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "ZBLBasis",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/drug_discovery_molecular_modeling/mace_multireference_official/bundle/mace/modules/radial.py"
+      },
+      "task_id": "035_ZBLBasis__mace_multireference_official",
+      "task_source": "tasks/level2/035_ZBLBasis__mace_multireference_official/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "Contraction",
+        "initialization": {
+          "argument_transforms": {
+            "irrep_out": "e3nn_o3_irreps",
+            "irreps_in": "e3nn_o3_irreps"
+          },
+          "constant_arguments": {
+            "internal_weights": true
+          },
+          "default_dtype_task_argument": "dtype",
+          "drop_task_arguments": [
+            "dtype"
+          ],
+          "mode": "keyword_by_task_constructor_name",
+          "rationale": "The Level-2 wrapper accepts serializable irrep strings and a dtype, then constructs e3nn Irreps under that default dtype before invoking the official Contraction constructor."
+        },
+        "kind": "repository_file",
+        "path": "extraction://parent-models/drug_discovery_molecular_modeling/mace_multireference_official/bundle/mace/modules/symmetric_contraction.py"
+      },
+      "task_id": "036_Contraction__mace_multireference_official",
+      "task_source": "tasks/level2/036_Contraction__mace_multireference_official/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "Attention",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/proteomics/openfold_model_1/bundle/openfold/model/primitives.py"
+      },
+      "task_id": "037_Attention__openfold_model_1/01_msa_row_pair_bias",
+      "task_source": "tasks/level2/037_Attention__openfold_model_1/01_msa_row_pair_bias/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "Attention",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/proteomics/openfold_model_1/bundle/openfold/model/primitives.py"
+      },
+      "task_id": "037_Attention__openfold_model_1/02_msa_column_mask_bias",
+      "task_source": "tasks/level2/037_Attention__openfold_model_1/02_msa_column_mask_bias/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "StructureModule",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/proteomics/openfold_model_1/bundle/openfold/model/structure_module.py"
+      },
+      "task_id": "038_StructureModule__openfold_model_1",
+      "task_source": "tasks/level2/038_StructureModule__openfold_model_1/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "AttentionEdges",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/drug_discovery_molecular_modeling/pocket2mol_vn_official/task.py"
+      },
+      "task_id": "039_AttentionEdges__pocket2mol_vn_official",
+      "task_source": "tasks/level2/039_AttentionEdges__pocket2mol_vn_official/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "MessageModule",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/drug_discovery_molecular_modeling/pocket2mol_vn_official/task.py"
+      },
+      "task_id": "040_MessageModule__pocket2mol_vn_official",
+      "task_source": "tasks/level2/040_MessageModule__pocket2mol_vn_official/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "FrontierLayerVN",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/drug_discovery_molecular_modeling/pocket2mol_vn_official/task.py"
+      },
+      "task_id": "041_FrontierLayerVN__pocket2mol_vn_official",
+      "task_source": "tasks/level2/041_FrontierLayerVN__pocket2mol_vn_official/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "PositionPredictor",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/drug_discovery_molecular_modeling/pocket2mol_vn_official/task.py"
+      },
+      "task_id": "042_PositionPredictor__pocket2mol_vn_official",
+      "task_source": "tasks/level2/042_PositionPredictor__pocket2mol_vn_official/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "EncLayer",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/proteomics/proteinmpnn_v_48_020/task.py"
+      },
+      "task_id": "043_EncLayer__proteinmpnn_v_48_020",
+      "task_source": "tasks/level2/043_EncLayer__proteinmpnn_v_48_020/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "ProteinFeatures",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/proteomics/proteinmpnn_v_48_020/task.py"
+      },
+      "task_id": "044_ProteinFeatures__proteinmpnn_v_48_020",
+      "task_source": "tasks/level2/044_ProteinFeatures__proteinmpnn_v_48_020/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "Str2Str",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/proteomics/rfdiffusion_base_official/task.py"
+      },
+      "task_id": "045_Str2Str__rfdiffusion_base_official",
+      "task_source": "tasks/level2/045_Str2Str__rfdiffusion_base_official/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "MSARowAttentionWithBias",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/proteomics/rfdiffusion_base_official/task.py"
+      },
+      "task_id": "046_MSARowAttentionWithBias__rfdiffusion_base_official",
+      "task_source": "tasks/level2/046_MSARowAttentionWithBias__rfdiffusion_base_official/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "BiasedAxialAttention",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/proteomics/rfdiffusion_base_official/task.py"
+      },
+      "task_id": "047_BiasedAxialAttention__rfdiffusion_base_official/01_row_attention",
+      "task_source": "tasks/level2/047_BiasedAxialAttention__rfdiffusion_base_official/01_row_attention/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "BiasedAxialAttention",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/proteomics/rfdiffusion_base_official/task.py"
+      },
+      "task_id": "047_BiasedAxialAttention__rfdiffusion_base_official/02_column_attention",
+      "task_source": "tasks/level2/047_BiasedAxialAttention__rfdiffusion_base_official/02_column_attention/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "ConvSE3",
+        "kind": "installed_python_module",
+        "module": "se3_transformer.model.layers.convolution"
+      },
+      "task_id": "048_ConvSE3__rfdiffusion_base_official/01_pooled_self_interaction",
+      "task_source": "tasks/level2/048_ConvSE3__rfdiffusion_base_official/01_pooled_self_interaction/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "ConvSE3",
+        "kind": "installed_python_module",
+        "module": "se3_transformer.model.layers.convolution"
+      },
+      "task_id": "048_ConvSE3__rfdiffusion_base_official/02_partial_fusion",
+      "task_source": "tasks/level2/048_ConvSE3__rfdiffusion_base_official/02_partial_fusion/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "DihedralFeatures",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/transcriptomics_rna/rhodesign_ss_official/task.py"
+      },
+      "task_id": "049_DihedralFeatures__rhodesign_ss_official",
+      "task_source": "tasks/level2/049_DihedralFeatures__rhodesign_ss_official/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "GVPGraphEmbedding",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/transcriptomics_rna/rhodesign_ss_official/task.py"
+      },
+      "task_id": "050_GVPGraphEmbedding__rhodesign_ss_official",
+      "task_source": "tasks/level2/050_GVPGraphEmbedding__rhodesign_ss_official/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "RefineNet",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/transcriptomics_rna/rhofold_plus_official/bundle/rhofold/model/structure_module.py"
+      },
+      "task_id": "051_RefineNet__rhofold_plus_official",
+      "task_source": "tasks/level2/051_RefineNet__rhofold_plus_official/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "EquivariantMultiHeadAttention",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/drug_discovery_molecular_modeling/torchmd_net_et_qm9/task.py"
+      },
+      "task_id": "052_EquivariantMultiHeadAttention__torchmd_net_et_qm9",
+      "task_source": "tasks/level2/052_EquivariantMultiHeadAttention__torchmd_net_et_qm9/reference.py"
+    },
+    {
+      "target": {
+        "class_name": "NeighborEmbedding",
+        "kind": "repository_file",
+        "path": "extraction://parent-models/drug_discovery_molecular_modeling/torchmd_net_et_qm9/task.py"
+      },
+      "task_id": "053_NeighborEmbedding__torchmd_net_et_qm9",
+      "task_source": "tasks/level2/053_NeighborEmbedding__torchmd_net_et_qm9/reference.py"
+    }
+  ],
+  "schema_version": 1,
+  "suite": "level2",
+  "task_count": 72
+}

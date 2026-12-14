@@ -1,0 +1,848 @@
+schema_version: 1
+task_id: 038_StructureModule__openfold_model_1
+domain: proteomics
+model:
+  module: task.py
+  class_name: Model
+  initialization:
+    provider: task_function
+    function: get_init_inputs
+generator:
+  module: input_generator.py
+  plan_function: plan_case
+  generate_function: generate_case
+  validate_function: validate_case
+  version: level2-contract-v2
+  settings:
+    generator_kind: declarative
+    arguments:
+    - kind: dict
+      items:
+        msa:
+          kind: tensor
+          shape:
+          - 4
+          - residue_count
+          - 256
+          dtype: float32
+          distribution: activation
+          family_control: representation_distribution
+        pair:
+          kind: tensor
+          shape:
+          - residue_count
+          - residue_count
+          - 128
+          dtype: float32
+          distribution: activation
+          family_control: representation_distribution
+        single:
+          kind: tensor
+          shape:
+          - residue_count
+          - 384
+          dtype: float32
+          distribution: activation
+          family_control: representation_distribution
+    - kind: tensor
+      shape:
+      - residue_count
+      dtype: int64
+      distribution: randint
+      stride:
+      - index_mask_stride
+      low: 0
+      high: 21
+    - kind: scalar
+      value: false
+    - kind: scalar
+      value: true
+    - kind: tensor
+      shape:
+      - residue_count
+      dtype: float32
+      distribution: right_padding_bool_mask
+      stride:
+      - index_mask_stride
+      density_control: mask_density
+    performance_roles:
+    - small
+    - nominal
+    - stress
+    control_role_values:
+      residue_count:
+      - 8
+      - 16
+      - 24
+      msa_depth:
+      - 4
+      msa_width:
+      - 256
+      single_width:
+      - 384
+      pair_width:
+      - 128
+      structure_blocks:
+      - 8
+      ipa_heads:
+      - 12
+      torsion_angle_count:
+      - 7
+      representation_distribution:
+      - normal
+      - uniform
+      - laplace
+      aatype_domain:
+      - uniform_categories
+      - uniform_categories
+      - cyclic_categories
+      sequence_mask:
+      - all_valid
+      - right_padding
+      - right_padding
+      index_mask_stride:
+      - 1
+      - 2
+      - 2
+      mask_density:
+      - 0.0
+      - 0.125
+      - 0.25
+    validation_rules:
+    - kind: integer_range
+      path: args[1]
+      minimum: 0
+      maximum_exclusive: 21
+    - kind: stride
+      path: args[1]
+      value:
+      - index_mask_stride
+    - kind: stride
+      path: args[4]
+      value:
+      - index_mask_stride
+evidence:
+- id: task_source
+  kind: task_source
+  reference: tasks/level2/038_StructureModule__openfold_model_1/reference.py
+  location: Model.forward, get_init_inputs, and retained nominal get_inputs
+  claim: Defines the immutable Level-2 neural workload, constructor configuration, and captured source call signature.
+- id: selected_source
+  kind: official_repository
+  reference: https://github.com/aqlaboratory/openfold
+  location: Selected parent model source target and upstream architecture
+  claim: Exact source closure from the official OpenFold PyTorch model_1 configuration.
+- id: derived_contract
+  kind: benchmark_policy
+  reference: tasks/level2/038_StructureModule__openfold_model_1/input_contract.yaml
+  location: generator.settings and input specifications
+  claim: Records shape equalities, index bounds, aliasing, and cross-field conditions strictly derived from the retained forward.
+- id: sampling_policy
+  kind: benchmark_policy
+  reference: tasks/level2/038_StructureModule__openfold_model_1/input_contract.yaml
+  location: dimension_policies and generator.settings
+  claim: Records bounded small, nominal, and stress choices separately from direct source limits.
+- id: public_initialization
+  kind: task_source
+  reference: tasks/level2/038_StructureModule__openfold_model_1/reference.py
+  location: Model.__init__; level2_benchmark/public_initialization_corrections.json
+  claim: Standalone initialization; source SHA-256 d2eea6452430c9b903a4a457065b65e94c8d8036424fdcd59efcccbee0158c78.
+    Zero final projections remove IPA, rigid-update, transition-residual and angle-residual contributions. Ordinary biases
+    and rigid-geometry constants are preserved. Uses the constructor RNG seed, preserves the forward implementation, and introduces
+    no hidden evaluator parameter overrides.
+dimension_policies:
+- dimension: input_value_domain_distribution
+  status: variable
+  rationale: The input value domain distribution policy is variable; only source-supported controls are exercised. Variable
+    controls for this task are ['residue_count', 'representation_distribution', 'aatype_domain', 'sequence_mask', 'index_mask_stride',
+    'mask_density'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: shape
+  status: variable
+  rationale: The shape policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['residue_count', 'representation_distribution', 'aatype_domain', 'sequence_mask', 'index_mask_stride', 'mask_density'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: batch
+  status: not_applicable
+  rationale: The selected forward has no batch input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: parameter_values
+  status: variable
+  rationale: The parameter values policy is variable; only source-supported controls are exercised. Variable controls for
+    this task are ['residue_count', 'representation_distribution', 'aatype_domain', 'sequence_mask', 'index_mask_stride',
+    'mask_density'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: initialization
+  status: variable
+  rationale: The initialization policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['residue_count', 'representation_distribution', 'aatype_domain', 'sequence_mask', 'index_mask_stride', 'mask_density'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dtype
+  status: fixed
+  rationale: The dtype policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['residue_count', 'representation_distribution', 'aatype_domain', 'sequence_mask', 'index_mask_stride', 'mask_density'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: layout
+  status: variable
+  rationale: The layout policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['residue_count', 'representation_distribution', 'aatype_domain', 'sequence_mask', 'index_mask_stride', 'mask_density'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: mask
+  status: variable
+  rationale: The mask policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['residue_count', 'representation_distribution', 'aatype_domain', 'sequence_mask', 'index_mask_stride', 'mask_density'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: sparsity
+  status: not_applicable
+  rationale: The selected forward has no sparsity input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: raggedness
+  status: mixed
+  rationale: The raggedness policy is mixed; only source-supported controls are exercised. Variable controls for this task
+    are ['residue_count', 'representation_distribution', 'aatype_domain', 'sequence_mask', 'index_mask_stride', 'mask_density'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: token_content
+  status: variable
+  rationale: The token content policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['residue_count', 'representation_distribution', 'aatype_domain', 'sequence_mask', 'index_mask_stride', 'mask_density'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_topology
+  status: not_applicable
+  rationale: The selected forward has no graph topology input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_size
+  status: not_applicable
+  rationale: The selected forward has no graph size input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: geometry
+  status: not_applicable
+  rationale: The selected forward has no geometry input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: transformations
+  status: not_applicable
+  rationale: The selected forward has no transformations input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: noise_corruption
+  status: not_applicable
+  rationale: The selected forward has no noise corruption input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: missingness
+  status: not_applicable
+  rationale: The selected forward has no missingness input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: zero_pattern
+  status: variable
+  rationale: The zero pattern policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['residue_count', 'representation_distribution', 'aatype_domain', 'sequence_mask', 'index_mask_stride', 'mask_density'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dynamic_range
+  status: variable
+  rationale: The dynamic range policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['residue_count', 'representation_distribution', 'aatype_domain', 'sequence_mask', 'index_mask_stride', 'mask_density'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: cross_field_dependencies
+  status: mixed
+  rationale: The cross field dependencies policy is mixed; only source-supported controls are exercised. Variable controls
+    for this task are ['residue_count', 'representation_distribution', 'aatype_domain', 'sequence_mask', 'index_mask_stride',
+    'mask_density'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+controls:
+- name: residue_count
+  category: shape
+  status: variable
+  applies_to:
+  - args[0]['msa']:1
+  - args[0]['pair']:0
+  - args[0]['pair']:1
+  - args[0]['single']:0
+  - args[1]:0
+  - args[4]:0
+  - output:*
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 8
+    - 16
+    - 24
+    exclusions: []
+  nominal: 16
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'residue_count. Direct source constraint: OpenFold StructureModule uses a runtime N_res axis throughout single,
+    pair, residue type, mask, and all outputs. Derived constraint: Pair is square; all eight block outputs stack while preserving
+    N_res. Benchmark sampling policy: 8/16/24 bracket the captured 16-residue workload.'
+- name: msa_depth
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0]['msa']:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 4
+  description: 'msa_depth. Direct source constraint: Captured evoformer_output_dict includes msa [4,L,256]. Derived constraint:
+    StructureModule does not read the msa value, but the retained interface schema carries the source-aligned axis. Benchmark
+    sampling policy: Held fixed because varying an unused axis would not diversify computation.'
+- name: msa_width
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0]['msa']:2
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 256
+  description: 'msa_width. Direct source constraint: Captured MSA representation width is 256. Derived constraint: This retained
+    field is unused by StructureModule.forward. Benchmark sampling policy: Held fixed to the captured dictionary schema.'
+- name: single_width
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0]['single']:1
+  - output:$['states']:2
+  - output:$['single']:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 384
+  description: 'single_width. Direct source constraint: c_s=384. Derived constraint: Structure states and final single representation
+    preserve 384. Benchmark sampling policy: Architecture identity is fixed.'
+- name: pair_width
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0]['pair']:2
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 128
+  description: 'pair_width. Direct source constraint: c_z=128. Derived constraint: IPA pair features consume this width. Benchmark
+    sampling policy: Architecture identity is fixed.'
+- name: structure_blocks
+  category: shape
+  status: fixed
+  applies_to:
+  - output:$['frames']:0
+  - output:$['states']:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 8
+  description: 'structure_blocks. Direct source constraint: no_blocks=8. Derived constraint: Per-block prediction dictionaries
+    are stacked on a new leading axis. Benchmark sampling policy: Architecture identity is fixed.'
+- name: ipa_heads
+  category: shape
+  status: fixed
+  applies_to:
+  - Model.__init__
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 12
+  description: 'ipa_heads. Direct source constraint: no_heads_ipa=12. Derived constraint: IPA attention head geometry is fixed.
+    Benchmark sampling policy: Architecture identity is fixed.'
+- name: torsion_angle_count
+  category: shape
+  status: fixed
+  applies_to:
+  - output:$['angles']:2
+  - output:$['unnormalized_angles']:2
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 7
+  description: 'torsion_angle_count. Direct source constraint: no_angles=7. Derived constraint: AngleResnet emits sine/cosine
+    pairs for seven angles. Benchmark sampling policy: Architecture identity is fixed.'
+- name: representation_distribution
+  category: distribution
+  status: variable
+  applies_to:
+  - args[0]['msa']
+  - args[0]['pair']
+  - args[0]['single']
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - normal
+    - uniform
+    - laplace
+    exclusions: []
+  nominal: uniform
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'representation_distribution. Direct source constraint: The dictionary contains learned neural features. Derived
+    constraint: LayerNorm/IPA operate on finite signed values. Benchmark sampling policy: Use centered families; the unused
+    msa field remains source-shaped.'
+- name: aatype_domain
+  category: token_content
+  status: variable
+  applies_to:
+  - args[1]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - uniform_categories
+    - cyclic_categories
+    exclusions: []
+  nominal: uniform_categories
+  required_coverage:
+  - choice_0
+  - choice_1
+  description: 'aatype_domain. Direct source constraint: Residue-constant tables are indexed by aatype. Derived constraint:
+    IDs outside the 21-row table are invalid. Benchmark sampling policy: Cover standard/special valid IDs without introducing
+    unsupported values.'
+- name: sequence_mask
+  category: mask
+  status: variable
+  applies_to:
+  - args[4]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - all_valid
+    - right_padding
+    exclusions: []
+  nominal: right_padding
+  required_coverage:
+  - choice_0
+  - choice_1
+  description: 'sequence_mask. Direct source constraint: StructureModule mask is a float broadcast multiplier over residues.
+    Derived constraint: All residue-indexed outputs retain positions for masked rows, so shape is unchanged. Benchmark sampling
+    policy: Use the nonempty patterns implemented by the declarative right-padding recipe.'
+- name: index_mask_stride
+  category: layout
+  status: variable
+  applies_to:
+  - args[1]
+  - args[4]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 1
+    - 2
+    exclusions: []
+  nominal: 2
+  required_coverage:
+  - choice_0
+  - choice_1
+  description: 'index_mask_stride. Direct source constraint: Captured get_inputs explicitly uses stride two for aatype and
+    mask. Derived constraint: The source indexing and arithmetic accept both contiguous and this non-overlapping strided layout.
+    Benchmark sampling policy: Exercise contiguous and captured stride-two layouts only.'
+- name: mask_density
+  category: mask
+  status: variable
+  applies_to:
+  - args[4]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: float
+    choices:
+    - 0.0
+    - 0.125
+    - 0.25
+    exclusions: []
+  nominal: 0.125
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'mask_density. Direct source constraint: The source mask is runtime length L. Derived constraint: The existing
+    recipe produces binary values and retains at least one valid residue. Benchmark sampling policy: Use 0, 0.125, and 0.25.'
+distributions:
+- name: representation_distribution
+  family: representation_distribution
+  applies_to:
+  - args[0]['msa']
+  - args[0]['pair']
+  - args[0]['single']
+  parameters:
+    legal_values:
+    - normal
+    - uniform
+    - laplace
+  constraints:
+  - The dictionary contains learned neural features.
+  - Use centered families; the unused msa field remains source-shaped.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: aatype_domain
+  family: aatype_domain
+  applies_to:
+  - args[1]
+  parameters:
+    legal_values:
+    - uniform_categories
+    - cyclic_categories
+  constraints:
+  - Residue-constant tables are indexed by aatype.
+  - Cover standard/special valid IDs without introducing unsupported values.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: sequence_mask
+  family: sequence_mask
+  applies_to:
+  - args[4]
+  parameters:
+    legal_values:
+    - all_valid
+    - right_padding
+    - right_padding
+  constraints:
+  - StructureModule mask is a float broadcast multiplier over residues.
+  - Use the nonempty patterns implemented by the declarative right-padding recipe.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: index_mask_stride
+  family: index_mask_stride
+  applies_to:
+  - args[1]
+  - args[4]
+  parameters:
+    legal_values:
+    - 1
+    - 2
+    - 2
+  constraints:
+  - Captured get_inputs explicitly uses stride two for aatype and mask.
+  - Exercise contiguous and captured stride-two layouts only.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: mask_density
+  family: mask_density
+  applies_to:
+  - args[4]
+  parameters:
+    legal_values:
+    - 0.0
+    - 0.125
+    - 0.25
+  constraints:
+  - The source mask is runtime length L.
+  - Use 0, 0.125, and 0.25.
+  evidence:
+  - task_source
+  - sampling_policy
+input_fields:
+- path: args[0]['msa']
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - 4
+  - residue_count
+  - 256
+  semantics: Retained Evoformer MSA field; not consumed by StructureModule itself.
+  controls:
+  - msa_depth
+  - msa_width
+  - representation_distribution
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[0]['pair']
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - residue_count
+  - residue_count
+  - 128
+  semantics: Pair representation supplied to invariant point attention.
+  controls:
+  - pair_width
+  - representation_distribution
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[0]['single']
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - residue_count
+  - 384
+  semantics: Single representation driving structure updates.
+  controls:
+  - representation_distribution
+  - residue_count
+  - single_width
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[1]
+  kind: tensor
+  dtypes:
+  - int64
+  shape:
+  - residue_count
+  semantics: Residue-type indices for rigid groups and atom14 constants.
+  controls:
+  - aatype_domain
+  - index_mask_stride
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[2]
+  kind: scalar
+  dtypes: []
+  shape: []
+  semantics: _offload_inference=False; no CPU offload/file behavior.
+  controls: []
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[3]
+  kind: scalar
+  dtypes: []
+  shape: []
+  semantics: inplace_safe=True, matching captured inference.
+  controls: []
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[4]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - residue_count
+  semantics: Binary residue validity mask.
+  controls:
+  - index_mask_stride
+  - mask_density
+  - residue_count
+  - sequence_mask
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+structural_invariants:
+- id: openfold_structure_axes
+  description: 'single, aatype, mask, both pair axes, retained msa residue axis, and every output residue axis share residue_count.
+    Evidence: StructureModule.forward contract and dictionary indexing.'
+  validator: linked_structure_residue_axes
+  evidence:
+  - task_source
+- id: openfold_pair_square
+  description: 'The pair representation is [L,L,128]. Evidence: InvariantPointAttention expects pair features for every ordered
+    residue pair.'
+  validator: square_axes:args[0]['pair']:0:1
+  evidence:
+  - task_source
+- id: openfold_aatype_range
+  description: 'All aatype values lie in [0,20]. Evidence: OpenFold residue-constant tensors have 21 residue/special-type
+    rows.'
+  validator: integer_range:args[1]:0:20
+  evidence:
+  - task_source
+- id: openfold_structure_mask
+  description: 'Mask values are exactly 0 or 1 and at least one residue is valid. Evidence: Mask enters IPA as a multiplicative
+    validity field; empty sequences are outside source workload.'
+  validator: binary_mask_any:args[4]
+  evidence:
+  - derived_contract
+evaluation_state:
+  initialization_method: source_implementation
+  vary_initialization_seed: true
+  checkpoint_required: false
+  model_mode: eval
+  forward_randomness: forbidden
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  - public_initialization
+  parameter_overrides: []
+output:
+  structure: dict
+  leaves:
+  - path: $['angles']
+    kind: tensor
+    dtype: float32
+    atol: 1.5e-01
+    rtol: 1.0e-07
+    shape:
+    - 8
+    - residue_count
+    - 7
+    - 2
+    semantics: Normalized sine/cosine torsion-angle predictions for each structure block.
+    allow_nonfinite: false
+  - path: $['frames']
+    kind: tensor
+    dtype: float32
+    atol: 1.5e-01
+    rtol: 1.0e-07
+    shape:
+    - 8
+    - residue_count
+    - 7
+    semantics: Quaternion-plus-translation backbone rigid frames per block.
+    allow_nonfinite: false
+  - path: $['positions']
+    kind: tensor
+    dtype: float32
+    atol: 1.5e-01
+    rtol: 1.0e-07
+    shape:
+    - 8
+    - residue_count
+    - 14
+    - 3
+    semantics: Predicted atom14 coordinates per block.
+    allow_nonfinite: false
+  - path: $['sidechain_frames']
+    kind: tensor
+    dtype: float32
+    atol: 1.5e-01
+    rtol: 1.0e-07
+    shape:
+    - 8
+    - residue_count
+    - 8
+    - 4
+    - 4
+    semantics: Eight rigid-group homogeneous transforms per residue and block.
+    allow_nonfinite: false
+  - path: $['single']
+    kind: tensor
+    dtype: float32
+    atol: 1.5e-01
+    rtol: 1.0e-07
+    shape:
+    - residue_count
+    - 384
+    semantics: Final single representation after the eighth block.
+    allow_nonfinite: false
+  - path: $['states']
+    kind: tensor
+    dtype: float32
+    atol: 1.5e-01
+    rtol: 1.0e-07
+    shape:
+    - 8
+    - residue_count
+    - 384
+    semantics: Per-block structure states.
+    allow_nonfinite: false
+  - path: $['unnormalized_angles']
+    kind: tensor
+    dtype: float32
+    atol: 1.5e-01
+    rtol: 1.0e-07
+    shape:
+    - 8
+    - residue_count
+    - 7
+    - 2
+    semantics: Raw angle-resnet outputs before unit normalization.
+    allow_nonfinite: false
+performance_profile: very_heavy
+unresolved_items: []

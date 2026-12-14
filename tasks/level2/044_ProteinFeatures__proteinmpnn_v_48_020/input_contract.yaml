@@ -1,0 +1,666 @@
+schema_version: 1
+task_id: 044_ProteinFeatures__proteinmpnn_v_48_020
+domain: proteomics
+model:
+  module: task.py
+  class_name: Model
+  initialization:
+    provider: task_function
+    function: get_init_inputs
+generator:
+  module: input_generator.py
+  plan_function: plan_case
+  generate_function: generate_case
+  validate_function: validate_case
+  version: level2-contract-v2
+  settings:
+    generator_kind: proteinmpnn_features
+    arguments:
+    - kind: generated
+      name: backbone_coordinates
+    - kind: generated
+      name: residue_mask
+    - kind: generated
+      name: residue_indices
+    - kind: generated
+      name: chain_labels
+    performance_roles:
+    - small
+    - nominal
+    - stress
+    control_role_values:
+      batch_size:
+      - 1
+      - 1
+      - 2
+      residue_count:
+      - 32
+      - 96
+      - 192
+      neighbor_count:
+      - 32
+      - 48
+      - 48
+      backbone_atom_count:
+      - 4
+      spatial_components:
+      - 3
+      edge_feature_width:
+      - 128
+      rbf_count:
+      - 16
+      backbone_geometry:
+      - idealized_backbone
+      - perturbed_backbone
+      - multi_chain_rigid_transform
+      mask_pattern:
+      - all_valid
+      - right_padding
+      - interior_missing
+      residue_index:
+      - single_chain
+      - single_chain
+      - two_chain_with_gap
+      chain_labels:
+      - one_chain
+      - one_chain
+      - two_chains
+    validation_rules: []
+    neighbor_count_rule: min(48,residue_count)
+    atom_order:
+    - N
+    - CA
+    - C
+    - O
+    geometry: construct nondegenerate peptide-like local frames, add bounded coordinate perturbation, then apply one proper
+      rigid transform per chain
+    mask: binary [B,L], at least two valid residues per represented chain
+    residue_idx: strictly increasing within each chain; use a source-compatible large jump at chain boundaries
+    chain_labels: piecewise constant and aligned to those boundaries
+    expected_neighbors: top-k smallest adjusted CA distances exactly as source _dist
+evidence:
+- id: task_source
+  kind: task_source
+  reference: tasks/level2/044_ProteinFeatures__proteinmpnn_v_48_020/reference.py
+  location: Model.forward, get_init_inputs, and retained nominal get_inputs
+  claim: Defines the immutable Level-2 neural workload, constructor configuration, and captured source call signature.
+- id: selected_source
+  kind: official_repository
+  reference: https://github.com/dauparas/ProteinMPNN
+  location: Selected parent model source target and upstream architecture
+  claim: Exact module extraction from the official ProteinMPNN v_48_020 PyTorch implementation.
+- id: derived_contract
+  kind: benchmark_policy
+  reference: tasks/level2/044_ProteinFeatures__proteinmpnn_v_48_020/input_contract.yaml
+  location: generator.settings and input specifications
+  claim: Records shape equalities, index bounds, aliasing, and cross-field conditions strictly derived from the retained forward.
+- id: sampling_policy
+  kind: benchmark_policy
+  reference: tasks/level2/044_ProteinFeatures__proteinmpnn_v_48_020/input_contract.yaml
+  location: dimension_policies and generator.settings
+  claim: Records bounded small, nominal, and stress choices separately from direct source limits.
+dimension_policies:
+- dimension: input_value_domain_distribution
+  status: variable
+  rationale: The input value domain distribution policy is variable; only source-supported controls are exercised. Variable
+    controls for this task are ['batch_size', 'residue_count', 'neighbor_count', 'backbone_geometry', 'mask_pattern', 'residue_index',
+    'chain_labels'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: shape
+  status: variable
+  rationale: The shape policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['batch_size', 'residue_count', 'neighbor_count', 'backbone_geometry', 'mask_pattern', 'residue_index', 'chain_labels'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: batch
+  status: variable
+  rationale: The batch policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['batch_size', 'residue_count', 'neighbor_count', 'backbone_geometry', 'mask_pattern', 'residue_index', 'chain_labels'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: parameter_values
+  status: variable
+  rationale: The parameter values policy is variable; only source-supported controls are exercised. Variable controls for
+    this task are ['batch_size', 'residue_count', 'neighbor_count', 'backbone_geometry', 'mask_pattern', 'residue_index',
+    'chain_labels'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: initialization
+  status: variable
+  rationale: The initialization policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['batch_size', 'residue_count', 'neighbor_count', 'backbone_geometry', 'mask_pattern', 'residue_index', 'chain_labels'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dtype
+  status: fixed
+  rationale: The dtype policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['batch_size', 'residue_count', 'neighbor_count', 'backbone_geometry', 'mask_pattern', 'residue_index', 'chain_labels'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: layout
+  status: fixed
+  rationale: The layout policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['batch_size', 'residue_count', 'neighbor_count', 'backbone_geometry', 'mask_pattern', 'residue_index', 'chain_labels'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: mask
+  status: variable
+  rationale: The mask policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['batch_size', 'residue_count', 'neighbor_count', 'backbone_geometry', 'mask_pattern', 'residue_index', 'chain_labels'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: sparsity
+  status: not_applicable
+  rationale: The selected forward has no sparsity input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: raggedness
+  status: mixed
+  rationale: The raggedness policy is mixed; only source-supported controls are exercised. Variable controls for this task
+    are ['batch_size', 'residue_count', 'neighbor_count', 'backbone_geometry', 'mask_pattern', 'residue_index', 'chain_labels'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: token_content
+  status: not_applicable
+  rationale: The selected forward has no token content input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_topology
+  status: not_applicable
+  rationale: The selected forward has no graph topology input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_size
+  status: not_applicable
+  rationale: The selected forward has no graph size input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: geometry
+  status: variable
+  rationale: The geometry policy is variable; only source-supported controls are exercised. Variable controls for this task
+    are ['batch_size', 'residue_count', 'neighbor_count', 'backbone_geometry', 'mask_pattern', 'residue_index', 'chain_labels'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: transformations
+  status: variable
+  rationale: The transformations policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['batch_size', 'residue_count', 'neighbor_count', 'backbone_geometry', 'mask_pattern', 'residue_index', 'chain_labels'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: noise_corruption
+  status: not_applicable
+  rationale: The selected forward has no noise corruption input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: missingness
+  status: fixed
+  rationale: The missingness policy is fixed; only source-supported controls are exercised. Variable controls for this task
+    are ['batch_size', 'residue_count', 'neighbor_count', 'backbone_geometry', 'mask_pattern', 'residue_index', 'chain_labels'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: zero_pattern
+  status: variable
+  rationale: The zero pattern policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['batch_size', 'residue_count', 'neighbor_count', 'backbone_geometry', 'mask_pattern', 'residue_index', 'chain_labels'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dynamic_range
+  status: not_applicable
+  rationale: The selected forward has no dynamic range input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: cross_field_dependencies
+  status: mixed
+  rationale: The cross field dependencies policy is mixed; only source-supported controls are exercised. Variable controls
+    for this task are ['batch_size', 'residue_count', 'neighbor_count', 'backbone_geometry', 'mask_pattern', 'residue_index',
+    'chain_labels'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+controls:
+- name: batch_size
+  category: batch
+  status: variable
+  applies_to:
+  - args[0]:0
+  - args[1]:0
+  - args[2]:0
+  - args[3]:0
+  - output:$[0]:0
+  - output:$[1]:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 1
+    - 2
+    exclusions: []
+  nominal: 1
+  required_coverage:
+  - choice_0
+  - choice_1
+  description: 'batch_size. Direct source constraint: ProteinFeatures supports a leading batch. Derived constraint: Feature
+    and neighbor-index outputs preserve it. Benchmark sampling policy: Batch-one source workloads plus batch-two stress.'
+- name: residue_count
+  category: shape
+  status: variable
+  applies_to:
+  - args[0]:1
+  - args[1]:1
+  - args[2]:1
+  - args[3]:1
+  - output:$[0]:1
+  - output:$[1]:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 32
+    - 96
+    - 192
+    exclusions: []
+  nominal: 96
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'residue_count. Direct source constraint: Coordinates and residue metadata share runtime length L. Derived
+    constraint: Output has one K-neighbor row per residue. Benchmark sampling policy: 32/96/192 bracket captured L=96.'
+- name: neighbor_count
+  category: graph_size
+  status: variable
+  applies_to:
+  - output:$[0]:2
+  - output:$[1]:2
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 32
+    - 48
+    exclusions: []
+  nominal: 48
+  required_coverage:
+  - choice_0
+  - choice_1
+  description: 'neighbor_count. Direct source constraint: top_k=48. Derived constraint: K=min(top_k,L). Benchmark sampling
+    policy: Explicit role values follow the source formula.'
+- name: backbone_atom_count
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0]:2
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 4
+  description: 'backbone_atom_count. Direct source constraint: Forward requires x.shape[2:]==(4,3) for N,CA,C,O. Derived constraint:
+    CB is reconstructed from the first three atoms. Benchmark sampling policy: Source feature schema is fixed.'
+- name: spatial_components
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0]:3
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 3
+  description: 'spatial_components. Direct source constraint: Backbone coordinates are Cartesian three-vectors. Derived constraint:
+    All 25 RBF pair types use Euclidean distances. Benchmark sampling policy: Physical dimension is fixed.'
+- name: edge_feature_width
+  category: shape
+  status: fixed
+  applies_to:
+  - output:$[0]:3
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 128
+  description: 'edge_feature_width. Direct source constraint: edge_features=128. Derived constraint: The 416 raw positional/RBF
+    channels project to 128. Benchmark sampling policy: Architecture identity is fixed.'
+- name: rbf_count
+  category: shape
+  status: fixed
+  applies_to:
+  - Model.__init__
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 16
+  description: 'rbf_count. Direct source constraint: num_rbf=16 and 25 atom-pair RBF groups are concatenated. Derived constraint:
+    25*16+16 positional channels feed edge_embedding. Benchmark sampling policy: Architecture identity is fixed.'
+- name: backbone_geometry
+  category: geometry
+  status: variable
+  applies_to:
+  - args[0]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - idealized_backbone
+    - perturbed_backbone
+    - multi_chain_rigid_transform
+    exclusions: []
+  nominal: perturbed_backbone
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'backbone_geometry. Direct source constraint: ProteinFeatures computes CA neighborhoods and 25 inter-atom distance
+    families. Derived constraint: Coincident/all-collinear atoms would reduce geometric diversity; valid local backbone geometry
+    is required. Benchmark sampling policy: Generate idealized chains with bounded perturbations and proper rigid transforms.'
+- name: mask_pattern
+  category: mask
+  status: variable
+  applies_to:
+  - args[1]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - all_valid
+    - right_padding
+    - interior_missing
+    exclusions: []
+  nominal: right_padding
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'mask_pattern. Direct source constraint: _dist multiplies pair distances by mask_i*mask_j. Derived constraint:
+    Invalid residues are sent to adjusted large distances but output shape remains LxK. Benchmark sampling policy: Cover source-supported
+    missingness without empty proteins.'
+- name: residue_index
+  category: input_value
+  status: variable
+  applies_to:
+  - args[2]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - single_chain
+    - two_chain_with_gap
+    exclusions: []
+  nominal: single_chain
+  required_coverage:
+  - choice_0
+  - choice_1
+  description: 'residue_index. Direct source constraint: Relative offsets are clipped/embedded with same-chain indicator.
+    Derived constraint: Index differences and chain_labels jointly define positional encodings. Benchmark sampling policy:
+    Single-chain cases plus stress multi-chain composition.'
+- name: chain_labels
+  category: token_content
+  status: variable
+  applies_to:
+  - args[3]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - one_chain
+    - two_chains
+    exclusions: []
+  nominal: one_chain
+  required_coverage:
+  - choice_0
+  - choice_1
+  description: 'chain_labels. Direct source constraint: same_chain is computed by equality of chain_labels. Derived constraint:
+    Labels must align with residue-index discontinuities and masks. Benchmark sampling policy: Use one chain for small/nominal
+    and one or two chains in stress.'
+distributions:
+- name: backbone_geometry
+  family: backbone_geometry
+  applies_to:
+  - args[0]
+  parameters:
+    legal_values:
+    - idealized_backbone
+    - perturbed_backbone
+    - multi_chain_rigid_transform
+  constraints:
+  - ProteinFeatures computes CA neighborhoods and 25 inter-atom distance families.
+  - Generate idealized chains with bounded perturbations and proper rigid transforms.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: mask_pattern
+  family: mask_pattern
+  applies_to:
+  - args[1]
+  parameters:
+    legal_values:
+    - all_valid
+    - right_padding
+    - interior_missing
+  constraints:
+  - _dist multiplies pair distances by mask_i*mask_j.
+  - Cover source-supported missingness without empty proteins.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: residue_index
+  family: residue_index
+  applies_to:
+  - args[2]
+  parameters:
+    legal_values:
+    - single_chain
+    - two_chain_with_gap
+  constraints:
+  - Relative offsets are clipped/embedded with same-chain indicator.
+  - Single-chain cases plus stress multi-chain composition.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: chain_labels
+  family: chain_labels
+  applies_to:
+  - args[3]
+  parameters:
+    legal_values:
+    - one_chain
+    - two_chains
+  constraints:
+  - same_chain is computed by equality of chain_labels.
+  - Use one chain for small/nominal and one or two chains in stress.
+  evidence:
+  - task_source
+  - sampling_policy
+input_fields:
+- path: args[0]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - batch_size
+  - residue_count
+  - 4
+  - 3
+  semantics: N/CA/C/O backbone coordinates in Angstrom.
+  controls:
+  - backbone_atom_count
+  - backbone_geometry
+  - batch_size
+  - residue_count
+  - spatial_components
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[1]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - batch_size
+  - residue_count
+  semantics: Binary valid-residue mask.
+  controls:
+  - batch_size
+  - mask_pattern
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[2]
+  kind: tensor
+  dtypes:
+  - int64
+  shape:
+  - batch_size
+  - residue_count
+  semantics: Residue indices with source-compatible chain gaps.
+  controls:
+  - batch_size
+  - residue_count
+  - residue_index
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[3]
+  kind: tensor
+  dtypes:
+  - int64
+  shape:
+  - batch_size
+  - residue_count
+  semantics: Chain identity per residue.
+  controls:
+  - batch_size
+  - chain_labels
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+structural_invariants:
+- id: proteinmpnn_backbone_schema
+  description: 'Coordinates are [B,L,4,3] in N/CA/C/O order and are finite/nondegenerate. Evidence: Explicit rank/shape check
+    and atom unpacking in ProteinFeatures.forward.'
+  validator: protein_backbone_geometry
+  evidence:
+  - task_source
+- id: proteinmpnn_metadata_axes
+  description: 'mask, residue_idx, and chain_labels share [B,L] with coordinates. Evidence: Distance masking and positional
+    encoding operations.'
+  validator: same_axes:args[0]:0,1,args[1],args[2],args[3]
+  evidence:
+  - task_source
+- id: proteinmpnn_chain_consistency
+  description: 'chain labels are piecewise constant and residue indices are monotone within each chain with aligned boundary
+    jumps. Evidence: Offset and same_chain are embedded jointly.'
+  validator: chain_residue_index_consistency
+  evidence:
+  - derived_contract
+- id: proteinmpnn_knn_formula
+  description: 'Output e_idx is the source top-k over adjusted CA distances with K=min(48,L). Evidence: ProteinFeatures._dist
+    and returned e_idx.'
+  validator: output_knn_recompute
+  evidence:
+  - task_source
+evaluation_state:
+  initialization_method: source_implementation
+  vary_initialization_seed: true
+  checkpoint_required: false
+  model_mode: eval
+  forward_randomness: forbidden
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  parameter_overrides: []
+output:
+  structure: tuple
+  leaves:
+  - path: $[0]
+    kind: tensor
+    dtype: float32
+    atol: 3.0e-04
+    rtol: 1.0e-07
+    shape:
+    - batch_size
+    - residue_count
+    - neighbor_count
+    - 128
+    semantics: Normalized edge features from 25 distance-RBF groups and relative positional encodings.
+    allow_nonfinite: false
+  - path: $[1]
+    kind: tensor
+    dtype: int64
+    shape:
+    - batch_size
+    - residue_count
+    - neighbor_count
+    semantics: Top-K neighbor residue indices selected from adjusted CA distances.
+    allow_nonfinite: false
+performance_profile: heavy
+unresolved_items: []

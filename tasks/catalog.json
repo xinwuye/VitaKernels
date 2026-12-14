@@ -1,0 +1,2161 @@
+[
+  {
+    "suite": "level1",
+    "task_id": "001_AddMM",
+    "family_id": "001",
+    "family": "AddMM",
+    "domain": "Level-1 matrix operator",
+    "source": "tasks/level1/001_AddMM/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphafold3_pytorch_reference",
+      "alphagenome_pytorch_community",
+      "boltz1_full_official",
+      "borzoi_micro",
+      "caduceus_lm_d128_n2",
+      "deepseed_cgan_ecoli_mpra_3_laco",
+      "diffdock_v1_1_score_official",
+      "dnabert2_117m",
+      "drugban_vanilla",
+      "enformer_official",
+      "esm2_t6_8m",
+      "esm3_sm_open_v1",
+      "evo1_8k_base_official",
+      "geneformer_v1_10m",
+      "glue_scglue_default",
+      "gp_molformer_uniq",
+      "hyenadna_tiny_1k_d256",
+      "isoformer_official",
+      "kpgt_base",
+      "lucaone_gplm",
+      "marsgt_hgt",
+      "molebert_gin_graphpred",
+      "molformer_pubchem_light",
+      "molgpt_moses_unconditional",
+      "msa_transformer_t12_100m",
+      "nicheformer_pretrain",
+      "nucleotide_transformer_v2_50m",
+      "ontoprotein_protbert_mlm",
+      "openfold_model_1",
+      "pocket2mol_vn_official",
+      "progen2_small",
+      "proteinmpnn_v_48_020",
+      "rfamgen_rf00234_cmvae",
+      "rhodesign_ss_official",
+      "rhofold_plus_official",
+      "rinalmo_micro",
+      "rna_fm_t12",
+      "rna_msm_t10",
+      "scbutterfly_b_rna_atac",
+      "scfoundation_mae_autobin",
+      "scgpt_finetune_integration",
+      "scmvp_multiview_attention",
+      "scprotein_stage2_gcn",
+      "sigra_transimg",
+      "splicebert_510nt",
+      "torchmd_net_et_qm9",
+      "uce_4layer",
+      "unimol_molecule_base"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "002_BAddBMM",
+    "family_id": "002",
+    "family": "BAddBMM",
+    "domain": "Level-1 matrix operator",
+    "source": "tasks/level1/002_BAddBMM/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "rhofold_plus_official"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "003_MM",
+    "family_id": "003",
+    "family": "MM",
+    "domain": "Level-1 matrix operator",
+    "source": "tasks/level1/003_MM/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphafold3_pytorch_reference",
+      "alphagenome_pytorch_community",
+      "biot5_plus_base",
+      "boltz1_full_official",
+      "borzoi_micro",
+      "caduceus_lm_d128_n2",
+      "diffdock_v1_1_score_official",
+      "dnabert2_117m",
+      "drugban_vanilla",
+      "enformer_official",
+      "esm2_t6_8m",
+      "esm3_sm_open_v1",
+      "evo1_8k_base_official",
+      "geneformer_v1_10m",
+      "generna_medium_pretraining",
+      "glue_scglue_default",
+      "gp_molformer_uniq",
+      "hyenadna_tiny_1k_d256",
+      "isoformer_official",
+      "kpgt_base",
+      "mace_multireference_official",
+      "marsgt_hgt",
+      "molebert_gin_graphpred",
+      "molformer_pubchem_light",
+      "molgpt_moses_unconditional",
+      "molt5_small",
+      "msa_transformer_t12_100m",
+      "nucleotide_transformer_v2_50m",
+      "ontoprotein_protbert_mlm",
+      "openfold_model_1",
+      "pocket2mol_vn_official",
+      "progen2_small",
+      "proteinmpnn_v_48_020",
+      "rhodesign_ss_official",
+      "rhofold_plus_official",
+      "rinalmo_micro",
+      "rna_fm_t12",
+      "rna_msm_t10",
+      "scfoundation_mae_autobin",
+      "scgpt_finetune_integration",
+      "scprotein_stage2_gcn",
+      "sigra_transimg",
+      "splicebert_510nt",
+      "torchmd_net_et_qm9",
+      "unimol_molecule_base"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "004_BMM",
+    "family_id": "004",
+    "family": "BMM",
+    "domain": "Level-1 matrix operator",
+    "source": "tasks/level1/004_BMM/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphafold3_pytorch_reference",
+      "alphagenome_pytorch_community",
+      "biot5_plus_base",
+      "boltz1_full_official",
+      "borzoi_micro",
+      "diffdock_v1_1_score_official",
+      "dnabert2_117m",
+      "drugban_vanilla",
+      "enformer_official",
+      "esm2_t6_8m",
+      "esm3_sm_open_v1",
+      "geneformer_v1_10m",
+      "generna_medium_pretraining",
+      "gp_molformer_uniq",
+      "isoformer_official",
+      "lucaone_gplm",
+      "mace_multireference_official",
+      "marsgt_hgt",
+      "molformer_pubchem_light",
+      "molgpt_moses_unconditional",
+      "molt5_small",
+      "msa_transformer_t12_100m",
+      "nucleotide_transformer_v2_50m",
+      "ontoprotein_protbert_mlm",
+      "openfold_model_1",
+      "progen2_small",
+      "proteinmpnn_v_48_020",
+      "rhodesign_ss_official",
+      "rhofold_plus_official",
+      "rinalmo_micro",
+      "rna_fm_t12",
+      "rna_msm_t10",
+      "scfoundation_mae_autobin",
+      "scgpt_finetune_integration",
+      "scmvp_multiview_attention",
+      "splicebert_510nt",
+      "unimol_molecule_base"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "005_SumReduction",
+    "family_id": "005",
+    "family": "SumReduction",
+    "domain": "Level-1 reduction operator",
+    "source": "tasks/level1/005_SumReduction/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphafold3_pytorch_reference",
+      "boltz1_full_official",
+      "caduceus_lm_d128_n2",
+      "diffdock_v1_1_score_official",
+      "enformer_official",
+      "esm2_t6_8m",
+      "esm3_sm_open_v1",
+      "evo1_8k_base_official",
+      "glue_scglue_default",
+      "isoformer_official",
+      "kpgt_base",
+      "mace_multireference_official",
+      "marsgt_hgt",
+      "molebert_gin_graphpred",
+      "molformer_pubchem_light",
+      "openfold_model_1",
+      "pocket2mol_vn_official",
+      "proteinmpnn_v_48_020",
+      "rhodesign_ss_official",
+      "rhofold_plus_official",
+      "rinalmo_micro",
+      "rna_fm_t12",
+      "scfoundation_mae_autobin",
+      "scmvp_multiview_attention",
+      "scprotein_stage2_gcn",
+      "sigra_transimg",
+      "torchmd_net_et_qm9",
+      "unimol_molecule_base"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "006_GELU__none",
+    "family_id": "006",
+    "family": "GELU",
+    "domain": "Level-1 pointwise operator",
+    "source": "tasks/level1/006_GELU__none/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "exact",
+    "workload_source_keys": [
+      "alphagenome_pytorch_community",
+      "borzoi_micro",
+      "dnabert2_117m",
+      "esm3_sm_open_v1",
+      "evo1_8k_base_official",
+      "generna_medium_pretraining",
+      "gp_molformer_uniq",
+      "hyenadna_tiny_1k_d256",
+      "kpgt_base",
+      "lucaone_gplm",
+      "marsgt_hgt",
+      "molformer_pubchem_light",
+      "molgpt_moses_unconditional",
+      "nucleotide_transformer_v2_50m",
+      "ontoprotein_protbert_mlm",
+      "proteinmpnn_v_48_020",
+      "rinalmo_micro",
+      "scfoundation_mae_autobin",
+      "splicebert_510nt",
+      "uce_4layer",
+      "unimol_molecule_base"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "006_GELU__tanh",
+    "family_id": "006",
+    "family": "GELU",
+    "domain": "Level-1 pointwise operator",
+    "source": "tasks/level1/006_GELU__tanh/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "tanh",
+    "workload_source_keys": [
+      "alphagenome_pytorch_community",
+      "borzoi_micro",
+      "dnabert2_117m",
+      "esm3_sm_open_v1",
+      "evo1_8k_base_official",
+      "generna_medium_pretraining",
+      "gp_molformer_uniq",
+      "hyenadna_tiny_1k_d256",
+      "kpgt_base",
+      "lucaone_gplm",
+      "marsgt_hgt",
+      "molformer_pubchem_light",
+      "molgpt_moses_unconditional",
+      "nucleotide_transformer_v2_50m",
+      "ontoprotein_protbert_mlm",
+      "proteinmpnn_v_48_020",
+      "rinalmo_micro",
+      "scfoundation_mae_autobin",
+      "splicebert_510nt",
+      "uce_4layer",
+      "unimol_molecule_base"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "007_Exp",
+    "family_id": "007",
+    "family": "Exp",
+    "domain": "Level-1 pointwise operator",
+    "source": "tasks/level1/007_Exp/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphagenome_pytorch_community",
+      "caduceus_lm_d128_n2",
+      "diffdock_v1_1_score_official",
+      "enformer_official",
+      "esm3_sm_open_v1",
+      "evo1_8k_base_official",
+      "glue_scglue_default",
+      "hyenadna_tiny_1k_d256",
+      "isoformer_official",
+      "mace_multireference_official",
+      "pocket2mol_vn_official",
+      "proteinmpnn_v_48_020",
+      "rhodesign_ss_official",
+      "scfoundation_mae_autobin",
+      "scmvp_multiview_attention",
+      "torchmd_net_et_qm9",
+      "unimol_molecule_base"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "008_MeanReduction",
+    "family_id": "008",
+    "family": "MeanReduction",
+    "domain": "Level-1 reduction operator",
+    "source": "tasks/level1/008_MeanReduction/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphagenome_pytorch_community",
+      "biot5_plus_base",
+      "caduceus_lm_d128_n2",
+      "esm2_t6_8m",
+      "molt5_small",
+      "pocket2mol_vn_official",
+      "rhodesign_ss_official",
+      "rhofold_plus_official",
+      "rna_fm_t12",
+      "scgpt_finetune_integration",
+      "unimol_molecule_base"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "009_BatchNorm",
+    "family_id": "009",
+    "family": "BatchNorm",
+    "domain": "Level-1 normalization operator",
+    "source": "tasks/level1/009_BatchNorm/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "borzoi_micro",
+      "drugban_vanilla",
+      "enformer_official",
+      "glue_scglue_default",
+      "isoformer_official",
+      "molebert_gin_graphpred",
+      "rfamgen_rf00234_cmvae",
+      "scbutterfly_b_rna_atac",
+      "scgpt_finetune_integration",
+      "scmvp_multiview_attention"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "010_SiLU",
+    "family_id": "010",
+    "family": "SiLU",
+    "domain": "Level-1 pointwise operator",
+    "source": "tasks/level1/010_SiLU/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphafold3_pytorch_reference",
+      "boltz1_full_official",
+      "caduceus_lm_d128_n2",
+      "esm3_sm_open_v1",
+      "isoformer_official",
+      "mace_multireference_official",
+      "nucleotide_transformer_v2_50m",
+      "rhofold_plus_official",
+      "torchmd_net_et_qm9"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "011_FullyConnectedTensorProduct__diffdock",
+    "family_id": "011",
+    "family": "FullyConnectedTensorProduct",
+    "domain": "Level-1 tensor_product operator",
+    "source": "tasks/level1/011_FullyConnectedTensorProduct__diffdock/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "external weights",
+    "workload_source_keys": [
+      "diffdock_v1_1_score_official",
+      "mace_multireference_official"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "011_FullyConnectedTensorProduct__mace",
+    "family_id": "011",
+    "family": "FullyConnectedTensorProduct",
+    "domain": "Level-1 tensor_product operator",
+    "source": "tasks/level1/011_FullyConnectedTensorProduct__mace/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "internal weights",
+    "workload_source_keys": [
+      "diffdock_v1_1_score_official",
+      "mace_multireference_official"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "012_Pow",
+    "family_id": "012",
+    "family": "Pow",
+    "domain": "Level-1 pointwise operator",
+    "source": "tasks/level1/012_Pow/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphafold3_pytorch_reference",
+      "alphagenome_pytorch_community",
+      "biot5_plus_base",
+      "boltz1_full_official",
+      "caduceus_lm_d128_n2",
+      "diffdock_v1_1_score_official",
+      "enformer_official",
+      "esm3_sm_open_v1",
+      "isoformer_official",
+      "mace_multireference_official",
+      "molt5_small",
+      "openfold_model_1",
+      "pocket2mol_vn_official",
+      "progen2_small",
+      "proteinmpnn_v_48_020",
+      "rhodesign_ss_official",
+      "rhofold_plus_official",
+      "scfoundation_mae_autobin",
+      "scgpt_finetune_integration",
+      "scmvp_multiview_attention",
+      "scprotein_stage2_gcn",
+      "torchmd_net_et_qm9",
+      "unimol_molecule_base"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "013_MaxReduction__value",
+    "family_id": "013",
+    "family": "MaxReduction",
+    "domain": "Level-1 reduction operator",
+    "source": "tasks/level1/013_MaxReduction__value/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "values only",
+    "workload_source_keys": [
+      "boltz1_full_official",
+      "diffdock_v1_1_score_official",
+      "drugban_vanilla",
+      "esm2_t6_8m",
+      "geneformer_v1_10m",
+      "glue_scglue_default",
+      "gp_molformer_uniq",
+      "isoformer_official",
+      "kpgt_base",
+      "molebert_gin_graphpred",
+      "molformer_pubchem_light",
+      "msa_transformer_t12_100m",
+      "nicheformer_pretrain",
+      "nucleotide_transformer_v2_50m",
+      "ontoprotein_protbert_mlm",
+      "pocket2mol_vn_official",
+      "proteinmpnn_v_48_020",
+      "rna_msm_t10",
+      "scfoundation_mae_autobin",
+      "splicebert_510nt"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "013_MaxReduction__value_index",
+    "family_id": "013",
+    "family": "MaxReduction",
+    "domain": "Level-1 reduction operator",
+    "source": "tasks/level1/013_MaxReduction__value_index/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "values and indices",
+    "workload_source_keys": [
+      "boltz1_full_official",
+      "diffdock_v1_1_score_official",
+      "drugban_vanilla",
+      "esm2_t6_8m",
+      "geneformer_v1_10m",
+      "glue_scglue_default",
+      "gp_molformer_uniq",
+      "isoformer_official",
+      "kpgt_base",
+      "molebert_gin_graphpred",
+      "molformer_pubchem_light",
+      "msa_transformer_t12_100m",
+      "nicheformer_pretrain",
+      "nucleotide_transformer_v2_50m",
+      "ontoprotein_protbert_mlm",
+      "pocket2mol_vn_official",
+      "proteinmpnn_v_48_020",
+      "rna_msm_t10",
+      "scfoundation_mae_autobin",
+      "splicebert_510nt"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "014_LinalgVectorNorm",
+    "family_id": "014",
+    "family": "LinalgVectorNorm",
+    "domain": "Level-1 reduction operator",
+    "source": "tasks/level1/014_LinalgVectorNorm/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "boltz1_full_official",
+      "diffdock_v1_1_score_official",
+      "esm3_sm_open_v1",
+      "evo1_8k_base_official",
+      "mace_multireference_official",
+      "openfold_model_1",
+      "pocket2mol_vn_official",
+      "rhodesign_ss_official",
+      "rhofold_plus_official",
+      "scgpt_finetune_integration",
+      "torchmd_net_et_qm9",
+      "uce_4layer"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "015_Norm",
+    "family_id": "015",
+    "family": "Norm",
+    "domain": "Level-1 reduction operator",
+    "source": "tasks/level1/015_Norm/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "drugban_vanilla"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "016_ScatterSum",
+    "family_id": "016",
+    "family": "ScatterSum",
+    "domain": "Level-1 scatter operator",
+    "source": "tasks/level1/016_ScatterSum/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "pocket2mol_vn_official"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "017_ScatterSoftmax",
+    "family_id": "017",
+    "family": "ScatterSoftmax",
+    "domain": "Level-1 scatter operator",
+    "source": "tasks/level1/017_ScatterSoftmax/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "pocket2mol_vn_official"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "018_LayerNorm",
+    "family_id": "018",
+    "family": "LayerNorm",
+    "domain": "Level-1 normalization operator",
+    "source": "tasks/level1/018_LayerNorm/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphafold3_pytorch_reference",
+      "boltz1_full_official",
+      "borzoi_micro",
+      "dnabert2_117m",
+      "enformer_official",
+      "esm2_t6_8m",
+      "esm3_sm_open_v1",
+      "geneformer_v1_10m",
+      "generna_medium_pretraining",
+      "gp_molformer_uniq",
+      "hyenadna_tiny_1k_d256",
+      "isoformer_official",
+      "kpgt_base",
+      "lucaone_gplm",
+      "marsgt_hgt",
+      "molformer_pubchem_light",
+      "molgpt_moses_unconditional",
+      "msa_transformer_t12_100m",
+      "nucleotide_transformer_v2_50m",
+      "ontoprotein_protbert_mlm",
+      "openfold_model_1",
+      "pocket2mol_vn_official",
+      "progen2_small",
+      "proteinmpnn_v_48_020",
+      "rhodesign_ss_official",
+      "rhofold_plus_official",
+      "rinalmo_micro",
+      "rna_fm_t12",
+      "rna_msm_t10",
+      "scfoundation_mae_autobin",
+      "scgpt_finetune_integration",
+      "scmvp_multiview_attention",
+      "splicebert_510nt",
+      "torchmd_net_et_qm9",
+      "uce_4layer",
+      "unimol_molecule_base"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "019_Softmax",
+    "family_id": "019",
+    "family": "Softmax",
+    "domain": "Level-1 reduction operator",
+    "source": "tasks/level1/019_Softmax/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphafold3_pytorch_reference",
+      "alphagenome_pytorch_community",
+      "biot5_plus_base",
+      "boltz1_full_official",
+      "borzoi_micro",
+      "deepseed_cgan_ecoli_mpra_3_laco",
+      "dnabert2_117m",
+      "enformer_official",
+      "esm2_t6_8m",
+      "esm3_sm_open_v1",
+      "geneformer_v1_10m",
+      "generna_medium_pretraining",
+      "glue_scglue_default",
+      "isoformer_official",
+      "kpgt_base",
+      "lucaone_gplm",
+      "marsgt_hgt",
+      "molgpt_moses_unconditional",
+      "molt5_small",
+      "msa_transformer_t12_100m",
+      "nucleotide_transformer_v2_50m",
+      "ontoprotein_protbert_mlm",
+      "openfold_model_1",
+      "pocket2mol_vn_official",
+      "progen2_small",
+      "rhodesign_ss_official",
+      "rhofold_plus_official",
+      "rinalmo_micro",
+      "rna_fm_t12",
+      "rna_msm_t10",
+      "scfoundation_mae_autobin",
+      "scmvp_multiview_attention",
+      "sigra_transimg",
+      "splicebert_510nt",
+      "unimol_molecule_base"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "020_Convolution",
+    "family_id": "020",
+    "family": "Convolution",
+    "domain": "Level-1 convolution operator",
+    "source": "tasks/level1/020_Convolution/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphagenome_pytorch_community",
+      "borzoi_micro",
+      "caduceus_lm_d128_n2",
+      "deepseed_cgan_ecoli_mpra_3_laco",
+      "drugban_vanilla",
+      "enformer_official",
+      "evo1_8k_base_official",
+      "hyenadna_tiny_1k_d256",
+      "isoformer_official",
+      "rfamgen_rf00234_cmvae"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "021_VarReduction",
+    "family_id": "021",
+    "family": "VarReduction",
+    "domain": "Level-1 reduction operator",
+    "source": "tasks/level1/021_VarReduction/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphagenome_pytorch_community",
+      "rhodesign_ss_official",
+      "rhofold_plus_official"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "022_FFTRealToComplex",
+    "family_id": "022",
+    "family": "FFTRealToComplex",
+    "domain": "Level-1 fft operator",
+    "source": "tasks/level1/022_FFTRealToComplex/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "evo1_8k_base_official",
+      "hyenadna_tiny_1k_d256"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "023_Sqrt",
+    "family_id": "023",
+    "family": "Sqrt",
+    "domain": "Level-1 pointwise operator",
+    "source": "tasks/level1/023_Sqrt/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "boltz1_full_official",
+      "diffdock_v1_1_score_official",
+      "openfold_model_1",
+      "proteinmpnn_v_48_020",
+      "rhodesign_ss_official",
+      "rhofold_plus_official",
+      "unimol_molecule_base"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "024_Rsqrt",
+    "family_id": "024",
+    "family": "Rsqrt",
+    "domain": "Level-1 pointwise operator",
+    "source": "tasks/level1/024_Rsqrt/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphagenome_pytorch_community",
+      "biot5_plus_base",
+      "caduceus_lm_d128_n2",
+      "molt5_small",
+      "openfold_model_1"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "025_Cos",
+    "family_id": "025",
+    "family": "Cos",
+    "domain": "Level-1 pointwise operator",
+    "source": "tasks/level1/025_Cos/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphafold3_pytorch_reference",
+      "alphagenome_pytorch_community",
+      "boltz1_full_official",
+      "diffdock_v1_1_score_official",
+      "esm3_sm_open_v1",
+      "isoformer_official",
+      "lucaone_gplm",
+      "molformer_pubchem_light",
+      "nucleotide_transformer_v2_50m",
+      "pocket2mol_vn_official",
+      "progen2_small",
+      "rhodesign_ss_official",
+      "rhofold_plus_official",
+      "torchmd_net_et_qm9"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "026_Sin",
+    "family_id": "026",
+    "family": "Sin",
+    "domain": "Level-1 pointwise operator",
+    "source": "tasks/level1/026_Sin/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphagenome_pytorch_community",
+      "diffdock_v1_1_score_official",
+      "esm3_sm_open_v1",
+      "hyenadna_tiny_1k_d256",
+      "isoformer_official",
+      "lucaone_gplm",
+      "mace_multireference_official",
+      "molformer_pubchem_light",
+      "nucleotide_transformer_v2_50m",
+      "progen2_small",
+      "rhodesign_ss_official",
+      "rhofold_plus_official"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "027_Log",
+    "family_id": "027",
+    "family": "Log",
+    "domain": "Level-1 pointwise operator",
+    "source": "tasks/level1/027_Log/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphafold3_pytorch_reference",
+      "biot5_plus_base",
+      "boltz1_full_official",
+      "enformer_official",
+      "evo1_8k_base_official",
+      "glue_scglue_default",
+      "isoformer_official",
+      "molt5_small",
+      "pocket2mol_vn_official",
+      "scmvp_multiview_attention"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "028_Reciprocal",
+    "family_id": "028",
+    "family": "Reciprocal",
+    "domain": "Level-1 pointwise operator",
+    "source": "tasks/level1/028_Reciprocal/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphafold3_pytorch_reference",
+      "alphagenome_pytorch_community",
+      "boltz1_full_official",
+      "enformer_official",
+      "glue_scglue_default",
+      "isoformer_official",
+      "molformer_pubchem_light",
+      "progen2_small",
+      "scfoundation_mae_autobin"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "029_ArgmaxReduction",
+    "family_id": "029",
+    "family": "ArgmaxReduction",
+    "domain": "Level-1 reduction operator",
+    "source": "tasks/level1/029_ArgmaxReduction/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphafold3_pytorch_reference",
+      "mace_multireference_official",
+      "pocket2mol_vn_official",
+      "scmvp_multiview_attention"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "030_AmaxReduction",
+    "family_id": "030",
+    "family": "AmaxReduction",
+    "domain": "Level-1 reduction operator",
+    "source": "tasks/level1/030_AmaxReduction/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphafold3_pytorch_reference",
+      "enformer_official",
+      "isoformer_official"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "031_FFTComplexToReal",
+    "family_id": "031",
+    "family": "FFTComplexToReal",
+    "domain": "Level-1 fft operator",
+    "source": "tasks/level1/031_FFTComplexToReal/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "evo1_8k_base_official",
+      "hyenadna_tiny_1k_d256"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "032_Cdist",
+    "family_id": "032",
+    "family": "Cdist",
+    "domain": "Level-1 distance operator",
+    "source": "tasks/level1/032_Cdist/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "alphafold3_pytorch_reference",
+      "boltz1_full_official"
+    ]
+  },
+  {
+    "suite": "level1",
+    "task_id": "033_CrossProduct",
+    "family_id": "033",
+    "family": "CrossProduct",
+    "domain": "Level-1 geometry operator",
+    "source": "tasks/level1/033_CrossProduct/reference.py",
+    "performance_reference": "explicit",
+    "configuration": "default",
+    "workload_source_keys": [
+      "proteinmpnn_v_48_020",
+      "rhodesign_ss_official"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "001_T5Attention__biot5_plus_base/01_biot5_decoder_self_first",
+    "family_id": "001",
+    "family": "T5Attention",
+    "domain": "unified_cross_domain",
+    "source": "tasks/level2/001_T5Attention__biot5_plus_base/01_biot5_decoder_self_first/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "BioT5+",
+    "implementation_key": "biot5_plus_base",
+    "configuration": "01_biot5_decoder_self_first",
+    "configuration_model": "BioT5+",
+    "motifs": [
+      "Attention"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "001_T5Attention__biot5_plus_base/02_biot5_decoder_cross",
+    "family_id": "001",
+    "family": "T5Attention",
+    "domain": "unified_cross_domain",
+    "source": "tasks/level2/001_T5Attention__biot5_plus_base/02_biot5_decoder_cross/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "BioT5+",
+    "implementation_key": "biot5_plus_base",
+    "configuration": "02_biot5_decoder_cross",
+    "configuration_model": "BioT5+",
+    "motifs": [
+      "Attention"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "001_T5Attention__biot5_plus_base/03_biot5_encoder_self_first",
+    "family_id": "001",
+    "family": "T5Attention",
+    "domain": "unified_cross_domain",
+    "source": "tasks/level2/001_T5Attention__biot5_plus_base/03_biot5_encoder_self_first/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "BioT5+",
+    "implementation_key": "biot5_plus_base",
+    "configuration": "03_biot5_encoder_self_first",
+    "configuration_model": "BioT5+",
+    "motifs": [
+      "Attention"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "001_T5Attention__biot5_plus_base/04_molt5_decoder_cross",
+    "family_id": "001",
+    "family": "T5Attention",
+    "domain": "drug_discovery_molecular_modeling",
+    "source": "tasks/level2/001_T5Attention__biot5_plus_base/04_molt5_decoder_cross/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "BioT5+",
+    "implementation_key": "biot5_plus_base",
+    "configuration": "04_molt5_decoder_cross",
+    "configuration_model": "MolT5",
+    "motifs": [
+      "Attention"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "001_T5Attention__biot5_plus_base/05_molt5_decoder_self_later",
+    "family_id": "001",
+    "family": "T5Attention",
+    "domain": "drug_discovery_molecular_modeling",
+    "source": "tasks/level2/001_T5Attention__biot5_plus_base/05_molt5_decoder_self_later/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "BioT5+",
+    "implementation_key": "biot5_plus_base",
+    "configuration": "05_molt5_decoder_self_later",
+    "configuration_model": "MolT5",
+    "motifs": [
+      "Attention"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "001_T5Attention__biot5_plus_base/06_molt5_encoder_self_later",
+    "family_id": "001",
+    "family": "T5Attention",
+    "domain": "drug_discovery_molecular_modeling",
+    "source": "tasks/level2/001_T5Attention__biot5_plus_base/06_molt5_encoder_self_later/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "BioT5+",
+    "implementation_key": "biot5_plus_base",
+    "configuration": "06_molt5_encoder_self_later",
+    "configuration_model": "MolT5",
+    "motifs": [
+      "Attention"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "002_MambaMixer__caduceus_lm_d128_n2",
+    "family_id": "002",
+    "family": "MambaMixer",
+    "domain": "genomics",
+    "source": "tasks/level2/002_MambaMixer__caduceus_lm_d128_n2/reference.py",
+    "performance_reference": "community",
+    "parent_model": "Caduceus",
+    "implementation_key": "caduceus_lm_d128_n2",
+    "configuration": "caduceus_lm_d128_n2",
+    "configuration_model": "Caduceus",
+    "motifs": [
+      "Convolution",
+      "State Space Recurrence"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "003_BertSelfAttention__dnabert2_117m",
+    "family_id": "003",
+    "family": "BertSelfAttention",
+    "domain": "genomics",
+    "source": "tasks/level2/003_BertSelfAttention__dnabert2_117m/reference.py",
+    "performance_reference": "community",
+    "parent_model": "DNABERT-2",
+    "implementation_key": "dnabert2_117m",
+    "configuration": "dnabert2_117m",
+    "configuration_model": "DNABERT-2",
+    "motifs": [
+      "Attention"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "004_MultiheadAttention__esm2_t6_8m",
+    "family_id": "004",
+    "family": "MultiheadAttention",
+    "domain": "proteomics",
+    "source": "tasks/level2/004_MultiheadAttention__esm2_t6_8m/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "ESM-2",
+    "implementation_key": "esm2_t6_8m",
+    "configuration": "esm2_t6_8m",
+    "configuration_model": "ESM-2",
+    "motifs": [
+      "Attention"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "005_AttentionBlock__evo1_8k_base_official",
+    "family_id": "005",
+    "family": "AttentionBlock",
+    "domain": "unified_cross_domain",
+    "source": "tasks/level2/005_AttentionBlock__evo1_8k_base_official/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "Evo",
+    "implementation_key": "evo1_8k_base_official",
+    "configuration": "evo1_8k_base_official",
+    "configuration_model": "Evo",
+    "motifs": [
+      "Attention",
+      "Feedforward Networks",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "006_ParallelHyenaFilter__evo1_8k_base_official",
+    "family_id": "006",
+    "family": "ParallelHyenaFilter",
+    "domain": "unified_cross_domain",
+    "source": "tasks/level2/006_ParallelHyenaFilter__evo1_8k_base_official/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "Evo",
+    "implementation_key": "evo1_8k_base_official",
+    "configuration": "evo1_8k_base_official",
+    "configuration_model": "Evo",
+    "motifs": [
+      "Convolution"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "007_HyenaOperator__hyenadna_tiny_1k_d256",
+    "family_id": "007",
+    "family": "HyenaOperator",
+    "domain": "genomics",
+    "source": "tasks/level2/007_HyenaOperator__hyenadna_tiny_1k_d256/reference.py",
+    "performance_reference": "community",
+    "parent_model": "HyenaDNA",
+    "implementation_key": "hyenadna_tiny_1k_d256",
+    "configuration": "hyenadna_tiny_1k_d256",
+    "configuration_model": "HyenaDNA",
+    "motifs": [
+      "Feedforward Networks",
+      "Convolution"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "008_ProGenAttention__progen2_small",
+    "family_id": "008",
+    "family": "ProGenAttention",
+    "domain": "proteomics",
+    "source": "tasks/level2/008_ProGenAttention__progen2_small/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "ProGen2",
+    "implementation_key": "progen2_small",
+    "configuration": "progen2_small",
+    "configuration_model": "ProGen2",
+    "motifs": [
+      "Attention"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "009_FastAttention__scfoundation_mae_autobin",
+    "family_id": "009",
+    "family": "FastAttention",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/009_FastAttention__scfoundation_mae_autobin/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "scFoundation",
+    "implementation_key": "scfoundation_mae_autobin",
+    "configuration": "scfoundation_mae_autobin",
+    "configuration_model": "scFoundation",
+    "motifs": [
+      "Attention"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "010_ParallelGatedMLP__evo1_8k_base_official",
+    "family_id": "010",
+    "family": "ParallelGatedMLP",
+    "domain": "unified_cross_domain",
+    "source": "tasks/level2/010_ParallelGatedMLP__evo1_8k_base_official/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "Evo",
+    "implementation_key": "evo1_8k_base_official",
+    "configuration": "evo1_8k_base_official",
+    "configuration_model": "Evo",
+    "motifs": [
+      "Feedforward Networks"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "011_MHABlock__alphagenome_pytorch_community",
+    "family_id": "011",
+    "family": "MHABlock",
+    "domain": "genomics",
+    "source": "tasks/level2/011_MHABlock__alphagenome_pytorch_community/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "AlphaGenome",
+    "implementation_key": "alphagenome_pytorch_community",
+    "configuration": "alphagenome_pytorch_community",
+    "configuration_model": "AlphaGenome",
+    "motifs": [
+      "Attention",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "012_SequenceToPairBlock__alphagenome_pytorch_community",
+    "family_id": "012",
+    "family": "SequenceToPairBlock",
+    "domain": "genomics",
+    "source": "tasks/level2/012_SequenceToPairBlock__alphagenome_pytorch_community/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "AlphaGenome",
+    "implementation_key": "alphagenome_pytorch_community",
+    "configuration": "alphagenome_pytorch_community",
+    "configuration_model": "AlphaGenome",
+    "motifs": [
+      "Feedforward Networks",
+      "Tensor Interactions",
+      "Pooling",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "013_BANLayer__drugban_vanilla",
+    "family_id": "013",
+    "family": "BANLayer",
+    "domain": "drug_discovery_molecular_modeling",
+    "source": "tasks/level2/013_BANLayer__drugban_vanilla/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "DrugBAN",
+    "implementation_key": "drugban_vanilla",
+    "configuration": "drugban_vanilla",
+    "configuration_model": "DrugBAN",
+    "motifs": [
+      "Attention",
+      "Feedforward Networks",
+      "Tensor Interactions",
+      "Pooling",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "014_MultiheadAttention__enformer_official",
+    "family_id": "014",
+    "family": "MultiheadAttention",
+    "domain": "genomics",
+    "source": "tasks/level2/014_MultiheadAttention__enformer_official/reference.py",
+    "performance_reference": "community",
+    "parent_model": "Enformer",
+    "implementation_key": "enformer_official",
+    "configuration": "enformer_official",
+    "configuration_model": "Enformer",
+    "motifs": [
+      "Attention"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "015_ESMStyleLayer__isoformer_official",
+    "family_id": "015",
+    "family": "ESMStyleLayer",
+    "domain": "unified_cross_domain",
+    "source": "tasks/level2/015_ESMStyleLayer__isoformer_official/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "Isoformer",
+    "implementation_key": "isoformer_official",
+    "configuration": "isoformer_official",
+    "configuration_model": "Isoformer",
+    "motifs": [
+      "Attention",
+      "Feedforward Networks",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "016_TripletTransformer__kpgt_base",
+    "family_id": "016",
+    "family": "TripletTransformer",
+    "domain": "drug_discovery_molecular_modeling",
+    "source": "tasks/level2/016_TripletTransformer__kpgt_base/reference.py",
+    "performance_reference": "community",
+    "parent_model": "KPGT",
+    "implementation_key": "kpgt_base",
+    "configuration": "kpgt_base",
+    "configuration_model": "KPGT",
+    "motifs": [
+      "Attention",
+      "Feedforward Networks",
+      "Graph Message Passing",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "017_HGTConv__marsgt_hgt",
+    "family_id": "017",
+    "family": "HGTConv",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/017_HGTConv__marsgt_hgt/reference.py",
+    "performance_reference": "community",
+    "parent_model": "MarsGT",
+    "implementation_key": "marsgt_hgt",
+    "configuration": "marsgt_hgt",
+    "configuration_model": "MarsGT",
+    "motifs": [
+      "Attention",
+      "Feedforward Networks",
+      "Graph Message Passing",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "018_GINConv__molebert_gin_graphpred",
+    "family_id": "018",
+    "family": "GINConv",
+    "domain": "drug_discovery_molecular_modeling",
+    "source": "tasks/level2/018_GINConv__molebert_gin_graphpred/reference.py",
+    "performance_reference": "community",
+    "parent_model": "Mole-BERT",
+    "implementation_key": "molebert_gin_graphpred",
+    "configuration": "molebert_gin_graphpred",
+    "configuration_model": "Mole-BERT",
+    "motifs": [
+      "Feedforward Networks",
+      "Graph Message Passing"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "019_MultiDecoderNbSelfAttention__scmvp_multiview_attention",
+    "family_id": "019",
+    "family": "MultiDecoderNbSelfAttention",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/019_MultiDecoderNbSelfAttention__scmvp_multiview_attention/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "scMVP",
+    "implementation_key": "scmvp_multiview_attention",
+    "configuration": "scmvp_multiview_attention",
+    "configuration_model": "scMVP",
+    "motifs": [
+      "Attention",
+      "Feedforward Networks",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "020_GCNConv__scprotein_stage2_gcn",
+    "family_id": "020",
+    "family": "GCNConv",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/020_GCNConv__scprotein_stage2_gcn/reference.py",
+    "performance_reference": "community",
+    "parent_model": "scPROTEIN",
+    "implementation_key": "scprotein_stage2_gcn",
+    "configuration": "scprotein_stage2_gcn",
+    "configuration_model": "scPROTEIN",
+    "motifs": [
+      "Graph Message Passing"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "021_TransformerConv__sigra_transimg/01_in512_out64",
+    "family_id": "021",
+    "family": "TransformerConv",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/021_TransformerConv__sigra_transimg/01_in512_out64/reference.py",
+    "performance_reference": "community",
+    "parent_model": "SiGra",
+    "implementation_key": "sigra_transimg",
+    "configuration": "01_in512_out64",
+    "configuration_model": "SiGra",
+    "motifs": [
+      "Attention",
+      "Graph Message Passing"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "021_TransformerConv__sigra_transimg/02_in30_out512",
+    "family_id": "021",
+    "family": "TransformerConv",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/021_TransformerConv__sigra_transimg/02_in30_out512/reference.py",
+    "performance_reference": "community",
+    "parent_model": "SiGra",
+    "implementation_key": "sigra_transimg",
+    "configuration": "02_in30_out512",
+    "configuration_model": "SiGra",
+    "motifs": [
+      "Attention",
+      "Graph Message Passing"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "021_TransformerConv__sigra_transimg/03_in64_out512",
+    "family_id": "021",
+    "family": "TransformerConv",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/021_TransformerConv__sigra_transimg/03_in64_out512/reference.py",
+    "performance_reference": "community",
+    "parent_model": "SiGra",
+    "implementation_key": "sigra_transimg",
+    "configuration": "03_in64_out512",
+    "configuration_model": "SiGra",
+    "motifs": [
+      "Attention",
+      "Graph Message Passing"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "021_TransformerConv__sigra_transimg/04_in512_out30",
+    "family_id": "021",
+    "family": "TransformerConv",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/021_TransformerConv__sigra_transimg/04_in512_out30/reference.py",
+    "performance_reference": "community",
+    "parent_model": "SiGra",
+    "implementation_key": "sigra_transimg",
+    "configuration": "04_in512_out30",
+    "configuration_model": "SiGra",
+    "motifs": [
+      "Attention",
+      "Graph Message Passing"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "021_TransformerConv__sigra_transimg/05_in32_out512",
+    "family_id": "021",
+    "family": "TransformerConv",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/021_TransformerConv__sigra_transimg/05_in32_out512/reference.py",
+    "performance_reference": "community",
+    "parent_model": "SiGra",
+    "implementation_key": "sigra_transimg",
+    "configuration": "05_in32_out512",
+    "configuration_model": "SiGra",
+    "motifs": [
+      "Attention",
+      "Graph Message Passing"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "021_TransformerConv__sigra_transimg/06_in60_out30",
+    "family_id": "021",
+    "family": "TransformerConv",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/021_TransformerConv__sigra_transimg/06_in60_out30/reference.py",
+    "performance_reference": "community",
+    "parent_model": "SiGra",
+    "implementation_key": "sigra_transimg",
+    "configuration": "06_in60_out30",
+    "configuration_model": "SiGra",
+    "motifs": [
+      "Attention",
+      "Graph Message Passing"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "021_TransformerConv__sigra_transimg/07_in30_out30",
+    "family_id": "021",
+    "family": "TransformerConv",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/021_TransformerConv__sigra_transimg/07_in30_out30/reference.py",
+    "performance_reference": "community",
+    "parent_model": "SiGra",
+    "implementation_key": "sigra_transimg",
+    "configuration": "07_in30_out30",
+    "configuration_model": "SiGra",
+    "motifs": [
+      "Attention",
+      "Graph Message Passing"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "022_StandardizedConv1d__alphagenome_pytorch_community/01_c768_to_c768_l8192",
+    "family_id": "022",
+    "family": "StandardizedConv1d",
+    "domain": "genomics",
+    "source": "tasks/level2/022_StandardizedConv1d__alphagenome_pytorch_community/01_c768_to_c768_l8192/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "AlphaGenome",
+    "implementation_key": "alphagenome_pytorch_community",
+    "configuration": "01_c768_to_c768_l8192",
+    "configuration_model": "AlphaGenome",
+    "motifs": [
+      "Convolution",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "022_StandardizedConv1d__alphagenome_pytorch_community/02_c1152_to_c1024_l1024",
+    "family_id": "022",
+    "family": "StandardizedConv1d",
+    "domain": "genomics",
+    "source": "tasks/level2/022_StandardizedConv1d__alphagenome_pytorch_community/02_c1152_to_c1024_l1024/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "AlphaGenome",
+    "implementation_key": "alphagenome_pytorch_community",
+    "configuration": "02_c1152_to_c1024_l1024",
+    "configuration_model": "AlphaGenome",
+    "motifs": [
+      "Convolution",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "022_StandardizedConv1d__alphagenome_pytorch_community/03_c1024_to_c1152_l1024",
+    "family_id": "022",
+    "family": "StandardizedConv1d",
+    "domain": "genomics",
+    "source": "tasks/level2/022_StandardizedConv1d__alphagenome_pytorch_community/03_c1024_to_c1152_l1024/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "AlphaGenome",
+    "implementation_key": "alphagenome_pytorch_community",
+    "configuration": "03_c1024_to_c1152_l1024",
+    "configuration_model": "AlphaGenome",
+    "motifs": [
+      "Convolution",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "022_StandardizedConv1d__alphagenome_pytorch_community/04_c1152_to_c1152_l1024",
+    "family_id": "022",
+    "family": "StandardizedConv1d",
+    "domain": "genomics",
+    "source": "tasks/level2/022_StandardizedConv1d__alphagenome_pytorch_community/04_c1152_to_c1152_l1024/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "AlphaGenome",
+    "implementation_key": "alphagenome_pytorch_community",
+    "configuration": "04_c1152_to_c1152_l1024",
+    "configuration_model": "AlphaGenome",
+    "motifs": [
+      "Convolution",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "023_SoftmaxPooling1D__enformer_official/01_length196608",
+    "family_id": "023",
+    "family": "SoftmaxPooling1D",
+    "domain": "genomics",
+    "source": "tasks/level2/023_SoftmaxPooling1D__enformer_official/01_length196608/reference.py",
+    "performance_reference": "community",
+    "parent_model": "Enformer",
+    "implementation_key": "enformer_official",
+    "configuration": "01_length196608",
+    "configuration_model": "Enformer",
+    "motifs": [
+      "Pooling"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "023_SoftmaxPooling1D__enformer_official/02_length98304",
+    "family_id": "023",
+    "family": "SoftmaxPooling1D",
+    "domain": "genomics",
+    "source": "tasks/level2/023_SoftmaxPooling1D__enformer_official/02_length98304/reference.py",
+    "performance_reference": "community",
+    "parent_model": "Enformer",
+    "implementation_key": "enformer_official",
+    "configuration": "02_length98304",
+    "configuration_model": "Enformer",
+    "motifs": [
+      "Pooling"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "024_BernoulliDataDecoder__glue_scglue_default",
+    "family_id": "024",
+    "family": "BernoulliDataDecoder",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/024_BernoulliDataDecoder__glue_scglue_default/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "SCGLUE",
+    "implementation_key": "glue_scglue_default",
+    "configuration": "glue_scglue_default",
+    "configuration_model": "SCGLUE",
+    "motifs": [
+      "Tensor Interactions"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "025_NBDataDecoder__glue_scglue_default",
+    "family_id": "025",
+    "family": "NBDataDecoder",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/025_NBDataDecoder__glue_scglue_default/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "SCGLUE",
+    "implementation_key": "glue_scglue_default",
+    "configuration": "glue_scglue_default",
+    "configuration_model": "SCGLUE",
+    "motifs": [
+      "Tensor Interactions",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "026_DataEncoder__glue_scglue_default/01_rna_nb_normalized",
+    "family_id": "026",
+    "family": "DataEncoder",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/026_DataEncoder__glue_scglue_default/01_rna_nb_normalized/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "SCGLUE",
+    "implementation_key": "glue_scglue_default",
+    "configuration": "01_rna_nb_normalized",
+    "configuration_model": "SCGLUE",
+    "motifs": [
+      "Feedforward Networks",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "026_DataEncoder__glue_scglue_default/02_atac_without_nb_normalization",
+    "family_id": "026",
+    "family": "DataEncoder",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/026_DataEncoder__glue_scglue_default/02_atac_without_nb_normalization/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "SCGLUE",
+    "implementation_key": "glue_scglue_default",
+    "configuration": "02_atac_without_nb_normalization",
+    "configuration_model": "SCGLUE",
+    "motifs": [
+      "Feedforward Networks",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "027_GraphDecoder__glue_scglue_default",
+    "family_id": "027",
+    "family": "GraphDecoder",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/027_GraphDecoder__glue_scglue_default/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "SCGLUE",
+    "implementation_key": "glue_scglue_default",
+    "configuration": "glue_scglue_default",
+    "configuration_model": "SCGLUE",
+    "motifs": [
+      "Tensor Interactions"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "028_SplitChromDecoderBlock__scbutterfly_b_rna_atac",
+    "family_id": "028",
+    "family": "SplitChromDecoderBlock",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/028_SplitChromDecoderBlock__scbutterfly_b_rna_atac/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "scButterfly",
+    "implementation_key": "scbutterfly_b_rna_atac",
+    "configuration": "scbutterfly_b_rna_atac",
+    "configuration_model": "scButterfly",
+    "motifs": [
+      "Feedforward Networks",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "029_SplitChromEncoderBlock__scbutterfly_b_rna_atac",
+    "family_id": "029",
+    "family": "SplitChromEncoderBlock",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/029_SplitChromEncoderBlock__scbutterfly_b_rna_atac/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "scButterfly",
+    "implementation_key": "scbutterfly_b_rna_atac",
+    "configuration": "scbutterfly_b_rna_atac",
+    "configuration_model": "scButterfly",
+    "motifs": [
+      "Feedforward Networks",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "030_SingleTranslator__scbutterfly_b_rna_atac",
+    "family_id": "030",
+    "family": "SingleTranslator",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/030_SingleTranslator__scbutterfly_b_rna_atac/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "scButterfly",
+    "implementation_key": "scbutterfly_b_rna_atac",
+    "configuration": "scbutterfly_b_rna_atac",
+    "configuration_model": "scButterfly",
+    "motifs": [
+      "Feedforward Networks",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "031_MVCDecoder__scgpt_finetune_integration",
+    "family_id": "031",
+    "family": "MVCDecoder",
+    "domain": "single_cell_analysis",
+    "source": "tasks/level2/031_MVCDecoder__scgpt_finetune_integration/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "scGPT",
+    "implementation_key": "scgpt_finetune_integration",
+    "configuration": "scgpt_finetune_integration",
+    "configuration_model": "scGPT",
+    "motifs": [
+      "Feedforward Networks",
+      "Tensor Interactions"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "032_MSAModule__alphafold3_pytorch_reference",
+    "family_id": "032",
+    "family": "MSAModule",
+    "domain": "unified_cross_domain",
+    "source": "tasks/level2/032_MSAModule__alphafold3_pytorch_reference/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "AlphaFold3",
+    "implementation_key": "alphafold3_pytorch_reference",
+    "configuration": "alphafold3_pytorch_reference",
+    "configuration_model": "AlphaFold3",
+    "motifs": [
+      "Attention",
+      "Feedforward Networks",
+      "Tensor Interactions",
+      "Pooling",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "033_DiffusionTransformerLayer__boltz1_full_official",
+    "family_id": "033",
+    "family": "DiffusionTransformerLayer",
+    "domain": "unified_cross_domain",
+    "source": "tasks/level2/033_DiffusionTransformerLayer__boltz1_full_official/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "Boltz-1",
+    "implementation_key": "boltz1_full_official",
+    "configuration": "boltz1_full_official",
+    "configuration_model": "Boltz-1",
+    "motifs": [
+      "Attention",
+      "Feedforward Networks",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "034_TensorProductConvLayer__diffdock_v1_1_score_official",
+    "family_id": "034",
+    "family": "TensorProductConvLayer",
+    "domain": "drug_discovery_molecular_modeling",
+    "source": "tasks/level2/034_TensorProductConvLayer__diffdock_v1_1_score_official/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "DiffDock",
+    "implementation_key": "diffdock_v1_1_score_official",
+    "configuration": "diffdock_v1_1_score_official",
+    "configuration_model": "DiffDock",
+    "motifs": [
+      "Feedforward Networks",
+      "Graph Message Passing",
+      "Tensor Interactions",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "035_ZBLBasis__mace_multireference_official",
+    "family_id": "035",
+    "family": "ZBLBasis",
+    "domain": "drug_discovery_molecular_modeling",
+    "source": "tasks/level2/035_ZBLBasis__mace_multireference_official/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "MACE",
+    "implementation_key": "mace_multireference_official",
+    "configuration": "mace_multireference_official",
+    "configuration_model": "MACE",
+    "motifs": [
+      "Graph Message Passing",
+      "Geometric Operations"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "036_Contraction__mace_multireference_official",
+    "family_id": "036",
+    "family": "Contraction",
+    "domain": "drug_discovery_molecular_modeling",
+    "source": "tasks/level2/036_Contraction__mace_multireference_official/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "MACE",
+    "implementation_key": "mace_multireference_official",
+    "configuration": "mace_multireference_official",
+    "configuration_model": "MACE",
+    "motifs": [
+      "Tensor Interactions"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "037_Attention__openfold_model_1/01_msa_row_pair_bias",
+    "family_id": "037",
+    "family": "Attention",
+    "domain": "proteomics",
+    "source": "tasks/level2/037_Attention__openfold_model_1/01_msa_row_pair_bias/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "OpenFold",
+    "implementation_key": "openfold_model_1",
+    "configuration": "01_msa_row_pair_bias",
+    "configuration_model": "OpenFold",
+    "motifs": [
+      "Attention"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "037_Attention__openfold_model_1/02_msa_column_mask_bias",
+    "family_id": "037",
+    "family": "Attention",
+    "domain": "proteomics",
+    "source": "tasks/level2/037_Attention__openfold_model_1/02_msa_column_mask_bias/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "OpenFold",
+    "implementation_key": "openfold_model_1",
+    "configuration": "02_msa_column_mask_bias",
+    "configuration_model": "OpenFold",
+    "motifs": [
+      "Attention"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "038_StructureModule__openfold_model_1",
+    "family_id": "038",
+    "family": "StructureModule",
+    "domain": "proteomics",
+    "source": "tasks/level2/038_StructureModule__openfold_model_1/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "OpenFold",
+    "implementation_key": "openfold_model_1",
+    "configuration": "openfold_model_1",
+    "configuration_model": "OpenFold",
+    "motifs": [
+      "Attention",
+      "Feedforward Networks",
+      "Geometric Operations",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "039_AttentionEdges__pocket2mol_vn_official",
+    "family_id": "039",
+    "family": "AttentionEdges",
+    "domain": "drug_discovery_molecular_modeling",
+    "source": "tasks/level2/039_AttentionEdges__pocket2mol_vn_official/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "Pocket2Mol",
+    "implementation_key": "pocket2mol_vn_official",
+    "configuration": "pocket2mol_vn_official",
+    "configuration_model": "Pocket2Mol",
+    "motifs": [
+      "Attention",
+      "Feedforward Networks",
+      "Graph Message Passing",
+      "Geometric Operations",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "040_MessageModule__pocket2mol_vn_official",
+    "family_id": "040",
+    "family": "MessageModule",
+    "domain": "drug_discovery_molecular_modeling",
+    "source": "tasks/level2/040_MessageModule__pocket2mol_vn_official/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "Pocket2Mol",
+    "implementation_key": "pocket2mol_vn_official",
+    "configuration": "pocket2mol_vn_official",
+    "configuration_model": "Pocket2Mol",
+    "motifs": [
+      "Feedforward Networks",
+      "Graph Message Passing",
+      "Geometric Operations"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "041_FrontierLayerVN__pocket2mol_vn_official",
+    "family_id": "041",
+    "family": "FrontierLayerVN",
+    "domain": "drug_discovery_molecular_modeling",
+    "source": "tasks/level2/041_FrontierLayerVN__pocket2mol_vn_official/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "Pocket2Mol",
+    "implementation_key": "pocket2mol_vn_official",
+    "configuration": "pocket2mol_vn_official",
+    "configuration_model": "Pocket2Mol",
+    "motifs": [
+      "Feedforward Networks",
+      "Geometric Operations"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "042_PositionPredictor__pocket2mol_vn_official",
+    "family_id": "042",
+    "family": "PositionPredictor",
+    "domain": "drug_discovery_molecular_modeling",
+    "source": "tasks/level2/042_PositionPredictor__pocket2mol_vn_official/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "Pocket2Mol",
+    "implementation_key": "pocket2mol_vn_official",
+    "configuration": "pocket2mol_vn_official",
+    "configuration_model": "Pocket2Mol",
+    "motifs": [
+      "Feedforward Networks",
+      "Geometric Operations",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "043_EncLayer__proteinmpnn_v_48_020",
+    "family_id": "043",
+    "family": "EncLayer",
+    "domain": "proteomics",
+    "source": "tasks/level2/043_EncLayer__proteinmpnn_v_48_020/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "ProteinMPNN",
+    "implementation_key": "proteinmpnn_v_48_020",
+    "configuration": "proteinmpnn_v_48_020",
+    "configuration_model": "ProteinMPNN",
+    "motifs": [
+      "Feedforward Networks",
+      "Graph Message Passing",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "044_ProteinFeatures__proteinmpnn_v_48_020",
+    "family_id": "044",
+    "family": "ProteinFeatures",
+    "domain": "proteomics",
+    "source": "tasks/level2/044_ProteinFeatures__proteinmpnn_v_48_020/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "ProteinMPNN",
+    "implementation_key": "proteinmpnn_v_48_020",
+    "configuration": "proteinmpnn_v_48_020",
+    "configuration_model": "ProteinMPNN",
+    "motifs": [
+      "Geometric Operations",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "045_Str2Str__rfdiffusion_base_official",
+    "family_id": "045",
+    "family": "Str2Str",
+    "domain": "proteomics",
+    "source": "tasks/level2/045_Str2Str__rfdiffusion_base_official/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "RFdiffusion",
+    "implementation_key": "rfdiffusion_base_official",
+    "configuration": "rfdiffusion_base_official",
+    "configuration_model": "RFdiffusion",
+    "motifs": [
+      "Attention",
+      "Feedforward Networks",
+      "Graph Message Passing",
+      "Tensor Interactions",
+      "Geometric Operations",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "046_MSARowAttentionWithBias__rfdiffusion_base_official",
+    "family_id": "046",
+    "family": "MSARowAttentionWithBias",
+    "domain": "proteomics",
+    "source": "tasks/level2/046_MSARowAttentionWithBias__rfdiffusion_base_official/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "RFdiffusion",
+    "implementation_key": "rfdiffusion_base_official",
+    "configuration": "rfdiffusion_base_official",
+    "configuration_model": "RFdiffusion",
+    "motifs": [
+      "Attention",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "047_BiasedAxialAttention__rfdiffusion_base_official/01_row_attention",
+    "family_id": "047",
+    "family": "BiasedAxialAttention",
+    "domain": "proteomics",
+    "source": "tasks/level2/047_BiasedAxialAttention__rfdiffusion_base_official/01_row_attention/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "RFdiffusion",
+    "implementation_key": "rfdiffusion_base_official",
+    "configuration": "01_row_attention",
+    "configuration_model": "RFdiffusion",
+    "motifs": [
+      "Attention",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "047_BiasedAxialAttention__rfdiffusion_base_official/02_column_attention",
+    "family_id": "047",
+    "family": "BiasedAxialAttention",
+    "domain": "proteomics",
+    "source": "tasks/level2/047_BiasedAxialAttention__rfdiffusion_base_official/02_column_attention/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "RFdiffusion",
+    "implementation_key": "rfdiffusion_base_official",
+    "configuration": "02_column_attention",
+    "configuration_model": "RFdiffusion",
+    "motifs": [
+      "Attention",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "048_ConvSE3__rfdiffusion_base_official/01_pooled_self_interaction",
+    "family_id": "048",
+    "family": "ConvSE3",
+    "domain": "proteomics",
+    "source": "tasks/level2/048_ConvSE3__rfdiffusion_base_official/01_pooled_self_interaction/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "RFdiffusion",
+    "implementation_key": "rfdiffusion_base_official",
+    "configuration": "01_pooled_self_interaction",
+    "configuration_model": "RFdiffusion",
+    "motifs": [
+      "Feedforward Networks",
+      "Graph Message Passing",
+      "Tensor Interactions",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "048_ConvSE3__rfdiffusion_base_official/02_partial_fusion",
+    "family_id": "048",
+    "family": "ConvSE3",
+    "domain": "proteomics",
+    "source": "tasks/level2/048_ConvSE3__rfdiffusion_base_official/02_partial_fusion/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "RFdiffusion",
+    "implementation_key": "rfdiffusion_base_official",
+    "configuration": "02_partial_fusion",
+    "configuration_model": "RFdiffusion",
+    "motifs": [
+      "Feedforward Networks",
+      "Graph Message Passing",
+      "Tensor Interactions",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "049_DihedralFeatures__rhodesign_ss_official",
+    "family_id": "049",
+    "family": "DihedralFeatures",
+    "domain": "transcriptomics_rna",
+    "source": "tasks/level2/049_DihedralFeatures__rhodesign_ss_official/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "RhoDesign",
+    "implementation_key": "rhodesign_ss_official",
+    "configuration": "rhodesign_ss_official",
+    "configuration_model": "RhoDesign",
+    "motifs": [
+      "Geometric Operations",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "050_GVPGraphEmbedding__rhodesign_ss_official",
+    "family_id": "050",
+    "family": "GVPGraphEmbedding",
+    "domain": "transcriptomics_rna",
+    "source": "tasks/level2/050_GVPGraphEmbedding__rhodesign_ss_official/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "RhoDesign",
+    "implementation_key": "rhodesign_ss_official",
+    "configuration": "rhodesign_ss_official",
+    "configuration_model": "RhoDesign",
+    "motifs": [
+      "Feedforward Networks",
+      "Geometric Operations",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "051_RefineNet__rhofold_plus_official",
+    "family_id": "051",
+    "family": "RefineNet",
+    "domain": "transcriptomics_rna",
+    "source": "tasks/level2/051_RefineNet__rhofold_plus_official/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "RhoFold+",
+    "implementation_key": "rhofold_plus_official",
+    "configuration": "rhofold_plus_official",
+    "configuration_model": "RhoFold+",
+    "motifs": [
+      "Feedforward Networks",
+      "Graph Message Passing",
+      "Geometric Operations"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "052_EquivariantMultiHeadAttention__torchmd_net_et_qm9",
+    "family_id": "052",
+    "family": "EquivariantMultiHeadAttention",
+    "domain": "drug_discovery_molecular_modeling",
+    "source": "tasks/level2/052_EquivariantMultiHeadAttention__torchmd_net_et_qm9/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "TorchMD-Net",
+    "implementation_key": "torchmd_net_et_qm9",
+    "configuration": "torchmd_net_et_qm9",
+    "configuration_model": "TorchMD-Net",
+    "motifs": [
+      "Attention",
+      "Graph Message Passing",
+      "Geometric Operations",
+      "Normalization"
+    ]
+  },
+  {
+    "suite": "level2",
+    "task_id": "053_NeighborEmbedding__torchmd_net_et_qm9",
+    "family_id": "053",
+    "family": "NeighborEmbedding",
+    "domain": "drug_discovery_molecular_modeling",
+    "source": "tasks/level2/053_NeighborEmbedding__torchmd_net_et_qm9/reference.py",
+    "performance_reference": "explicit",
+    "parent_model": "TorchMD-Net",
+    "implementation_key": "torchmd_net_et_qm9",
+    "configuration": "torchmd_net_et_qm9",
+    "configuration_model": "TorchMD-Net",
+    "motifs": [
+      "Graph Message Passing",
+      "Geometric Operations"
+    ]
+  }
+]

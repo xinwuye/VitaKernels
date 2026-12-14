@@ -1,0 +1,707 @@
+schema_version: 1
+task_id: 037_Attention__openfold_model_1/01_msa_row_pair_bias
+domain: proteomics
+model:
+  module: task.py
+  class_name: Model
+  initialization:
+    provider: task_function
+    function: get_init_inputs
+generator:
+  module: input_generator.py
+  plan_function: plan_case
+  generate_function: generate_case
+  validate_function: validate_case
+  version: level2-contract-v2
+  settings:
+    generator_kind: openfold_attention
+    arguments:
+    - kind: generated
+      name: shared_q_kv_states
+    - kind: generated
+      name: shared_q_kv_states_alias
+    - kind: generated
+      name: bias_list
+    - kind: scalar
+      value: false
+    - kind: scalar
+      value: false
+    - kind: scalar
+      value: false
+    - kind: scalar
+      value: false
+    - kind: scalar
+      value: 1024
+    - kind: scalar
+      value: 4096
+    - kind: scalar
+      value: false
+    - kind: generated
+      name: flash_mask
+    performance_roles:
+    - small
+    - nominal
+    - stress
+    control_role_values:
+      msa_depth:
+      - 2
+      - 5
+      - 6
+      residue_count:
+      - 8
+      - 16
+      - 24
+      channel_width:
+      - 256
+      head_count:
+      - 8
+      lma_q_chunk:
+      - 1024
+      lma_kv_chunk:
+      - 4096
+      state_distribution:
+      - normal
+      - uniform
+      - laplace
+      mask_pattern:
+      - all_valid
+      - right_padding
+      - interior_holes
+      pair_bias_distribution:
+      - normal
+      - uniform
+      - laplace
+    validation_rules: []
+    variant: msa_row_pair_bias
+    alias_q_x_kv_x: true
+    biases:
+    - additive_mask_bias
+    - pair_bias
+    additive_mask_value: -1000000000.0
+    flags:
+      use_memory_efficient_kernel: false
+      use_deepspeed_evo_attention: false
+      use_cuequivariance_attention: false
+      use_lma: false
+      use_flash: false
+    mask_link: flash_mask validity is converted to additive key bias and broadcast as [M,1,1,L]
+evidence:
+- id: task_source
+  kind: task_source
+  reference: tasks/level2/037_Attention__openfold_model_1/01_msa_row_pair_bias/reference.py
+  location: Model.forward, get_init_inputs, and retained nominal get_inputs
+  claim: Defines the immutable Level-2 neural workload, constructor configuration, and captured source call signature.
+- id: selected_source
+  kind: official_repository
+  reference: https://github.com/aqlaboratory/openfold
+  location: Selected parent model source target and upstream architecture
+  claim: Exact source closure from the official OpenFold PyTorch model_1 configuration.
+- id: derived_contract
+  kind: benchmark_policy
+  reference: tasks/level2/037_Attention__openfold_model_1/01_msa_row_pair_bias/input_contract.yaml
+  location: generator.settings and input specifications
+  claim: Records shape equalities, index bounds, aliasing, and cross-field conditions strictly derived from the retained forward.
+- id: sampling_policy
+  kind: benchmark_policy
+  reference: tasks/level2/037_Attention__openfold_model_1/01_msa_row_pair_bias/input_contract.yaml
+  location: dimension_policies and generator.settings
+  claim: Records bounded small, nominal, and stress choices separately from direct source limits.
+- id: public_initialization
+  kind: task_source
+  reference: tasks/level2/037_Attention__openfold_model_1/01_msa_row_pair_bias/reference.py
+  location: Model.__init__; level2_benchmark/public_initialization_corrections.json
+  claim: Standalone initialization; source SHA-256 b70d4acb223fc9721fd7f0194e2ffb920eed2cbcc33fc641ad246da56445422c.
+    The prior output projection repair left a zero input-conditioned gate weight. Gate bias remains one. Uses the constructor
+    RNG seed, preserves the forward implementation, and introduces no hidden evaluator parameter overrides.
+dimension_policies:
+- dimension: input_value_domain_distribution
+  status: variable
+  rationale: The input value domain distribution policy is variable; only source-supported controls are exercised. Variable
+    controls for this task are ['msa_depth', 'residue_count', 'state_distribution', 'mask_pattern', 'pair_bias_distribution'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: shape
+  status: variable
+  rationale: The shape policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['msa_depth', 'residue_count', 'state_distribution', 'mask_pattern', 'pair_bias_distribution'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: batch
+  status: not_applicable
+  rationale: The selected forward has no batch input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: parameter_values
+  status: variable
+  rationale: The parameter values policy is variable; only source-supported controls are exercised. Variable controls for
+    this task are ['msa_depth', 'residue_count', 'state_distribution', 'mask_pattern', 'pair_bias_distribution'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: initialization
+  status: variable
+  rationale: The initialization policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['msa_depth', 'residue_count', 'state_distribution', 'mask_pattern', 'pair_bias_distribution'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dtype
+  status: fixed
+  rationale: The dtype policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['msa_depth', 'residue_count', 'state_distribution', 'mask_pattern', 'pair_bias_distribution'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: layout
+  status: fixed
+  rationale: The layout policy is fixed; only source-supported controls are exercised. Variable controls for this task are
+    ['msa_depth', 'residue_count', 'state_distribution', 'mask_pattern', 'pair_bias_distribution'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: mask
+  status: variable
+  rationale: The mask policy is variable; only source-supported controls are exercised. Variable controls for this task are
+    ['msa_depth', 'residue_count', 'state_distribution', 'mask_pattern', 'pair_bias_distribution'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: sparsity
+  status: not_applicable
+  rationale: The selected forward has no sparsity input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: raggedness
+  status: mixed
+  rationale: The raggedness policy is mixed; only source-supported controls are exercised. Variable controls for this task
+    are ['msa_depth', 'residue_count', 'state_distribution', 'mask_pattern', 'pair_bias_distribution'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: token_content
+  status: not_applicable
+  rationale: The selected forward has no token content input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_topology
+  status: not_applicable
+  rationale: The selected forward has no graph topology input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: graph_size
+  status: not_applicable
+  rationale: The selected forward has no graph size input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: geometry
+  status: not_applicable
+  rationale: The selected forward has no geometry input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: transformations
+  status: not_applicable
+  rationale: The selected forward has no transformations input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: noise_corruption
+  status: not_applicable
+  rationale: The selected forward has no noise corruption input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: missingness
+  status: not_applicable
+  rationale: The selected forward has no missingness input axis.
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: zero_pattern
+  status: variable
+  rationale: The zero pattern policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['msa_depth', 'residue_count', 'state_distribution', 'mask_pattern', 'pair_bias_distribution'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: dynamic_range
+  status: variable
+  rationale: The dynamic range policy is variable; only source-supported controls are exercised. Variable controls for this
+    task are ['msa_depth', 'residue_count', 'state_distribution', 'mask_pattern', 'pair_bias_distribution'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+- dimension: cross_field_dependencies
+  status: mixed
+  rationale: The cross field dependencies policy is mixed; only source-supported controls are exercised. Variable controls
+    for this task are ['msa_depth', 'residue_count', 'state_distribution', 'mask_pattern', 'pair_bias_distribution'].
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+controls:
+- name: msa_depth
+  category: shape
+  status: variable
+  applies_to:
+  - args[0]:0
+  - args[1]:0
+  - args[2][0]:0
+  - args[10]:0
+  - output:$:0
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 2
+    - 5
+    - 6
+    exclusions: []
+  nominal: 5
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'msa_depth. Direct source constraint: The row-attention batch-like MSA axis is runtime-variable. Derived constraint:
+    q/kv, mask bias, flash mask, and output share it. Benchmark sampling policy: 2/5/6 retain captured five rows and bounded
+    variation.'
+- name: residue_count
+  category: shape
+  status: variable
+  applies_to:
+  - args[0]:1
+  - args[1]:1
+  - args[2][0]:3
+  - args[2][1]:2
+  - args[2][1]:3
+  - args[10]:1
+  - output:$:1
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: integer
+    choices:
+    - 8
+    - 16
+    - 24
+    exclusions: []
+  nominal: 16
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'residue_count. Direct source constraint: Row attention runs over runtime residue length. Derived constraint:
+    Pair bias is square in residues and mask bias targets key residues. Benchmark sampling policy: 8/16/24 bracket the captured
+    length.'
+- name: channel_width
+  category: shape
+  status: fixed
+  applies_to:
+  - args[0]:2
+  - args[1]:2
+  - output:$:2
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 256
+  description: 'channel_width. Direct source constraint: c_q=c_k=c_v=256. Derived constraint: Eight heads times c_hidden=32
+    project back to 256. Benchmark sampling policy: Architecture identity is fixed.'
+- name: head_count
+  category: shape
+  status: fixed
+  applies_to:
+  - args[2][1]:1
+  - Model.__init__
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 8
+  description: 'head_count. Direct source constraint: no_heads=8. Derived constraint: Pair bias has one plane per head. Benchmark
+    sampling policy: Architecture identity is fixed.'
+- name: lma_q_chunk
+  category: shape
+  status: fixed
+  applies_to:
+  - args[7]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 1024
+  description: 'lma_q_chunk. Direct source constraint: DEFAULT_LMA_Q_CHUNK_SIZE=1024. Derived constraint: use_lma=False, so
+    it does not alter this captured path. Benchmark sampling policy: Preserve the exact call signature.'
+- name: lma_kv_chunk
+  category: shape
+  status: fixed
+  applies_to:
+  - args[8]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  fixed_value: 4096
+  description: 'lma_kv_chunk. Direct source constraint: DEFAULT_LMA_KV_CHUNK_SIZE=4096. Derived constraint: use_lma=False,
+    so it does not alter this captured path. Benchmark sampling policy: Preserve the exact call signature.'
+- name: state_distribution
+  category: distribution
+  status: variable
+  applies_to:
+  - args[0]
+  - args[1]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - normal
+    - uniform
+    - laplace
+    exclusions: []
+  nominal: uniform
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'state_distribution. Direct source constraint: q_x and kv_x are learned MSA states. Derived constraint: The
+    captured call aliases q_x and kv_x. Benchmark sampling policy: Vary the shared tensor''s values, not the alias relationship.'
+- name: mask_pattern
+  category: mask
+  status: variable
+  applies_to:
+  - args[2][0]
+  - args[10]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - all_valid
+    - right_padding
+    - interior_holes
+    exclusions: []
+  nominal: right_padding
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'mask_pattern. Direct source constraint: The source default PyTorch path consumes additive biases; flash_mask
+    remains an explicit but inactive argument because use_flash=False. Derived constraint: Both masks describe the same valid
+    MSA/residue positions. Benchmark sampling policy: Cover nonempty validity patterns.'
+- name: pair_bias_distribution
+  category: distribution
+  status: variable
+  applies_to:
+  - args[2][1]
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  domain:
+    kind: categorical
+    choices:
+    - normal
+    - uniform
+    - laplace
+    exclusions: []
+  nominal: uniform
+  required_coverage:
+  - choice_0
+  - choice_1
+  - choice_2
+  description: 'pair_bias_distribution. Direct source constraint: The Evoformer row-attention call supplies a learned pair-derived
+    bias. Derived constraint: Its last two axes correspond to query/key residues. Benchmark sampling policy: Centered moderate-scale
+    bias families.'
+distributions:
+- name: state_distribution
+  family: state_distribution
+  applies_to:
+  - args[0]
+  - args[1]
+  parameters:
+    legal_values:
+    - normal
+    - uniform
+    - laplace
+  constraints:
+  - q_x and kv_x are learned MSA states.
+  - Vary the shared tensor's values, not the alias relationship.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: mask_pattern
+  family: mask_pattern
+  applies_to:
+  - args[2][0]
+  - args[10]
+  parameters:
+    legal_values:
+    - all_valid
+    - right_padding
+    - interior_holes
+  constraints:
+  - The source default PyTorch path consumes additive biases; flash_mask remains an explicit but inactive argument because
+    use_flash=False.
+  - Cover nonempty validity patterns.
+  evidence:
+  - task_source
+  - sampling_policy
+- name: pair_bias_distribution
+  family: pair_bias_distribution
+  applies_to:
+  - args[2][1]
+  parameters:
+    legal_values:
+    - normal
+    - uniform
+    - laplace
+  constraints:
+  - The Evoformer row-attention call supplies a learned pair-derived bias.
+  - Centered moderate-scale bias families.
+  evidence:
+  - task_source
+  - sampling_policy
+input_fields:
+- path: args[0]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - msa_depth
+  - residue_count
+  - 256
+  semantics: MSA states used as queries.
+  controls:
+  - channel_width
+  - msa_depth
+  - residue_count
+  - state_distribution
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[1]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - msa_depth
+  - residue_count
+  - 256
+  semantics: The exact same tensor object as args[0], used as keys/values.
+  controls:
+  - channel_width
+  - msa_depth
+  - residue_count
+  - state_distribution
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[2][0]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - msa_depth
+  - 1
+  - 1
+  - residue_count
+  semantics: Broadcast additive key mask bias.
+  controls:
+  - mask_pattern
+  - msa_depth
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[2][1]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - 1
+  - 8
+  - residue_count
+  - residue_count
+  semantics: Per-head residue-pair attention bias.
+  controls:
+  - head_count
+  - pair_bias_distribution
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[3]
+  kind: scalar
+  dtypes: []
+  shape: []
+  semantics: use_memory_efficient_kernel=False.
+  controls: []
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[4]
+  kind: scalar
+  dtypes: []
+  shape: []
+  semantics: use_deepspeed_evo_attention=False.
+  controls: []
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[5]
+  kind: scalar
+  dtypes: []
+  shape: []
+  semantics: use_cuequivariance_attention=False.
+  controls: []
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[6]
+  kind: scalar
+  dtypes: []
+  shape: []
+  semantics: use_lma=False.
+  controls: []
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[7]
+  kind: scalar
+  dtypes: []
+  shape: []
+  semantics: LMA query chunk size 1024; inactive in this path.
+  controls:
+  - lma_q_chunk
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[8]
+  kind: scalar
+  dtypes: []
+  shape: []
+  semantics: LMA key/value chunk size 4096; inactive in this path.
+  controls:
+  - lma_kv_chunk
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[9]
+  kind: scalar
+  dtypes: []
+  shape: []
+  semantics: use_flash=False.
+  controls: []
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+- path: args[10]
+  kind: tensor
+  dtypes:
+  - float32
+  shape:
+  - msa_depth
+  - residue_count
+  semantics: Binary flash-mask representation retained by the source signature.
+  controls:
+  - mask_pattern
+  - msa_depth
+  - residue_count
+  evidence:
+  - task_source
+  - derived_contract
+  optional: false
+structural_invariants:
+- id: openfold_qkv_alias
+  description: 'args[0] and args[1] are the same tensor object, not merely equal-valued copies. Evidence: Captured get_inputs
+    returns states twice.'
+  validator: object_alias:args[0]:args[1]
+  evidence:
+  - task_source
+- id: openfold_row_bias_axes
+  description: 'Mask bias broadcasts over query/head axes and pair bias is [1,8,L,L]. Evidence: OpenFold Attention.forward
+    bias addition and captured Evoformer call.'
+  validator: attention_bias_broadcast:row
+  evidence:
+  - task_source
+- id: openfold_mask_link
+  description: 'The additive mask and flash mask encode identical validity, with at least one valid key per row. Evidence:
+    Both fields represent the same source MSA validity although only the additive bias is active in this path.'
+  validator: linked_additive_binary_masks
+  evidence:
+  - derived_contract
+evaluation_state:
+  initialization_method: source_implementation
+  vary_initialization_seed: true
+  checkpoint_required: false
+  model_mode: eval
+  forward_randomness: forbidden
+  evidence:
+  - task_source
+  - selected_source
+  - sampling_policy
+  - public_initialization
+  parameter_overrides: []
+output:
+  structure: tensor
+  leaves:
+  - path: $
+    kind: tensor
+    dtype: float32
+    atol: 3.0e-06
+    rtol: 1.0e-07
+    shape:
+    - msa_depth
+    - residue_count
+    - 256
+    semantics: Gated MSA row-attention projection.
+    allow_nonfinite: false
+performance_profile: standard
+unresolved_items: []
